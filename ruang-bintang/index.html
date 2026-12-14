@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruang Bintang Islam | Ummativerse</title>
+<meta name="description" content="Ruang Bintang Islam: jadwal salat, arah kiblat, kalender Hijriah, data Matahari dan Bulan, globe realtime, simulasi hilal MABIMS, serta perkiraan Ramadan, Idulfitri, dan Iduladha.">
+<meta name="theme-color" content="#0a4a44">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b16;--panel:#0e1828;--line:#1e2d45;--ink:#edf3fb;--dim:#8fa3bf;--ac:#4cd7c4;--br:#f0c674;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+header,main,nav{max-width:1180px;margin:auto;padding:12px 16px}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+h1{font-size:1.15rem;margin:0}h2{font-size:1.15rem;margin:8px 0 12px}
+#clock{font-size:1.7rem;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}
+#dates,.note,small{color:var(--dim)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto}
+nav a{color:var(--dim);text-decoration:none;padding:7px 16px;border-radius:99px;white-space:nowrap;border:1px solid var(--line)}
+nav a.on{background:var(--ac);border-color:var(--ac);color:#04201c;font-weight:700}
+section{display:none}section.on{display:block}
+select,input,button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;max-width:100%}
+button{cursor:pointer}button:hover{border-color:var(--ac)}
+:focus-visible{outline:2px solid var(--ac)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+@media(max-width:800px){.stage{grid-template-columns:minmax(0,1fr)}}
+.gw{position:relative;border-radius:18px;overflow:hidden;background:#01040a;border:1px solid var(--line)}
+#gl{height:min(68vh,600px);min-height:360px;touch-action:none;cursor:grab}
+canvas{display:block;width:100%}
+.tools{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px}
+.tools button{background:#0e1828cc;padding:6px 11px}
+.pin{position:absolute;pointer-events:none;font-size:12px;font-weight:700;white-space:nowrap;text-shadow:0 1px 3px #000;transform:translate(-5px,-50%)}
+.pin i{display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:5px;animation:p 1.4s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 currentColor}100%{box-shadow:0 0 0 12px transparent}}
+@media(prefers-reduced-motion:reduce){.pin i{animation:none}}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;max-height:min(68vh,600px);overflow:auto}
+aside ul{list-style:none;padding:0;margin:8px 0}
+aside li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.key span{margin-right:10px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+.grid div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.grid small{display:block}.grid b{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+#cal div{background:var(--panel);border-radius:10px;padding:8px 0}
+#cal small{display:block;color:var(--br)}#cal .now{outline:2px solid var(--ac)}
+#sky{border-radius:16px}
+.grid div.cur{border-color:var(--ac);box-shadow:0 0 18px #4cd7c455}
+#pick:not(:empty){border:1px solid var(--ac);border-radius:12px;padding:10px;margin-bottom:12px}
+.mk.w i{position:relative;animation:none}.mk.w i::before,.mk.w i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid currentColor;animation:g 2s ease-out infinite}.mk.w i::after{animation-delay:1s}@keyframes g{to{transform:scale(7);opacity:0}}
+#map{height:72vh;min-height:420px;border-radius:18px;overflow:hidden}
+.mk{font-size:12px;font-weight:700;white-space:nowrap;text-shadow:0 1px 3px #000}
+.mk i{display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:5px;animation:p 1.4s infinite}
+</style>
+</head>
+<body>
+<div id="uv-bar"></div>
+<script src="../assets/site.js" data-root="../" data-active="ruang-bintang"></script>
+<header>
+<div><h1>Ruang Bintang Islam</h1><div id="dates"></div></div>
+<div id="clock">--:--:--</div>
+<div><select id="loc" aria-label="Lokasi"></select>
+<details><summary><small>Koordinat manual</small></summary><div class="row"><input id="lat" type="number" step="0.0001" aria-label="Lintang" size="8"><input id="lon" type="number" step="0.0001" aria-label="Bujur" size="8"><select id="tz" aria-label="Zona waktu"><option value="7">WIB</option><option value="8">WITA</option><option value="9">WIT</option></select></div></details></div>
+</header>
+<nav><a href="#peta">Realtime Globe</a><a href="#jadwal">Jadwal</a><a href="#data">Astronomi</a><a href="#hilal">Hilal</a><a href="#kalender">Kalender</a><a href="#prediksi">Hari raya</a></nav>
+<main>
+<section data-t="peta"><div class="row"><input id="q" placeholder="Cari masjid, jalan, atau kota" aria-label="Cari tempat"><button id="go">Cari</button><button id="rumah">Terbang ke lokasi saya</button><button id="jauh">Lihat globe</button><button id="jenis">Peta jalan</button></div><div class="stage"><div><div id="map"></div></div><aside><b>Adzan berkumandang</b><div id="adzn" class="note"></div><ul id="adz"></ul><small>Segera menyusul</small><ul id="soon"></ul></aside></div>
+<p class="key"><span style="color:#b69cff">━ Subuh</span><span style="color:#ffe36e">━ Zuhur</span><span style="color:#5ee08a">━ Asar</span><span style="color:#ff7a59">━ Magrib</span><span style="color:#53c7ff">━ Isya</span></p>
+<div class="row"><select id="speed" aria-label="Kecepatan simulasi"><option value="-3600">Mundur 1 jam/detik</option><option value="0">Jeda</option><option value="1" selected>Waktu nyata</option><option value="60">1 menit/detik</option><option value="600">10 menit/detik</option><option value="3600">1 jam/detik</option></select><input id="simt" type="datetime-local" aria-label="Waktu simulasi"><button id="nowb">Sekarang</button></div><p class="note" id="pinfo"></p></section>
+<section data-t="jadwal"><h2 id="next"></h2><div class="grid" id="today"></div><p id="qib"></p><div class="row"><button id="snd" aria-pressed="false">Bunyi: mati</button></div><h2>Jadwal sebulan</h2><div class="row"><button id="bm">Tampilkan jadwal bulan ini</button></div><div class="scroll" id="month"></div></section>
+<section data-t="data"><h2>Data astronomi</h2><p class="note" id="stamp"></p><div class="grid" id="astro"></div></section>
+<section data-t="hilal"><h2>Simulasi hilal</h2>
+<div class="row"><select id="nm" aria-label="Ijtimak"></select><select id="day" aria-label="Hari rukyat"><option value="0">Hari ijtimak</option><option value="1">Sehari sesudahnya</option></select>
+<label>Menit dari magrib <input id="off" type="range" min="-30" max="60" value="0"></label><span id="offv"></span></div>
+<canvas id="sky" width="900" height="420"></canvas><p id="verdict"></p><div class="grid" id="hd"></div>
+<p class="note">Kriteria MABIMS: tinggi hilal toposentrik minimal 3° dan elongasi geosentrik minimal 6,4°. Ini prediksi, bukan hasil rukyat atau keputusan pemerintah.</p></section>
+<section data-t="kalender"><h2>Kalender Hijriah</h2><div class="row"><button id="pm" aria-label="Bulan sebelumnya">‹</button><input id="mon" type="month" aria-label="Bulan"><button id="nx" aria-label="Bulan berikutnya">›</button></div><div id="cal"></div>
+<p class="note">Angka kuning adalah tanggal Hijriah hasil hisab (MABIMS dengan markaz Sabang). Bisa berbeda dari penetapan resmi Kemenag.</p></section>
+<section data-t="prediksi"><h2>Prediksi Ramadan dan hari raya</h2><div class="scroll" id="events"></div>
+<p class="note">Metode: Astronomy Engine 2.1.19 (MIT). Salat: Subuh −20°, Isya −18°, Asar bayangan 1×, ihtiyat 2 menit. Cocokkan dengan jadwal resmi Kemenag sebelum dipakai untuk ibadah.</p></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+/*CORE*/
+const A=Astronomy,B=A.Body,DAY=864e5,RAD=Math.PI/180;
+const BULAN=['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadan','Syawal','Dzulqaidah','Dzulhijjah'];
+const dnum=(d,tz)=>Math.floor((+d+tz*36e5)/DAY);
+const rise=(b,o,dir,t)=>{const r=A.SearchRiseSet(b,o,dir,t,1);return r?r.date:null};
+const nextNM=t=>A.SearchMoonPhase(0,t,40).date;
+function prevNM(t){let n=nextNM(new Date(+t-31*DAY)),x;while((x=nextNM(new Date(+n+DAY)))<=t)n=x;return n}
+function topo(b,t,o){const e=A.Equator(b,t,o,true,true),h=A.Horizon(t,o,e.ra,e.dec);return{e,alt:h.altitude,az:h.azimuth,vec:A.Equator(b,t,o,false,true).vec}}
+const geoElong=t=>A.AngleBetween(A.GeoVector(B.Moon,t,true),A.GeoVector(B.Sun,t,true));
+function criteria(n,lat,lon,tz,plus){
+ const o=new A.Observer(lat,lon,0),cd=dnum(n,tz)+plus,set=rise(B.Sun,o,-1,new Date(cd*DAY-tz*36e5));
+ const m=topo(B.Moon,set,o),el=geoElong(set);
+ return{o,cd,set,m,el,ok:n<set&&m.alt>=3&&el>=6.4}}
+const starts=new Map();
+function monthStart(n){const k=+n;if(!starts.has(k)){const c=criteria(n,5.89,95.32,7,0);starts.set(k,c.cd+(c.ok?1:2))}return starts.get(k)}
+function monthOf(n){const t=1447*12+8+Math.round((n-Date.UTC(2026,1,17,12,1))/DAY/29.530588853);return{y:Math.floor(t/12),m:t%12}}
+function hijri(day){let n=prevNM(new Date((day+1)*DAY));while(monthStart(n)>day)n=prevNM(new Date(+n-DAY));return{d:day-monthStart(n)+1,...monthOf(n)}}
+function prayers(lat,lon,tz,day){
+ const o=new A.Observer(lat,lon,0),t0=new Date(day*DAY-tz*36e5);
+ const alt=(dir,a,s=t0)=>A.SearchAltitude(B.Sun,o,dir,s,1,a).date;
+ const noon=A.SearchHourAngle(B.Sun,o,0,t0).time.date;
+ const dec=A.Equator(B.Sun,noon,o,true,true).dec;
+ const asr=Math.atan(1/(1+Math.tan(Math.abs(lat-dec)*RAD)))/RAD;
+ const up=(d,m=2)=>new Date((Math.ceil(d/6e4)+m)*6e4);
+ const fajr=up(alt(1,-20));
+ return[['Imsak',new Date(+fajr-6e5)],['Subuh',fajr],['Terbit',new Date((Math.floor(rise(B.Sun,o,1,t0)/6e4)-2)*6e4)],['Dhuha',up(alt(1,4.5))],['Zuhur',up(noon)],['Asar',up(alt(-1,asr,noon))],['Magrib',up(rise(B.Sun,o,-1,t0))],['Isya',up(alt(-1,-18))]]}
+/*END*/
+const $=id=>document.getElementById(id);
+const PROV='Aceh,5.55,95.32,7;Sumatera Utara,3.59,98.67,7;Sumatera Barat,-0.95,100.35,7;Riau,0.51,101.45,7;Kepulauan Riau,0.92,104.45,7;Jambi,-1.61,103.61,7;Sumatera Selatan,-2.99,104.76,7;Bangka Belitung,-2.13,106.11,7;Bengkulu,-3.80,102.27,7;Lampung,-5.43,105.26,7;DKI Jakarta,-6.18,106.83,7;Jawa Barat,-6.91,107.61,7;Banten,-6.12,106.15,7;Jawa Tengah,-6.99,110.42,7;DI Yogyakarta,-7.80,110.37,7;Jawa Timur,-7.26,112.75,7;Bali,-8.65,115.22,8;Nusa Tenggara Barat,-8.58,116.12,8;Nusa Tenggara Timur,-10.18,123.61,8;Kalimantan Barat,-0.03,109.34,7;Kalimantan Tengah,-2.21,113.92,7;Kalimantan Selatan,-3.44,114.83,8;Kalimantan Timur,-0.50,117.15,8;Kalimantan Utara,2.84,117.37,8;Sulawesi Utara,1.47,124.84,8;Gorontalo,0.54,123.06,8;Sulawesi Tengah,-0.90,119.87,8;Sulawesi Barat,-2.68,118.89,8;Sulawesi Selatan,-5.15,119.43,8;Sulawesi Tenggara,-3.99,122.51,8;Maluku,-3.70,128.18,9;Maluku Utara,0.73,127.57,9;Papua,-2.54,140.72,9;Papua Barat,-0.86,134.06,9;Papua Barat Daya,-0.88,131.25,9;Papua Selatan,-8.50,140.40,9;Papua Tengah,-3.37,135.50,9;Papua Pegunungan,-4.10,138.95,9'.split(';').map(s=>s.split(','));
+let L={i:10,lat:-6.18,lon:106.83,tz:7};
+try{L={...L,...JSON.parse(localStorage.getItem('loc'))}}catch(e){}
+PROV.forEach((p,i)=>$('loc').add(new Option(p[0],i)));
+const zone=()=>({7:'WIB',8:'WITA',9:'WIT'})[L.tz];
+const local=d=>new Date(+d+L.tz*36e5).toISOString();
+const hm=d=>d?local(d).slice(11,16):'tidak tersedia';
+const tgl=d=>new Intl.DateTimeFormat('id-ID',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric',weekday:'long'}).format(d);
+const dayTxt=n=>tgl(n*DAY);
+const hTxt=h=>`${h.d} ${BULAN[h.m]} ${h.y} H`;
+const cells=a=>a.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
+const num=(x,n=2)=>x.toFixed(n).replace('.',',');
+let sim=Date.now(),sched,schedDay;
+function refresh(){
+ $('loc').value=L.i;$('lat').value=L.lat;$('lon').value=L.lon;$('tz').value=L.tz;
+ try{localStorage.setItem('loc',JSON.stringify(L))}catch(e){}
+ schedDay=dnum(Date.now(),L.tz);sched=prayers(L.lat,L.lon,L.tz,schedDay);
+ $('today').innerHTML=cells(sched.map(([k,d])=>[k,hm(d)+' '+zone()]));
+ $('dates').textContent=dayTxt(schedDay)+', '+hTxt(hijri(schedDay));
+ $('month').innerHTML='';hilal();calendar();events();data()}
+function tick(){
+ const now=Date.now();$('clock').textContent=local(now).slice(11,19)+' '+zone();
+ if(dnum(now,L.tz)!==schedDay)return refresh();
+ let n=sched.find(([k,d])=>d>now&&!['Imsak','Terbit','Dhuha'].includes(k));
+ if(!n)n=prayers(L.lat,L.lon,L.tz,schedDay+1)[1];
+ const s=Math.floor((n[1]-now)/1000);
+ const cur=sched.filter(x=>x[1]<=now).length-1;[...$('today').children].forEach((e,i)=>e.classList.toggle('cur',i===cur));
+ $('qib').textContent=`Arah kiblat: ${num(kiblat(L.lat,L.lon),1)}° dari utara sejati, jarak ${Math.round(jarak(L.lat,L.lon)).toLocaleString('id-ID')} km ke Ka’bah.`;
+ if(target&&now>=target&&now-target<3000&&ac){chime();target=0}else target=+n[1];
+ $('next').textContent=`Menuju ${n[0]}: ${Math.floor(s/3600)} jam ${Math.floor(s/60)%60} menit ${s%60} detik`}
+$('loc').onchange=e=>{const p=PROV[e.target.value];L={i:+e.target.value,lat:+p[1],lon:+p[2],tz:+p[3]};refresh()};
+['lat','lon','tz'].forEach(k=>$(k).onchange=()=>{const v=parseFloat($(k).value);if(isFinite(v)&&(k!=='lat'||Math.abs(v)<=11.5)&&(k!=='lon'||v>=94&&v<=142))L[k]=v;refresh()});
+$('bm').onclick=()=>{const d=new Date(schedDay*DAY),y=d.getUTCFullYear(),m=d.getUTCMonth();let h='';
+ for(let n=Date.UTC(y,m,1)/DAY;n<Date.UTC(y,m+1,1)/DAY;n++){const p=prayers(L.lat,L.lon,L.tz,n);if(!h)h='<table><tr><th>Tgl</th>'+p.map(x=>`<th>${x[0]}</th>`).join('')+'</tr>';h+=`<tr><td>${new Date(n*DAY).getUTCDate()}</td>`+p.map(x=>`<td>${hm(x[1])}</td>`).join('')+'</tr>'}
+ $('month').innerHTML=h+'</table>'};
+function data(){
+ const t=new Date(sim),o=new A.Observer(L.lat,L.lon,0),t0=new Date(dnum(t,L.tz)*DAY-L.tz*36e5);
+ const s=topo(B.Sun,t,o),m=topo(B.Moon,t,o),sv=A.GeoVector(B.Sun,t,true),mv=A.GeoVector(B.Moon,t,true);
+ const dist=mv.Length()*149597870.7,last=prevNM(t),next=nextNM(t);
+ $('stamp').textContent=`Dihitung lokal untuk ${local(t).slice(0,16).replace('T',' ')} ${zone()} (Astronomy Engine). Posisi toposentrik kecuali disebut geosentrik.`;
+ const body=(n,x,b)=>[[n+' tinggi / azimut',num(x.alt)+'° / '+num(x.az)+'°'],[n+' asensio rekta',num(x.e.ra,3)+' jam'],[n+' deklinasi',num(x.e.dec)+'°'],[n+' sudut jam',num(A.HourAngle(b,t,o),3)+' jam'],[n+' terbit',hm(rise(b,o,1,t0))],[n+' terbenam',hm(rise(b,o,-1,t0))]];
+ $('astro').innerHTML=cells([...body('Matahari',s,B.Sun),['Matahari transit',hm(A.SearchHourAngle(B.Sun,o,0,t0).time.date)],['Bujur ekliptika Matahari',num(A.Ecliptic(sv).elon)+'°'],...body('Bulan',m,B.Moon),
+ ['Sudut fase Bulan',num(A.MoonPhase(t),1)+'°'],['Iluminasi',num(A.Illumination(B.Moon,t).phase_fraction*100,1)+'%'],['Umur Bulan',num((t-last)/DAY,1)+' hari'],['Elongasi geosentrik',num(geoElong(t))+'°'],['Elongasi toposentrik',num(A.AngleBetween(m.vec,s.vec))+'°'],['Diameter tampak',num(2*Math.asin(1737.4/dist)/RAD*60)+'′'],['Ijtimak berikutnya (geosentrik)',local(next).slice(0,16).replace('T',' ')+' '+zone()]])}
+let q=prevNM(new Date(Date.now()-35*DAY));
+for(let i=0;i<18;i++){$('nm').add(new Option(BULAN[monthOf(q).m]+' '+monthOf(q).y+' H',+q));q=nextNM(new Date(+q+DAY))}
+$('nm').value=+nextNM(new Date(Date.now()-2*DAY));
+function hilal(){
+ const n=new Date(+$('nm').value),c=criteria(n,L.lat,L.lon,L.tz,+$('day').value),off=+$('off').value,t=new Date(+c.set+off*6e4);
+ const sun=topo(B.Sun,c.set,c.o),moonset=rise(B.Moon,c.o,-1,new Date(c.cd*DAY-L.tz*36e5));
+ const elT=A.AngleBetween(c.m.vec,sun.vec),sd=Math.asin(1737.4/(A.GeoVector(B.Moon,c.set,true).Length()*149597870.7))/RAD*60;
+ const ill=A.Illumination(B.Moon,c.set).phase_fraction;
+ $('offv').textContent=off+' menit';
+ $('verdict').textContent=n>c.set?'Ijtimak belum terjadi saat magrib, hilal belum ada.':c.ok?'Memenuhi kriteria MABIMS di lokasi ini.':'Belum memenuhi kriteria MABIMS di lokasi ini.';
+ const utc=d=>d.toISOString().slice(0,16).replace('T',' '),at=h=>utc(new Date(+n+h*36e5));
+ $('hd').innerHTML=cells([['Ijtimak UTC',utc(n)],['Ijtimak WIB',at(7)],['Ijtimak WITA',at(8)],['Ijtimak WIT',at(9)],['Magrib (terbenam)',dayTxt(c.cd)+', '+hm(c.set)],['Umur hilal saat magrib',num((c.set-n)/36e5,1)+' jam'],['Tinggi Bulan',num(c.m.alt)+'°'],['Azimut Bulan / Matahari',num(c.m.az,1)+'° / '+num(sun.az,1)+'°'],['Tinggi Matahari',num(sun.alt)+'°'],['Elongasi geosentrik',num(c.el)+'°'],['Elongasi toposentrik',num(elT)+'°'],['Iluminasi',num(ill*100)+'%'],['Lebar sabit',num(sd*(1-Math.cos(elT*RAD)))+'′'],['Bulan terbenam',hm(moonset)],['Selisih terbenam',moonset?num((moonset-c.set)/6e4,0)+' menit':'tidak tersedia']]);
+ const g=$('sky').getContext('2d'),m=topo(B.Moon,t,c.o),s=topo(B.Sun,t,c.o),H=320,k=17;
+ const X=az=>450+(((az-sun.az+540)%360)-180)*k,Y=a=>H-a*k;
+ g.fillStyle=off<0?'#3b4f7d':off<25?'#1d2a52':'#0a1430';g.fillRect(0,0,900,H);g.fillStyle='#030813';g.fillRect(0,H,900,100);
+ g.font='20px sans-serif';g.fillStyle='#93a8c8';for(let a=0;a<=15;a+=3){g.fillText(a+'°',8,Y(a)-4);g.fillRect(45,Y(a),855,.5)}
+ g.fillText(`Ufuk, menghadap azimut ${Math.round(sun.az)}°`,330,405);
+ g.globalAlpha=s.alt<0?.35:1;g.fillStyle='#ffb648';g.beginPath();g.arc(X(s.az),Y(s.alt),14,0,7);g.fill();
+ g.globalAlpha=m.alt<0?.35:1;g.save();g.translate(X(m.az),Y(m.alt));g.rotate(Math.atan2(Y(s.alt)-Y(m.alt),X(s.az)-X(m.az)));
+ g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(0,0,14,-1.45,1.45);g.stroke();g.restore();g.fillStyle='#fff';g.fillText('Bulan (diperbesar)',X(m.az)+20,Y(m.alt));g.globalAlpha=1}
+$('nm').onchange=$('day').onchange=$('off').oninput=hilal;
+function calendar(){
+ if(!$('mon').value)$('mon').value=local(Date.now()).slice(0,7);
+ const [y,m]=$('mon').value.split('-').map(Number),a=Date.UTC(y,m-1,1)/DAY,b=Date.UTC(y,m,1)/DAY;
+ let h=['Ahad','Sen','Sel','Rab','Kam','Jum','Sab'].map(x=>`<div>${x}</div>`).join('')+'<span></span>'.repeat(new Date(a*DAY).getUTCDay());
+ for(let n=a;n<b;n++){const x=hijri(n);h+=`<div class="${n===schedDay?'now':''}" title="${hTxt(x)}">${n-a+1}<small>${x.d===1||n===a?x.d+' '+BULAN[x.m].slice(0,7):x.d}</small></div>`}
+ $('cal').innerHTML=h}
+const shift=k=>{const [y,m]=$('mon').value.split('-').map(Number);$('mon').value=new Date(Date.UTC(y,m-1+k,1)).toISOString().slice(0,7);calendar()};
+$('mon').onchange=calendar;$('pm').onclick=()=>shift(-1);$('nx').onclick=()=>shift(1);
+function events(){
+ let n=prevNM(new Date(Date.now()-35*DAY)),h='',count=0;
+ while(count<6){const x=monthOf(n),ev={8:['1 Ramadan',0],9:['Idulfitri',0],11:['Iduladha',9]}[x.m];
+  if(ev){const d=monthStart(n)+ev[1];if(d>=schedDay){const c=criteria(n,5.89,95.32,7,0);count++;h+=`<tr><td>${ev[0]} ${x.y} H</td><td>${dayTxt(d)}</td><td>${new Date(+n+7*36e5).toISOString().slice(0,16).replace('T',' ')}</td><td>${num(c.m.alt)}°</td><td>${num(c.el)}°</td><td>${c.ok?'Terpenuhi':'Belum (istikmal)'}</td><td>Belum ada di aplikasi</td></tr>`}}
+  n=nextNM(new Date(+n+DAY))}
+ $('events').innerHTML='<table><tr><th>Peristiwa</th><th>Perkiraan</th><th>Ijtimak (WIB)</th><th>Tinggi di Sabang</th><th>Elongasi</th><th>MABIMS</th><th>Penetapan pemerintah</th></tr>'+h+'</table>'}
+const KOTA=('Banda Aceh,5.55,95.32;Medan,3.59,98.67;Padang,-.95,100.35;Palembang,-2.99,104.76;Jakarta,-6.18,106.83;Bandung,-6.91,107.61;Yogyakarta,-7.8,110.37;Surabaya,-7.26,112.75;Pontianak,-.03,109.34;Banjarmasin,-3.32,114.59;Samarinda,-.5,117.15;Denpasar,-8.65,115.22;Mataram,-8.58,116.12;Kupang,-10.18,123.61;Makassar,-5.15,119.43;Manado,1.47,124.84;Ternate,.79,127.38;Ambon,-3.7,128.18;Sorong,-.88,131.25;Jayapura,-2.54,140.72;Merauke,-8.5,140.4;'+
+'Makkah,21.42,39.83;Madinah,24.47,39.61;Riyadh,24.71,46.68;Yerusalem,31.78,35.23;Kairo,30.04,31.24;Istanbul,41.01,28.98;Ankara,39.93,32.86;Baghdad,33.31,44.37;Teheran,35.69,51.39;Dubai,25.2,55.27;Doha,25.29,51.53;Muskat,23.59,58.41;Sanaa,15.37,44.19;Damaskus,33.51,36.29;Amman,31.95,35.93;Kabul,34.56,69.21;Karachi,24.86,67.01;Lahore,31.55,74.34;Delhi,28.61,77.21;Mumbai,19.08,72.88;Dhaka,23.81,90.41;Male,4.18,73.51;Kolombo,6.93,79.86;Tashkent,41.3,69.24;Almaty,43.24,76.89;Urumqi,43.83,87.62;Xian,34.34,108.94;Beijing,39.9,116.41;Yangon,16.87,96.2;Bangkok,13.76,100.5;Kuala Lumpur,3.14,101.69;Singapura,1.35,103.82;Brunei,4.9,114.94;Manila,14.6,120.98;Davao,7.19,125.46;Hong Kong,22.32,114.17;Seoul,37.57,126.98;Tokyo,35.68,139.69;'+
+'Port Moresby,-9.44,147.18;Sydney,-33.87,151.21;Melbourne,-37.81,144.96;Perth,-31.95,115.86;Noumea,-22.27,166.46;Suva,-18.14,178.44;Auckland,-36.85,174.76;Honolulu,21.31,-157.86;Anchorage,61.22,-149.9;Vancouver,49.28,-123.12;Los Angeles,34.05,-118.24;Edmonton,53.55,-113.49;Denver,39.74,-104.99;Meksiko,19.43,-99.13;Houston,29.76,-95.37;Chicago,41.88,-87.63;Toronto,43.65,-79.38;New York,40.71,-74.01;Havana,23.11,-82.37;Bogota,4.71,-74.07;Lima,-12.05,-77.04;Santiago,-33.45,-70.67;Caracas,10.48,-66.9;Paramaribo,5.85,-55.2;Buenos Aires,-34.6,-58.38;Sao Paulo,-23.55,-46.63;Recife,-8.05,-34.88;Praia,14.93,-23.51;Reykjavik,64.15,-21.94;'+
+'Dakar,14.72,-17.47;Casablanca,33.57,-7.59;Bamako,12.64,-8;London,51.51,-.13;Madrid,40.42,-3.7;Paris,48.86,2.35;Aljir,36.75,3.06;Lagos,6.52,3.38;Kano,12,8.52;Tunis,36.81,10.18;Berlin,52.52,13.4;Tripoli,32.89,13.19;Sarajevo,43.86,18.41;Kinshasa,-4.44,15.27;Cape Town,-33.92,18.42;Khartoum,15.5,32.56;Moskow,55.76,37.62;Addis Ababa,9.03,38.74;Nairobi,-1.29,36.82;Mogadishu,2.05,45.32;Dar es Salaam,-6.79,39.21;Balikpapan,-1.27,116.83;Palu,-.9,119.87;Kendari,-3.99,122.51;Jeddah,21.49,39.19;Kuwait,29.38,47.99;Baku,40.41,49.87;Ashgabat,37.96,58.33;Islamabad,33.68,73.05;Hyderabad,17.39,78.49;Kolkata,22.57,88.36;Chittagong,22.36,91.78;Hanoi,21.03,105.85;Phnom Penh,11.56,104.92;Kuching,1.55,110.34;Taipei,25.03,121.57;Osaka,34.69,135.5;Brisbane,-27.47,153.03;Kazan,55.8,49.11;Aden,12.79,45.02;Kampala,.35,32.58;Niamey,13.51,2.11;Accra,5.6,-.19;Abidjan,5.36,-4;Nouakchott,18.08,-15.98;Seattle,47.61,-122.33;Detroit,42.33,-83.05;Panama,8.98,-79.52').split(';').map(s=>{const[n,a,o]=s.split(',');return{n,lat:+a,lon:+o}});
+const SHOLAT=[['Subuh',-20,-1,'#b69cff'],['Zuhur',null,0,'#ffe36e'],['Asar','asr',1,'#5ee08a'],['Magrib',-.833,1,'#ff7a59'],['Isya',-18,1,'#53c7ff']];
+const wrap=x=>((x+540)%360)-180;
+const eqd=(b,t)=>A.EquatorFromVector(A.RotateVector(A.Rotation_EQJ_EQD(t),A.GeoVector(b,t,true)));
+function subpoint(b,t){const e=eqd(b,t);return{lat:e.dec,lon:wrap((e.ra-A.SiderealTime(t))*15),e}}
+function adzan(sun){const now=[],soon=[];
+ for(const c of KOTA){const H=wrap(c.lon-sun.lon),d=sun.lat*RAD,f=c.lat*RAD;
+  for(const[n,h,sg,col]of SHOLAT){let T=0;
+   if(sg){const a=h==='asr'?Math.atan(1/(1+Math.tan(Math.abs(f-d)))):h*RAD,x=(Math.sin(a)-Math.sin(f)*Math.sin(d))/(Math.cos(f)*Math.cos(d));if(Math.abs(x)>1)continue;T=sg*Math.acos(x)/RAD}
+   const m=wrap(H-T)*4;const r={...c,p:n,col,m};if(m>=0&&m<4)now.push(r);else if(m<0&&m>-8)soon.push(r)}}
+ return{now,soon:soon.sort((a,b)=>b.m-a.m).slice(0,4)}}
+const KAABA={n:'Ka’bah',lat:21.4225,lon:39.8262,p:'',col:'#f0c674'};
+function kiblat(a,o){const f=a*RAD,k=KAABA.lat*RAD,d=(KAABA.lon-o)*RAD;return(Math.atan2(Math.sin(d),Math.cos(f)*Math.tan(k)-Math.sin(f)*Math.cos(d))/RAD+360)%360}
+function jarak(a,o){const f=a*RAD,k=KAABA.lat*RAD,x=Math.sin((k-f)/2)**2+Math.cos(f)*Math.cos(k)*Math.sin((KAABA.lon-o)*RAD/2)**2;return 12742*Math.asin(Math.sqrt(x))}
+function titik(lat,lon,sun){const H=wrap(lon-sun.lon),f=lat*RAD,d=sun.lat*RAD,r=[];
+ for(const[n,h,sg]of[...SHOLAT,['Terbit',-.833,-1]]){let T=0;if(sg){const a=h==='asr'?Math.atan(1/(1+Math.tan(Math.abs(f-d)))):h*RAD,x=(Math.sin(a)-Math.sin(f)*Math.sin(d))/(Math.cos(f)*Math.cos(d));if(Math.abs(x)>1)continue;T=sg*Math.acos(x)/RAD}r.push({n,ago:(wrap(H-T)*4+1440)%1440})}
+ r.sort((a,b)=>a.ago-b.ago);const nx=r[r.length-1];return{now:r[0].n,next:nx.n,in:Math.ceil(1440-nx.ago)}}
+let ac=null,target=0,picked=null;
+function chime(){[523,659,784].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.45;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.5)})}
+$('snd').onclick=()=>{if(ac){ac.close();ac=null}else{ac=new(window.AudioContext||window.webkitAudioContext)();chime()}$('snd').textContent='Bunyi: '+(ac?'aktif':'mati');$('snd').setAttribute('aria-pressed',!!ac)};
+const li=(r,t)=>`<li><span><b>${r.n}</b><br><small style="color:${r.col}">${r.p}</small></span><small>${t}</small></li>`;
+let calling=[];
+function panel(){const r=adzan(subpoint(B.Sun,A.MakeTime(new Date(sim))));calling=r.now;
+ $('adzn').textContent=r.now.length?r.now.length+' kota dalam daftar saat ini':'Belum ada kota dalam daftar menit ini. Ikuti garis di globe.';
+ $('adz').innerHTML=r.now.map(x=>li(x,x.m<1?'baru mulai':Math.floor(x.m)+' menit lalu')).join('');
+ $('soon').innerHTML=r.soon.map(x=>li(x,Math.ceil(-x.m)+' menit lagi')).join('')}
+function route(){const t=['peta','jadwal','data','hilal','kalender','prediksi'].find(x=>'#'+x===location.hash)||'peta';
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.dataset.t===t));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+t))}
+addEventListener('hashchange',route);route();
+$('simt').onchange=e=>{const v=Date.parse(e.target.value+'Z');if(v){sim=v-L.tz*36e5;$('speed').value=0;data()}e.target.blur()};
+$('nowb').onclick=()=>{sim=Date.now();$('speed').value=1;data()};
+refresh();tick();setInterval(tick,1000);
+
+/*PETA*/
+let pm=null,sat=true,marks=[],peta=false;
+const ML='https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl';
+const msg=t=>$('pinfo').textContent=t;
+async function gaya(){const s=await(await fetch('https://tiles.openfreemap.org/styles/liberty')).json();
+ s.projection={type:'globe'};
+ if(sat){s.sources.sat={type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Citra © Esri, Maxar, Earthstar Geographics'};
+  s.layers=[{id:'sat',type:'raster',source:'sat'},...s.layers.filter(l=>['line','symbol','fill-extrusion'].includes(l.type))];
+  s.layers.forEach(l=>{if(l.type==='symbol')l.paint={...l.paint,'text-color':'#fff','text-halo-color':'#000','text-halo-width':1.4};if(l.type==='fill-extrusion')l.paint={...l.paint,'fill-extrusion-opacity':.75}})}
+ return s}
+function garisKiblat(){const v=(a,o)=>[Math.cos(a*RAD)*Math.cos(o*RAD),Math.cos(a*RAD)*Math.sin(o*RAD),Math.sin(a*RAD)];
+ const a=v(L.lat,L.lon),b=v(KAABA.lat,KAABA.lon),w=Math.acos(a.reduce((s,x,i)=>s+x*b[i],0));
+ return{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:Array.from({length:129},(_,k)=>{const t=k/128,p=a.map((x,i)=>(Math.sin((1-t)*w)*x+Math.sin(t*w)*b[i])/Math.sin(w));return[Math.atan2(p[1],p[0])/RAD,Math.asin(p[2])/RAD]})}}}
+function gelombang(){const s=subpoint(B.Sun,A.MakeTime(new Date(sim))),d=s.lat*RAD,band=[],front=[],night=[];
+ for(const[n,h,sg,col]of SHOLAT){const e=[];for(let la=-64;la<=64;la+=2){const f=la*RAD;let T=0;
+   if(sg){const a=h==='asr'?Math.atan(1/(1+Math.tan(Math.abs(f-d)))):h*RAD,x=(Math.sin(a)-Math.sin(f)*Math.sin(d))/(Math.cos(f)*Math.cos(d));if(Math.abs(x)>1)continue;T=sg*Math.acos(x)/RAD}
+   let lo=s.lon+T;if(e.length){const p=e[e.length-1][0];lo=p+wrap(lo-p)}e.push([lo,la])}
+  front.push({type:'Feature',properties:{col},geometry:{type:'LineString',coordinates:e}});
+  for(const[a,b,o]of[[0,1,.6],[1,3,.3],[3,6,.13]])band.push({type:'Feature',properties:{col,o},geometry:{type:'Polygon',coordinates:[[...e.map(p=>[p[0]+a,p[1]]),...e.map(p=>[p[0]+b,p[1]]).reverse(),[e[0][0]+a,e[0][1]]]]}})}
+ const t=Math.tan(d||1e-6),ed=s.lat>0?-85:85;for(let lo=-180;lo<=180;lo+=3)night.push([lo,Math.max(-85,Math.min(85,Math.atan(-Math.cos((lo-s.lon)*RAD)/t)/RAD))]);
+ night.push([180,ed],[-180,ed],night[0]);
+ const fc=features=>({type:'FeatureCollection',features});
+ return{band:fc(band),front:fc(front),night:fc([{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[night]}}])}}
+function lapisan(){if(!pm.getSource('kib')){
+  const g=gelombang(),atas=pm.getStyle().layers.find(l=>l.type==='symbol')?.id,z=(a,b)=>['interpolate',['linear'],['zoom'],3,a,9,b];
+  for(const k in g)pm.addSource(k,{type:'geojson',data:g[k]});
+  pm.addLayer({id:'night',type:'fill',source:'night',paint:{'fill-color':'#020617','fill-opacity':z(.5,.1)}},atas);
+  pm.addLayer({id:'band',type:'fill',source:'band',paint:{'fill-color':['get','col'],'fill-opacity':z(['get','o'],['*',['get','o'],.15])}},atas);
+  pm.addLayer({id:'glow',type:'line',source:'front',paint:{'line-color':['get','col'],'line-width':10,'line-blur':8,'line-opacity':z(.9,.3)}},atas);
+  pm.addLayer({id:'front',type:'line',source:'front',paint:{'line-color':['get','col'],'line-width':2}},atas);pm.addSource('kib',{type:'geojson',data:garisKiblat()});pm.addLayer({id:'kib',type:'line',source:'kib',paint:{'line-color':'#f0c674','line-width':3}})}}
+function tandai(){if(!pm)return;marks.forEach(m=>m.remove());
+ marks=[{n:'Lokasi Anda',p:'',col:'#4cd7c4',lat:L.lat,lon:L.lon},KAABA,...calling].map(c=>{const e=document.createElement('div');e.className=c.p?'mk w':'mk';e.style.color=c.col;e.innerHTML=`<i></i>${c.n} ${c.p}`;return new maplibregl.Marker({element:e,anchor:'left',offset:[-5,0],opacityWhenCovered:0}).setLngLat([c.lon,c.lat]).addTo(pm)});
+ pm.getSource('kib')?.setData(garisKiblat())}
+function info(lat,lon,nama){const r=titik(lat,lon,subpoint(B.Sun,A.MakeTime(new Date(sim))));const id=Math.abs(lat)<=11.5&&lon>=94&&lon<=142;
+ const el=new maplibregl.Popup().setLngLat([lon,lat]).setHTML(`<div style="color:#111"><b></b><br>${r.now==='Terbit'?'Setelah matahari terbit':'Waktu '+r.now}<br>${r.next} ${Math.floor(r.in/60)} jam ${r.in%60} menit lagi<br>Kiblat ${num(kiblat(lat,lon),1)}°</div>`).addTo(pm).getElement();el.querySelector('b').textContent=nama||num(lat,4)+', '+num(lon,4);
+ if(id){const b=document.createElement('button');b.textContent='Pakai lokasi ini';b.onclick=()=>{L={...L,lat:+lat.toFixed(4),lon:+lon.toFixed(4),tz:lon<114.5?7:lon<126?8:9};refresh();tandai()};el.querySelector('.maplibregl-popup-content div').appendChild(b)}}
+async function bukaPeta(){if(peta)return pm&&pm.resize();peta=true;msg('Memuat peta…');
+ try{const c=document.createElement('link');c.rel='stylesheet';c.href=ML+'.css';document.head.appendChild(c);
+  await new Promise((ok,no)=>{const s=document.createElement('script');s.src=ML+'.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+  pm=new maplibregl.Map({container:'map',style:await gaya(),center:[L.lon,L.lat],zoom:1.8,maxZoom:19,maxPitch:70});
+  pm.addControl(new maplibregl.NavigationControl({visualizePitch:true}));pm.addControl(new maplibregl.FullscreenControl());
+  pm.addControl(new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true},trackUserLocation:true}));
+  pm.on('style.load',()=>{lapisan();tandai()});pm.on('click',e=>{const p=e.lngLat.wrap();info(p.lat,p.lng)});
+  msg('Ketuk peta untuk melihat waktu salat di titik itu.')}
+ catch(e){peta=false;msg('Peta gagal dimuat. Pastikan halaman ini di-hosting sendiri dan tersambung internet.')}}
+$('rumah').onclick=()=>pm&&pm.flyTo({center:[L.lon,L.lat],zoom:17,pitch:60,duration:6000});
+$('jauh').onclick=()=>pm&&pm.flyTo({center:[L.lon,L.lat],zoom:1.8,pitch:0,bearing:0,duration:3000});
+$('jenis').onclick=async()=>{if(!pm)return;sat=!sat;$('jenis').textContent=sat?'Peta jalan':'Satelit';pm.setStyle(await gaya(),{diff:false})};
+async function cari(){const q=$('q').value.trim();if(!q||!pm)return;msg('Mencari…');
+ try{const r=(await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q))).json())[0];
+  if(!r)return msg('Tempat tidak ditemukan.');pm.flyTo({center:[+r.lon,+r.lat],zoom:16,pitch:55,duration:5000});info(+r.lat,+r.lon,r.display_name);msg('Data tempat © OpenStreetMap.')}
+ catch(e){msg('Pencarian gagal. Coba lagi.')}}
+$('go').onclick=cari;$('q').onkeydown=e=>{if(e.key==='Enter')cari()};
+const aktif=()=>document.querySelector('[data-t=peta]').classList.contains('on');
+let lalu=Date.now(),tik=0,kunci='';
+setInterval(()=>{const n=Date.now();sim+=(n-lalu)*+$('speed').value;lalu=n;tik++;
+ if(tik%10===1){panel();if(document.activeElement!==$('simt'))$('simt').value=local(sim).slice(0,16);if(+$('speed').value)data()}
+ if(!pm||!aktif()||!pm.getSource('front'))return;
+ pm.setPaintProperty('glow','line-width',9+7*Math.sin(n/300));
+ if(tik%(Math.abs(+$('speed').value)>1?2:10)===0){const g=gelombang();for(const k in g)pm.getSource(k).setData(g[k])}
+ const k=calling.map(c=>c.n+c.p).join();if(k!==kunci){kunci=k;tandai()}},100);
+addEventListener('hashchange',()=>{if(aktif())bukaPeta()});
+if(aktif())bukaPeta();
+</script>
+</body>
+</html>

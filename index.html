@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ummativerse | Satu pintu untuk kebutuhan umat</title>
+<meta name="description" content="Ummativerse mengumpulkan alat bantu ibadah, keluarga, dan kehidupan sehari-hari muslim dalam satu tempat: kalkulator waris, Ruang Bintang Islam, dan banyak lagi.">
+<meta property="og:title" content="Ummativerse, satu pintu untuk kebutuhan umat">
+<meta property="og:description" content="Kalkulator waris, jadwal salat dan hilal, serta layanan muslim lainnya dalam satu web.">
+<meta name="theme-color" content="#0a4a44">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--mist:#eaf0ee;--paper:#fff;--ink:#122a2b;--ink2:#506866;--line:#d5dfdc;--pine:#0d5f57;--pine-d:#0a4a44;--pine-t:#e1f0ed;--gold:#f2b53a}
+@media(prefers-color-scheme:dark){:root{--mist:#0d1918;--paper:#142524;--ink:#e7f1ef;--ink2:#9db4b1;--line:#27403d;--pine:#4fd6c2;--pine-t:#123a36}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:var(--pine-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");color:#fff}
+.hero-in{max-width:1180px;margin:0 auto;padding:46px 18px 54px}
+.hero h1{margin:0 0 12px;max-width:760px;font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+.hero p{margin:0;max-width:600px;font-size:1.06rem;color:#d4e6e2}
+#uv-count{margin-top:20px;display:inline-block;padding:7px 14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.9rem}
+#uv-count b{color:var(--gold)}
+#uv-count span{opacity:.75}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 18px 10px}
+.grp{margin-bottom:30px}
+.grp h2{margin:0 0 12px;font-size:1.25rem;font-weight:800;letter-spacing:-.015em}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{position:relative;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:18px;border-radius:16px;text-decoration:none;color:inherit}
+.card .ic{grid-row:1 / 3;width:48px;height:48px;border-radius:14px;display:grid;place-items:center}
+.card h3{margin:0;font-size:1.05rem;font-weight:700;line-height:1.3}
+.card p{margin:4px 0 0;color:var(--ink2);font-size:.9rem}
+.card .chip{grid-column:2;justify-self:start;margin-top:10px;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.card.ready{background:var(--paper);border:1.5px solid var(--line);transition:border-color .15s,transform .15s}
+.card.ready:hover{border-color:var(--pine);transform:translateY(-2px)}
+.card.ready:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+.card.ready .ic{background:var(--pine-t);color:var(--pine)}
+.card.ready .chip{background:var(--pine);color:var(--paper)}
+@media(prefers-color-scheme:dark){.card.ready .chip{color:#08302c}}
+.card.soon{border:1.5px dashed var(--line);background:transparent}
+.card.soon .ic{background:color-mix(in srgb,var(--ink2) 12%,transparent);color:var(--ink2)}
+.card.soon h3{color:var(--ink2)}
+.card.soon .chip{border:1px solid var(--line);color:var(--ink2)}
+@media(prefers-reduced-motion:reduce){.card.ready{transition:none}.card.ready:hover{transform:none}}
+.note{max-width:760px;margin:0 0 20px;color:var(--ink2);font-size:.9rem}
+</style>
+</head>
+<body>
+<div id="uv-bar"></div>
+<script src="assets/site.js" data-root="" data-active=""></script>
+
+<div class="hero"><div class="hero-in">
+  <h1>Satu pintu untuk kebutuhan umat</h1>
+  <p>Ummativerse mengumpulkan alat bantu ibadah, keluarga, dan kehidupan sehari-hari muslim dalam satu tempat. Layanan yang sudah ada gratis dipakai dan tidak perlu akun.</p>
+  <div id="uv-count"></div>
+</div></div>
+
+<main class="wrap" id="layanan">
+  <p class="note">Layanan bertanda "Segera hadir" sedang disiapkan. Yang sudah siap bisa langsung dibuka.</p>
+  <div id="uv-grid"><noscript><p>Buka <a href="waris/">Kalkulator Waris</a> atau <a href="ruang-bintang/">Ruang Bintang Islam</a>.</p></noscript></div>
+</main>
+</body>
+</html>
