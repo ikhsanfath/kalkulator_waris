@@ -19,8 +19,8 @@
       desc: 'Jadwal salat, arah kiblat, globe realtime, simulasi hilal, kalender Hijriah, dan perkiraan hari raya.' },
     { id: 'waris', nama: 'Kalkulator Waris', href: 'waris/', ready: true, group: GROUPS[0],
       desc: 'Hitung pembagian warisan menurut hukum Islam. Atur harta dan keluarga, hasil langsung muncul.' },
-    { id: 'zakat', nama: 'Kalkulator Zakat', ready: false, group: GROUPS[0],
-      desc: 'Hitung zakat penghasilan, emas, dan harta lainnya dengan mudah.' },
+    { id: 'zakat', nama: 'Kalkulator Zakat', href: 'zakat/', ready: true, group: GROUPS[0],
+      desc: 'Hitung zakat penghasilan, emas, perdagangan, pertanian, ternak, dan fitrah.' },
     { id: 'haid', nama: 'Haid Tracker', ready: false, group: GROUPS[0],
       desc: 'Catat siklus haid dan bantu memahami hukum ibadah yang berkaitan.' },
     { id: 'undangan', nama: 'Undangan Digital', ready: false, group: GROUPS[1],
@@ -62,9 +62,16 @@
     if (!el) return;
     el.className = 'uv-bar';
     el.innerHTML = '<div class="uv-in"><a class="uv-brand" href="' + (root || './') + '">' + LOGO + 'Ummativerse</a>' +
-      '<div class="uv-links" role="navigation" aria-label="Layanan Ummativerse">' +
-      ready.map(function (m) { return '<a href="' + root + m.href + '"' + (m.id === active ? ' aria-current="page"' : '') + '>' + m.nama + '</a>'; }).join('') +
-      '</div></div>';
+      '<details class="uv-menu"><summary>Menu</summary><nav class="uv-panel" aria-label="Layanan Ummativerse">' +
+      '<a href="' + (root || './') + '">Beranda</a>' +
+      GROUPS.map(function (g) {
+        var ms = ready.filter(function (m) { return m.group === g; });
+        return ms.length ? '<p>' + g + '</p>' + ms.map(function (m) { return '<a href="' + root + m.href + '"' + (m.id === active ? ' aria-current="page"' : '') + '>' + m.nama + '</a>'; }).join('') : '';
+      }).join('') +
+      '</nav></details></div>';
+    var menu = el.querySelector('.uv-menu');
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
   }
 
   function foot() {

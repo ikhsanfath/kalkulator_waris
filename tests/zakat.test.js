@@ -1,0 +1,10 @@
+const a=require('assert'),Z=require('../zakat/zakat.js');
+a.equal(Z.penghasilan(10e6,'bulan').zakat,250000);
+a.equal(Z.penghasilan(7e6,'bulan').wajib,false);
+a.equal(Z.dagang({hargaEmas:1.5e6,stok:2e8,kas:4e7,piutang:3e7,utang:5e7,haul:true}).zakat,5500000);
+a.equal(Z.tani(2000,'alami').kg,200);
+a.equal(Z.ternak('kambing',350),'3 ekor kambing/domba');
+a.equal(Z.ternak('kambing',400),'4 ekor kambing/domba');
+a.match(Z.ternak('sapi',70),/1 ekor tabi.*1 ekor musinnah/);
+a.equal(Z.rikaz(1e8),2e7);
+console.log('zakat: lulus');

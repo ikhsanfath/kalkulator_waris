@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Zakat | Ummativerse</title>
+<meta name="description" content="Hitung zakat penghasilan, emas, tabungan, perdagangan, pertanian, ternak, fitrah, dan rikaz. Berjalan penuh di browser Anda.">
+<meta name="theme-color" content="#0a4a44">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root{--mist:#eaf0ee;--paper:#fff;--ink:#122a2b;--ink2:#506866;--line:#d5dfdc;--pine:#0d5f57;--pine-d:#0a4a44;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--mist:#0d1918;--paper:#142524;--ink:#e7f1ef;--ink2:#9db4b1;--line:#27403d;--pine:#4fd6c2;--on:#08302c;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 18px}
+h1{margin:0 0 6px;font-size:clamp(1.7rem,5vw,2.3rem);letter-spacing:-.02em}
+.sub,small{color:var(--ink2)}
+nav.t{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+button{font:600 .9rem inherit;font-family:inherit;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:var(--on)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+label{display:block;margin-bottom:14px;font-weight:600;font-size:.92rem}
+input,select{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--mist);color:var(--ink);font:inherit}
+input[type=checkbox]{display:inline;width:auto;margin:0 8px 0 0}
+:focus-visible{outline:3px solid #f2b53a;outline-offset:2px}
+#out{margin-top:14px;padding:20px;border-radius:18px;background:#0a4a44;color:#fff}
+#out b{display:block;font-size:1.8rem;color:#f2b53a;line-height:1.25;overflow-wrap:anywhere}
+.note{margin-top:14px;font-size:.88rem;color:var(--ink2)}
+.g{margin-top:28px}.g h2{font-size:1.25rem}.g details{margin-bottom:10px;padding:14px 18px}summary{cursor:pointer;font-weight:700}dt{font-weight:700;margin-top:10px}dd{margin:0;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div id="uv-bar"></div>
+<script src="../assets/site.js" data-root="../" data-active="zakat"></script>
+<main>
+<h1>Kalkulator Zakat</h1>
+<p class="sub">Pilih jenis harta, isi angkanya, hasil langsung muncul. Data tidak dikirim ke mana pun.</p>
+<nav class="t" id="tabs" aria-label="Jenis zakat"></nav>
+<form class="box" id="f"></form>
+<div id="out" aria-live="polite"></div>
+<p class="note" id="note"></p>
+<section class="g"><h2>Panduan singkat</h2><details class="box"><summary>Apakah semua jenis zakat wajib saya tunaikan?</summary><p>Tidak. Zakat fitrah berlaku bagi hampir setiap Muslim yang mampu memenuhi kebutuhan pokoknya. Zakat mal hanya wajib untuk harta yang Anda miliki dan memenuhi syaratnya. Yang tidak punya ternak, misalnya, tidak membayar zakat ternak.</p></details><details class="box"><summary>Apakah membayar zakat mal saja sudah cukup?</summary><p>Tidak. Zakat mal dan zakat fitrah adalah kewajiban terpisah dan tidak saling menggantikan. Zakat mal juga dihitung untuk semua harta yang kena, bukan satu jenis saja. Harta yang sama jangan dihitung dua kali. Zakat juga tidak menggantikan pajak.</p></details><details class="box"><summary>Kapan tiap zakat menjadi wajib?</summary><p><b>Fitrah.</b> Muslim yang hidup saat akhir Ramadan dan awal Syawal, dengan kelebihan makanan pokok untuk malam dan hari raya. Dibayar: sebelum salat idulfitri.</p><p><b>Emas, perak, tabungan.</b> Milik penuh, mencapai 85 g emas (perak 595 g), bertahan 1 tahun hijriah. Dibayar: saat haul.</p><p><b>Perdagangan.</b> Harta diniatkan untuk dijual, mencapai senilai 85 g emas, 1 tahun. Dibayar: saat haul.</p><p><b>Penghasilan.</b> Penghasilan halal mencapai nisab (pendapat ulama kontemporer, Fatwa MUI 3/2003). Dibayar: saat diterima atau akhir tahun.</p><p><b>Pertanian.</b> Panen mencapai 653 kg gabah; jenis tanaman yang wajib berbeda antarmazhab. Dibayar: saat panen.</p><p><b>Ternak.</b> Kambing 40, sapi 30, atau unta 5 ekor; digembalakan; 1 tahun. Dibayar: saat haul.</p><p><b>Rikaz.</b> Menemukan harta terpendam peninggalan masa lampau. Dibayar: saat ditemukan.</p></details><details class="box"><summary>Syarat umum dan kasus khusus</summary><p>Syarat zakat mal: Muslim, harta halal, milik penuh, mencapai nisab, dan haul bila disyaratkan.</p><p>Rumah tinggal, kendaraan pribadi, dan perabot tidak dizakati.</p><p>Harta anak yatim atau anak kecil: menurut mayoritas ulama tetap dizakati lewat walinya; mazhab Hanafi berbeda, kecuali untuk hasil pertanian dan fitrah.</p><p>Zakat yang terlewat di tahun lalu tetap menjadi tanggungan dan perlu dibayar.</p><p>Tabungan dari gaji yang sudah dizakati: ulama berbeda pendapat apakah dihitung lagi saat haul. Ikuti pedoman lembaga zakat atau ustaz Anda.</p></details><details class="box"><summary>Istilah dalam zakat</summary><dl><dt>Muzakki</dt><dd>Orang yang wajib membayar zakat.</dd><dt>Mustahik</dt><dd>Orang yang berhak menerima zakat.</dd><dt>Asnaf</dt><dd>Delapan golongan penerima: fakir, miskin, amil, mualaf, riqab (budak), gharimin, fisabilillah, ibnu sabil.</dd><dt>Fakir dan miskin</dt><dd>Fakir hampir tidak punya penghasilan; miskin punya tetapi tidak mencukupi. Perinciannya diperselisihkan ulama.</dd><dt>Amil</dt><dd>Petugas atau lembaga pengelola zakat.</dd><dt>Gharimin</dt><dd>Orang berutang yang memenuhi syarat menerima zakat.</dd><dt>Fisabilillah</dt><dd>Di jalan Allah; luas cakupannya diperselisihkan.</dd><dt>Ibnu sabil</dt><dd>Musafir yang kehabisan bekal dalam perjalanan yang halal.</dd><dt>Nisab</dt><dd>Batas minimal harta yang membuat zakat wajib.</dd><dt>Haul</dt><dd>Masa kepemilikan satu tahun hijriah, sekitar 354 hari.</dd><dt>Kadar</dt><dd>Bagian yang dikeluarkan, misalnya 2,5%.</dd><dt>Zakat mal</dt><dd>Zakat atas harta.</dd><dt>Zakat fitrah</dt><dd>Zakat jiwa di akhir Ramadan.</dd><dt>Sha’</dt><dd>Takaran makanan untuk fitrah, di Indonesia 2,5 kg atau 3,5 liter beras.</dd><dt>Wasaq</dt><dd>Takaran hasil panen; nisab pertanian 5 wasaq.</dd><dt>Rikaz</dt><dd>Harta terpendam peninggalan masa lampau.</dd><dt>Infak</dt><dd>Pengeluaran harta untuk kebaikan, tanpa nisab.</dd><dt>Sedekah</dt><dd>Pemberian sukarela, bisa berupa harta atau perbuatan baik.</dd><dt>Wakaf</dt><dd>Menahan pokok harta, manfaatnya untuk umum.</dd><dt>Fidyah</dt><dd>Pengganti puasa dalam keadaan tertentu; bukan zakat.</dd></dl></details></section>
+<p class="note">Alat bantu hitung, bukan fatwa. Ada perbedaan pendapat ulama, terutama soal zakat profesi, perhiasan, dan utang. Salurkan kepada mustahik (QS. At-Taubah: 60) atau lewat BAZNAS/LAZ resmi.</p>
+</main>
+<script src="zakat.js"></script>
+<script>
+const rp=v=>'Rp'+Math.round(v).toLocaleString('id-ID');
+const N=(k,l)=>[k,l,'num'], EMAS=N('hargaEmas','Harga emas murni per gram hari ini (Rp)'), HAUL=['haul','Sudah dimiliki 1 tahun hijriah (haul)','cek'];
+const T={
+penghasilan:['Penghasilan',[['periode','Periode','sel',[['bulan','Per bulan'],['tahun','Per tahun']]],N('total','Total penghasilan halal, bruto (Rp)')],'Nisab BAZNAS 2026: '+rp(Zakat.NISAB_BULAN)+' per bulan atau '+rp(Zakat.NISAB_TAHUN)+' per tahun. Kadar 2,5%.'],
+harta:['Emas & tabungan',[EMAS,N('kas','Uang tunai, tabungan, deposito (Rp)'),N('gram','Emas simpanan (gram murni)'),N('investasi','Investasi lain yang wajib dizakati (Rp)'),N('utang','Utang jatuh tempo (Rp)'),HAUL],'Nisab 85 gram emas, kadar 2,5%. Perhiasan yang dipakai wajar: menurut mazhab Syafi’i, Maliki, dan Hanbali tidak dihitung; menurut Hanafi dihitung.'],
+dagang:['Perdagangan',[EMAS,N('stok','Nilai stok barang (Rp)'),N('kas','Kas dan saldo usaha, termasuk marketplace (Rp)'),N('piutang','Piutang yang bisa ditagih (Rp)'),N('utang','Utang usaha jangka pendek (Rp)'),HAUL],'Aset tetap (gedung, mesin, kendaraan operasional) tidak dihitung. Jangan isi ulang uang ini di tab tabungan.'],
+perak:['Perak',[N('gram','Berat perak (gram)'),N('harga','Harga perak per gram (Rp)'),HAUL],'Nisab 595 gram, kadar 2,5%.'],
+tani:['Pertanian',[N('kg','Hasil panen (kg gabah)'),['air','Pengairan','sel',[['alami','Hujan atau alami (10%)'],['biaya','Berbiaya (5%)'],['campur','Campuran seimbang (7,5%)']]]],'Nisab 653 kg gabah, dibayar tiap panen.'],
+ternak:['Ternak',[['jenis','Jenis','sel',[['kambing','Kambing / domba'],['sapi','Sapi / kerbau'],['unta','Unta']]],N('jml','Jumlah ekor'),HAUL],'Berlaku untuk ternak gembalaan. Ternak kandang untuk bisnis dihitung sebagai perdagangan.'],
+fitrah:['Fitrah',[N('jiwa','Jumlah jiwa'),N('harga','Nilai uang per jiwa (Rp)')],'Rp50.000 adalah ketetapan BAZNAS RI 2026; daerah bisa berbeda. Tunaikan sebelum salat Idulfitri.'],
+rikaz:['Rikaz',[N('nilai','Nilai harta temuan (Rp)')],'Kadar 20%, tanpa haul. Hanya untuk harta terpendam peninggalan masa lampau.']};
+const f=document.getElementById('f'),out=document.getElementById('out'),tabs=document.getElementById('tabs');
+let cur,saved={hargaEmas:'',harga:''};
+const show=(a,b,c='')=>out.innerHTML=a+'<b>'+b+'</b>'+c;
+function hitung(){
+ const d={};for(const e of f.elements){d[e.name]=e.type==='checkbox'?e.checked:e.dataset.num?e.value.replace(/\./g,'').replace(',','.'):e.value}
+ if(d.hargaEmas!==undefined)saved.hargaEmas=f.elements.hargaEmas.value;
+ if(cur==='tani'){const r=Zakat.tani(d.kg,d.air);return show('Zakat hasil panen',r.wajib?r.kg.toLocaleString('id-ID')+' kg gabah':'Belum wajib',r.wajib?'':'Panen belum mencapai 653 kg.')}
+ if(cur==='ternak'){const r=Zakat.ternak(d.jenis,d.jml);return show('Zakat ternak',d.haul&&r?r:'Belum wajib',d.haul?(r?'':'Jumlah belum mencapai nisab.'):'Belum haul.')}
+ if(cur==='fitrah'){const r=Zakat.fitrah(d.jiwa,d.harga);return show('Zakat fitrah '+r.jiwa+' jiwa',r.kg.toLocaleString('id-ID')+' kg beras','atau '+rp(r.rupiah))}
+ if(cur==='rikaz')return show('Zakat rikaz',rp(Zakat.rikaz(d.nilai)));
+ const r=cur==='penghasilan'?Zakat.penghasilan(d.total,d.periode):cur==='perak'?(+d.harga?Zakat.perak(d.gram,d.harga,d.haul):null):Zakat[cur](d);
+ if(!r)return show('Menunggu data','Isi harga per gram');
+ show('Zakat yang dikeluarkan',r.wajib?rp(r.zakat):'Belum wajib','Dasar hitung '+rp(r.dasar)+'. Nisab '+rp(r.nisab)+'.'+(!r.wajib&&d.haul===false?' Haul belum dicentang.':''))
+}
+function buka(k){cur=k;const[,fields,note]=T[k];
+ f.innerHTML=fields.map(([id,l,t,o])=>t==='cek'?`<label><input type="checkbox" name="${id}">${l}</label>`:t==='sel'?`<label>${l}<select name="${id}">${o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label>`:`<label>${l}<input name="${id}" data-num="1" inputmode="decimal" placeholder="0" autocomplete="off"></label>`).join('');
+ if(f.elements.hargaEmas)f.elements.hargaEmas.value=saved.hargaEmas;
+ if(k==='fitrah')f.elements.harga.value='50.000';
+ document.getElementById('note').textContent=note;
+ for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.k===k);hitung()}
+for(const k in T){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=T[k][0];b.onclick=()=>buka(k);tabs.append(b)}
+f.addEventListener('input',e=>{const t=e.target;if(t.dataset.num){const[a,...c]=t.value.replace(/[^\d,]/g,'').split(',');t.value=a.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(c.length?','+c.join(''):'')}hitung()});
+f.onsubmit=e=>e.preventDefault();
+buka('penghasilan');
+</script>
+</body>
+</html>
