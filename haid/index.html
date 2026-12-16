@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haid Tracker untuk Akhwat | Ummativerse</title>
+<meta name="description" content="Pelacak siklus haid buat muslimah: catat gejala, pahami fase siklus, panduan ibadah, dan pelacak qada puasa. Datamu tersimpan di perangkatmu sendiri.">
+<meta name="theme-color" content="#0a4a44">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root{--mist:#fffaf6;--card:#faefe7;--ink:#2a2220;--ink2:#8c7b75;--line:#ecd3c2;--acc:#b0506d;--on:#fff;--bl:#d22856;--hd:#6b4238;--gold:#ebbd9d;--rfc:#a65f27;--r1:#d22856;--r2:#ffa0b8;--r3:#ebbd9d;--r4:#d7b0bb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 110px}
+h1,h2,.ser{font-family:"EB Garamond",Georgia,serif;color:var(--hd);font-weight:600}
+h1{font-size:1.9rem;line-height:1.15;margin:0}h2{font-size:1.3rem;margin:0 0 8px}
+.mut{color:var(--ink2);font-size:.88rem}
+.lb{font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin:22px 0 8px;font-weight:600}
+.top{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.top button{border:1.5px solid var(--line);background:none;border-radius:999px;padding:5px 12px;font-size:.84rem;color:var(--ink2);cursor:pointer}
+.top button[aria-current=true]{background:var(--card);color:var(--hd);font-weight:700}
+.card{background:var(--card);border-radius:22px;padding:18px 20px;margin-bottom:12px}
+.rf{background:var(--rfc);color:#fff;border-radius:22px;padding:16px 20px;font-weight:600}
+.hd{background:var(--bl);color:#fff;border-radius:22px;padding:16px;text-align:center;margin-top:8px}
+.hd summary{cursor:pointer;color:#fff;font-size:1.3rem;list-style:none}.hd p{margin:6px 0 0;font-weight:500}
+.btn{border:1.5px solid var(--acc);background:var(--acc);color:var(--on);padding:10px 20px;border-radius:999px;font-weight:700;font-size:.92rem;cursor:pointer;margin:4px 6px 0 0}
+.btn.gh{background:transparent;color:var(--acc)}
+.msg{border-radius:14px;padding:10px 14px;margin:8px 0 0;font-size:.88rem;background:var(--card);border:1px solid var(--line)}
+.fl{display:block;font-weight:600;font-size:.9rem;margin-top:12px}
+.fl input,.fl select,.fl textarea{display:block;width:100%;margin-top:4px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--mist)}
+.fl input[type=range]{padding:0;accent-color:var(--acc)}
+.ch{display:inline-block;margin:5px 6px 0 0;cursor:pointer}.ch input{position:absolute;opacity:0}
+.ch span{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--mist);border:1.5px solid var(--line);font-size:.9rem}
+.ch input:checked+span{background:var(--gold);border-color:var(--gold);color:#2b1d00;font-weight:600}
+.ch input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.rg{position:relative;max-width:340px;margin:12px auto 0}.rg svg{width:100%;display:block}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24%;font-size:.88rem}
+.lp{position:absolute;left:10%;top:8%;transform:rotate(-28deg);border:0;background:var(--bl);color:#fff;padding:6px 16px;border-radius:999px;font-weight:700;font-size:.84rem;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.cal i{font-style:normal;text-align:center;font-size:.76rem;color:var(--ink2)}
+.d{aspect-ratio:1;border:1.5px solid var(--line);border-radius:50%;background:var(--mist);cursor:pointer;font-weight:500;position:relative;padding:0}
+.d small{position:absolute;right:2px;bottom:0;font-size:.58rem;color:var(--ink2)}
+.d.pe,.d.sel{background:var(--bl);border-color:var(--bl);color:#fff}.d.pe small,.d.sel small{color:#fff}
+.d.pr{border:2px dashed var(--bl)}.d.fw{background:color-mix(in srgb,var(--gold) 40%,var(--mist))}
+.d.ov::before{content:"";position:absolute;top:3px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--rfc)}
+.d.lg::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc)}
+.d.td{box-shadow:0 0 0 2px var(--ink)}.d.x{visibility:hidden}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--ink2);margin-top:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.row input,.row select{padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--mist)}
+.fp{display:flex;gap:6px;align-items:flex-end}.fp button{flex:1;background:var(--acc);color:var(--on);border:0;border-radius:18px;padding:10px 2px;cursor:pointer;font-size:.8rem;line-height:1.3}
+.fp button[aria-pressed=true]{padding:18px 2px;font-weight:700}.fp button.off{opacity:.4}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:10px}.st div{background:var(--card);border-radius:18px;text-align:center;padding:14px}.st b{display:block;font-size:2rem;font-family:"EB Garamond",serif;color:var(--hd)}
+.qi{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:12px 14px;margin-top:8px}.qi.dn .t{text-decoration:line-through;opacity:.6}.qi .t{flex:1}
+.ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--acc);background:none;cursor:pointer;color:var(--on)}.ck.on{background:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td{padding:6px 4px;border-bottom:1px solid var(--line)}
+dialog{border:0;border-radius:24px;padding:20px;width:min(540px,95vw);background:var(--mist);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+details>summary{cursor:pointer;font-weight:700;color:var(--acc)}
+.ar{font-size:1.4rem;direction:rtl;margin:6px 0}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;background:var(--mist);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:40}
+.nav button{border:0;background:none;color:var(--hd);padding:8px 14px;cursor:pointer;border-radius:14px;display:grid;place-items:center}.nav button[aria-current=true]{background:var(--card)}
+.nav .pl{background:var(--acc);color:var(--on);border-radius:50%;width:50px;height:50px;padding:0}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--mist);padding:9px 16px;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw;text-align:center}.toast.on{opacity:1}
+@media print{.nav,.top,.btn,.uv-bar{display:none!important}}
+</style>
+</head>
+<body>
+<div id="uv-bar"></div>
+<script src="../assets/site.js" data-root="../" data-active="haid"></script>
+<main class="wrap">
+<div id="hd"></div>
+<div id="v"></div>
+<p class="mut" style="margin-top:26px">Haid Tracker bukan diagnosis medis, bukan alat KB, dan bukan pemberi fatwa. Prediksi biologis dan status fikih sengaja dipisah ya. Kalau ada kasus yang bikin bingung, tanya dokter dan ustazah yang kamu percaya. Datamu cuma disimpan di perangkat ini.</p>
+</main>
+<nav class="nav" id="nav" aria-label="Menu utama"></nav>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){'use strict';
+var K='uv-haid-v2',$=function(s){return document.querySelector(s)};
+var DF={len:28,plen:5,meth:'median',win:6,lut:14,ov:true,th:'auto',ac:0,wk:1,hij:true,fq:true,rf:true,nm:'',mz:'syafii',hmin:1,hmax:15,tmin:15,lead:3,sx:[],c1:2,c2:4};
+var S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+S.cfg=Object.assign({},DF,S.cfg);S.per=S.per||[];S.log=S.log||{};S.qd=S.qd||[];S.nf=S.nf||[];S.imp=S.imp||[];
+var tab=(location.hash||'#beranda').slice(1),M=null,SEL=null,PH=0,PT=0,FD=null,IMP=null,OK=/^\d{4}-\d{2}-\d{2}$/;
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Gagal menyimpan, cek ruang penyimpanan browser kamu')}}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},2600)}
+var D=function(s){var p=s.split('-');return Date.UTC(p[0],p[1]-1,p[2])/864e5};
+var F=function(n){return new Date(n*864e5).toISOString().slice(0,10)};
+var T=function(){var d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+var ID=function(n,o){return new Date(n*864e5).toLocaleDateString('id-ID',o||{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})};
+var SH={day:'numeric',month:'short',timeZone:'UTC'};
+var HJ=function(n){try{return new Intl.DateTimeFormat('id-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(n*864e5)}catch(e){return''}};
+function hp(n){var q={};try{new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'}).formatToParts(n*864e5).forEach(function(x){q[x.type]=parseInt(x.value)})}catch(e){}return{d:q.day,m:q.month}}
+function sn(n){var h=hp(n),w=new Date(n*864e5).getUTCDay();return h.m==9?'Ramadan':h.m==12&&h.d>10&&h.d<14?'Hari tasyrik (nggak puasa)':h.m==12&&h.d==9?'Puasa Arafah':h.m==1&&(h.d==9||h.d==10)?'Puasa Asyura':h.d>12&&h.d<16?'Ayyamul Bidh':w==1?'Sunnah Senin':w==4?'Sunnah Kamis':''}
+var avg=function(a){return a.reduce(function(x,y){return x+y},0)/a.length};
+var med=function(a){var b=a.slice().sort(function(x,y){return x-y}),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+var sd=function(a){if(a.length<2)return 0;var m=avg(a);return Math.sqrt(avg(a.map(function(x){return(x-m)*(x-m)})))};
+var r1=function(x){return Math.round(x*10)/10};
+function plist(){return S.per.slice().sort(function(a,b){return D(a.s)-D(b.s)})}
+function lens(p){var r=[];for(var i=1;i<p.length;i++){var l=D(p[i].s)-D(p[i-1].s);if(l<=90)r.push(l)}return r}
+function pl(a){var c=S.cfg,w=a.slice(-c.win);return w.length?(c.meth=='mean'?avg(w):med(w)):c.len}
+function endOf(p){return p.e?D(p.e):D(p.s)+S.cfg.plen-1}
+function pred(){var p=plist(),L=lens(p),n=pl(L),o=[],sp=L.length>2?Math.max(1,Math.round(sd(L.slice(-S.cfg.win)))):3;
+if(p.length){var b=D(p[p.length-1].s);for(var i=0;i<3;i++){b+=Math.round(n);o.push(b)}}return{p:p,L:L,n:n,o:o,sp:sp}}
+function mae(L){var e=[];for(var i=3;i<L.length;i++)e.push(Math.abs(L[i]-Math.round(pl(L.slice(0,i)))));return e.length?r1(avg(e)):null}
+function ongo(t,P){var l=P.p[P.p.length-1];return l&&t>=D(l.s)&&(l.e?t<=D(l.e):t-D(l.s)<12)?l:null}
+function phase(P,t,og){if(og)return'haid';var l=P.p[P.p.length-1],c=S.cfg;if(!l||!P.o.length)return'';var d=t-D(l.s),ovd=Math.max(15,P.o[0]-D(l.s))-c.lut;return!c.ov?(d<ovd?'fol':'lut'):d<ovd-5?'fol':d<=ovd+1?'ov':'lut'}
+var PN={haid:'Haid',fol:'Folikular',ov:'Masa subur',lut:'Luteal','':'Belum ada data'};
+var CX={pre1:['H-14 sampai H-10','Kamu lagi di fase luteal awal, progesteron mulai naik. Mulai perhatiin mood, energi, tidur, nafsu makan, kulit, dan payudara kamu.'],pre2:['H-9 sampai H-7','Perut mulai kembung, payudara lebih sensitif, tidur kurang nyenyak, mood gampang naik turun. Jaga jam tidur, makan seimbang, gerak ringan, dan minum yang cukup.'],pre3:['H-6 sampai H-4','Biasanya mulai ada kram ringan, sakit kepala, gampang capek, dan jerawat. Rajin minum air putih, atur waktu istirahat, dan catat tingkat nyerimu.'],pre4:['H-3 sampai H-1','Kram, payudara nyeri, mood gampang berubah, kadang muncul bercak. Siapin pembalut dan kompres hangat, kurangi aktivitas berat kalau badan lagi nggak enak.'],h0:['H0, hari pertama','Catat warna, deras atau nggaknya darah, nyeri, dan gejala lain. Hari pertama siklus dihitung dari perdarahan yang beneran keluar, bukan dari prediksi.'],h1:['H1 sampai H3','Perdarahan biasanya masih berjalan, kram dan lemas bisa muncul. Makan yang kaya zat besi (daging, ikan, telur, tempe, sayur hijau), minum cukup, dan kompres hangat.'],h4:['H4 sampai H7','Perdarahan biasanya mulai berkurang dan kram mereda. Lama haid tiap orang beda; kalau lebih lama atau lebih deras dari biasanya, pantau terus ya.'],po:['Setelah haid selesai (H+1 sampai H+7)','Estrogen mulai naik lagi, energi biasanya membaik. Balik beraktivitas pelan-pelan dan olahraga sesuai kemampuan.']};
+function ctx(t,P){var l=P.p[P.p.length-1];if(!l)return null;var s=D(l.s),e=l.e?D(l.e):null;
+if(t>=s&&(e?t<=e:t-s<12)){var h=t-s;return h?h<4?'h1':'h4':'h0'}
+if(e&&t>e&&t-e<=7)return'po';var n=P.o[0]-t;return n>=10&&n<=14?'pre1':n>=7&&n<10?'pre2':n>=4&&n<7?'pre3':n>=1&&n<4?'pre4':null}
+var INS={haid:[['Pelan-pelan dulu','Estrogen dan progesteron lagi di level terendah, jadi wajar kalau mood dan semangat agak turun. Tubuhmu lagi kerja keras, kasih ruang buat istirahat.'],['Rawat diri','Butuh istirahat, kompres hangat, dan makanan bergizi, terutama yang kaya zat besi. Minum yang cukup. Teh jahe hangat juga bisa bikin lebih nyaman.']],fol:[['Lagi on','Estrogen naik, jadi energi dan fokus biasanya ikut naik. Waktu yang pas buat ngerjain hal yang butuh konsentrasi atau kumpul bareng temen.']],ov:[['Energi lagi puncak','Di sekitar ovulasi, banyak yang ngerasa lebih berenergi. Lendir serviks biasanya bening, licin, dan elastis. Waktu ovulasi tiap orang beda-beda ya.']],lut:[['Mode cozy','Progesteron naik, jadi kamu mungkin pengin suasana tenang dan tempo yang lebih pelan. Dengerin tubuhmu, dan dengerin murottal juga bisa nenangin.']]};
+var NM=[['As-Salam','Sang Sumber Kedamaian. Yuk tenangin hati yang lagi gelisah dengan mengingat-Nya.'],['Ar-Rahman','Yang Maha Pengasih. Rahmat-Nya meliputi segala sesuatu, termasuk kamu hari ini.'],['Al-Latif','Yang Maha Lembut. Dia dekat sama hamba yang lagi capek.'],['Ash-Shabur','Yang Maha Sabar. Minta kesabaran ke Dia, nggak akan pernah bikin kamu kehabisan.'],['Al-Wadud','Yang Maha Mencintai hamba-hamba-Nya. Kamu dicintai, bahkan di hari yang berat.'],['Asy-Syafi','Yang Maha Menyembuhkan. Ikhtiar tetap jalan, hati tetap bersandar ke Dia.'],['Al-Fattah','Yang Maha Membukakan jalan keluar. Tenang, pasti ada jalannya.'],['Al-Ghafur','Yang Maha Pengampun. Pintu taubat selalu terbuka.'],['Al-Karim','Yang Maha Mulia dan Dermawan. Dia memberi lebih dari yang kita minta.'],['Al-Wakil','Sebaik-baik tempat bersandar. Serahin yang di luar kendalimu ke Dia.']];
+var PHS=[{n:'Menstruasi',s:'Fase ini mulai dari hari pertama haid, biasanya berlangsung sekitar 2 sampai 7 hari. Lapisan dinding rahim (endometrium) meluruh dan keluar sebagai darah haid.',h:'Estrogen dan progesteron ada di level yang relatif rendah. Tubuhmu lagi memulai siklus baru.',i:'Bisa muncul kram perut bawah, nyeri pinggang, payudara sensitif, lemas, sakit kepala, mood naik turun, perut nggak nyaman, dan nafsu makan berubah. Nggak semua orang ngalamin gejala yang sama kok.'},{n:'Folikular',s:'Fase ini dimulai di hari pertama haid dan berlanjut sampai ovulasi. Folikel di ovarium berkembang, dan biasanya satu folikel jadi yang dominan untuk melepaskan sel telur.',h:'Hormon FSH merangsang folikel. Folikel yang berkembang menghasilkan estrogen, yang menebalkan lagi dinding rahim.',i:'Energi mulai naik, mood membaik, konsentrasi lebih enak, kram berkurang, dan lendir serviks mulai berubah.'},{n:'Ovulasi',s:'Ovulasi adalah pelepasan sel telur dari ovarium. Waktunya beda-beda tiap perempuan; hari ke-14 cuma gambaran untuk siklus 28 hari.',h:'Lonjakan hormon LH memicu ovulasi. Sel telur bisa dibuahi sekitar 12 sampai 24 jam setelahnya.',i:'Lendir serviks jadi bening, licin, dan elastis. Gairah bisa naik, sebagian orang ngerasain nyeri ringan di satu sisi perut, dan suhu basal naik setelah ovulasi.'},{n:'Luteal',s:'Fase dari setelah ovulasi sampai haid berikutnya, biasanya sekitar 12 sampai 14 hari.',h:'Korpus luteum menghasilkan progesteron. Kalau nggak terjadi kehamilan, korpus luteum menyusut, hormon turun, lalu haid dimulai lagi.',i:'Payudara sensitif, perut kembung, nafsu makan naik, gampang capek, mood berubah, jerawat, sakit kepala, tidur terganggu, dan gejala PMS.'}];
+var REF=[['NHS: Periods','https://www.nhs.uk/conditions/periods/'],['NHS: Premenstrual syndrome','https://www.nhs.uk/conditions/pre-menstrual-syndrome/'],['NICHD: Menstrual irregularities','https://www.nichd.nih.gov/'],['MedlinePlus','https://medlineplus.gov/'],['RCOG','https://www.rcog.org.uk/']];
+function warn(){var P=pred(),L=P.L.slice(-3),w=[],t=T();
+if(L.filter(function(x){return x<21}).length>1)w.push('Siklusmu beberapa kali lebih pendek dari 21 hari.');
+if(L.filter(function(x){return x>35}).length>1)w.push('Siklusmu beberapa kali lebih panjang dari 35 hari.');
+if(P.p.slice(-3).some(function(x){return x.e&&D(x.e)-D(x.s)>=7}))w.push('Haidmu pernah berlangsung lebih dari 7 hari.');
+if(P.p.length&&t-D(P.p[P.p.length-1].s)>90)w.push('Udah lebih dari 3 bulan sejak haid terakhir. Kalau bukan karena hamil atau sebab yang kamu ketahui, yuk periksa ke dokter.');
+var lg=Object.keys(S.log).filter(function(d){return D(d)>t-60}).map(function(d){return S.log[d]});
+if(lg.some(function(x){return x.pain>=8}))w.push('Ada catatan nyeri 8 ke atas dalam 60 hari terakhir.');
+if(lg.some(function(x){return x.fl==5}))w.push('Ada catatan perdarahan sangat deras dalam 60 hari terakhir.');return w}
+function ramD(){var f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric',timeZone:'UTC'}),o=[];plist().forEach(function(p){for(var d=D(p.s);d<=endOf(p);d++)if(d<=T()&&parseInt(f.format(d*864e5))==9)o.push(d)});return o}
+var KEYS=['--mist','--card','--ink','--ink2','--line','--acc','--on','--bl','--hd','--gold','--rfc','--r1','--r2','--r3','--r4'];
+var PAL=[['Hangat',['#fffaf6','#faefe7','#2a2220','#8c7b75','#ecd3c2','#b0506d','#ffffff','#d22856','#6b4238','#ebbd9d','#a65f27','#d22856','#ffa0b8','#ebbd9d','#d7b0bb'],['#1a1210','#2a1c19','#f6e8e2','#bfa59d','#4a342f','#e58aa4','#2a1018','#ff5c86','#f0c9bb','#c99a7c','#8a4e22','#ff5c86','#b8587a','#c99a7c','#8d6b78']],['Pine Ummativerse',['#eaf0ee','#ffffff','#122a2b','#506866','#d5dfdc','#0d5f57','#ffffff','#b3261e','#0a4a44','#f2b53a','#0a4a44','#b3261e','#7fb8ae','#f2b53a','#a9c8c2'],['#0d1918','#142524','#e7f1ef','#9db4b1','#27403d','#4fd6c2','#08302c','#e0605a','#e7f1ef','#f2b53a','#08302c','#e0605a','#3f9a8d','#f2b53a','#5d8a84']]];
+function theme(){var c=S.cfg,dk=c.th=='dark'||(c.th=='auto'&&matchMedia('(prefers-color-scheme:dark)').matches),p=PAL[c.ac]||PAL[0],v=dk?p[2]:p[1];KEYS.forEach(function(k,i){document.documentElement.style.setProperty(k,v[i])})}
+var FL=['Nggak ada darah','Bercak','Ringan','Sedang','Deras','Sangat deras'],CL=['Merah','Merah tua','Oranye','Cokelat','Merah muda'];
+var SY=['Kram','Sakit kepala','Nyeri punggung','Nyeri badan','Insomnia','Kembung','Mual','Muntah','Diare','Sembelit','Ngidam','Lemas','Nyeri payudara','Jerawat'],MO=['Bahagia','Tenang','Sedih','Cemas','Gampang marah','Stres'];
+var PZ={syafii:[1,15,15],hanafi:[3,10,15],hanbali:[1,15,13],maliki:[0,15,15]};
+var MZ=[['syafii','Syafi’i'],['hanafi','Hanafi'],['hanbali','Hanbali'],['maliki','Maliki'],['custom','Atur sendiri']];
+function fld(l,k,v,x){return'<label class="fl">'+l+'<input data-k="'+k+'" type="'+(x&&x.t||'number')+'" value="'+v+'" '+(x&&x.a||'')+'></label>'}
+function sel(l,k,v,o){return'<label class="fl">'+l+'<select data-k="'+k+'">'+o.map(function(a){return'<option value="'+a[0]+'"'+(a[0]==v?' selected':'')+'>'+a[1]+'</option>'}).join('')+'</select></label>'}
+function ck(l,k,v){return'<label class="ch"><input type="checkbox" data-k="'+k+'"'+(v?' checked':'')+'><span>'+l+'</span></label>'}
+function chips(n,a,v,type){return a.map(function(x){return'<label class="ch"><input type="'+(type||'checkbox')+'" name="'+n+'" value="'+x+'"'+(v.indexOf(x)>-1?' checked':'')+'><span>'+x+'</span></label>'}).join('')}
+function bars(v,lo,hi){v=v.slice(-14);if(!v.length)return'<p class="mut">Datanya belum cukup.</p>';var w=300,h=100,m=Math.max.apply(0,v.concat(hi||0,1))*1.15,bw=w/v.length;
+return'<svg viewBox="0 0 '+w+' '+(h+14)+'" width="100%" role="img" aria-label="Grafik batang">'+(hi?'<rect x="0" y="'+(h-hi/m*h)+'" width="'+w+'" height="'+((hi-lo)/m*h)+'" fill="var(--gold)" opacity=".3"/>':'')+v.map(function(x,i){return'<rect x="'+(i*bw+2)+'" y="'+(h-x/m*h)+'" width="'+(bw-4)+'" height="'+(x/m*h)+'" rx="3" fill="var(--acc)"/><text x="'+(i*bw+bw/2)+'" y="'+(h+11)+'" font-size="9" text-anchor="middle" fill="var(--ink2)">'+x+'</text>'}).join('')+'</svg>'}
+function ring(P,t,og){var l=P.p[P.p.length-1],c=S.cfg,col=['','var(--r1)','var(--r2)','var(--r3)','var(--r4)'];
+if(!l||!P.o.length)return'<div class="rg"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="88" fill="none" stroke="var(--line)" stroke-width="20"/></svg><div class="rc"><b class="ser" style="font-size:1.3rem">Belum ada data</b><span class="mut">Ketuk Catat Haid buat mulai</span></div><button class="lp" data-a="cs">Catat Haid</button></div>';
+var ls=D(l.s),L=Math.max(15,P.o[0]-ls),ovd=L-c.lut,du=P.p.filter(function(x){return x.e}).map(function(x){return D(x.e)-D(x.s)+1}),pd=du.length?Math.round(avg(du)):c.plen,C=552.92,ph=phase(P,t,og),day=Math.min(L,t-ls+1);
+var sg=c.ov?[[0,pd,1],[pd,ovd-5-pd,2],[ovd-5,7,3],[ovd+2,L-ovd-2,4]]:[[0,pd,1],[pd,ovd-pd,2],[ovd,L-ovd,4]];
+var s='<svg viewBox="0 0 220 220" role="img" aria-label="Lingkar siklus"><g transform="rotate(-90 110 110)" fill="none" stroke-width="20">';
+sg.forEach(function(g){var n=Math.max(0,g[1]);if(n)s+='<circle cx="110" cy="110" r="88" stroke="'+col[g[2]]+'" stroke-dasharray="'+Math.max(0,n/L*C-3)+' '+C+'" stroke-dashoffset="'+(-g[0]/L*C)+'"/>'});
+var an=(day-.5)/L*2*Math.PI-Math.PI/2,x=110+88*Math.cos(an),y=110+88*Math.sin(an);
+s+='</g><circle cx="'+x+'" cy="'+y+'" r="19" fill="var(--mist)" stroke="var(--bl)" stroke-width="4"/><text x="'+x+'" y="'+(y-3)+'" font-size="7" text-anchor="middle" fill="var(--ink)">Hari</text><text x="'+x+'" y="'+(y+10)+'" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">'+day+'</text></svg>';
+var sub=og?(function(){var r=ls+pd-1-t;return r>0?'Haidmu mungkin selesai dalam '+r+' hari':'Hari ini perkiraan hari terakhir haid'})():(P.o[0]-t>=0?'Haid berikutnya sekitar '+(P.o[0]-t)+' hari lagi':'Telat '+(t-P.o[0])+' hari dari perkiraan');
+return'<div class="rg">'+s+'<div class="rc"><span>'+ID(t,{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})+'</span><b class="ser" style="font-size:1.5rem">'+PN[ph]+'</b><span class="mut">'+sub+'</span></div><button class="lp" data-a="cs">Catat Haid</button></div>'}
+var V={};
+V.beranda=function(){var t=T(),P=pred(),c=S.cfg,og=ongo(t,P),k=ctx(t,P),w=warn(),ph=phase(P,t,og),h='';
+if(c.rf){var a=NM[t%NM.length];h+='<div class="lb">Renungan harian</div><div class="rf">'+a[0]+': '+a[1]+'</div>'}
+h+=ring(P,t,og);if(c.hij)h+='<p class="mut" style="text-align:center;margin:4px 0 0">'+HJ(t)+'</p>';
+if(og)h+='<details class="hd"><summary class="ser">Haid ⓘ</summary><p>Kamu lagi haid, jadi dapat keringanan dari salat dan puasa wajib.</p><p style="font-size:.88rem">Salat yang ditinggalkan nggak perlu diqada, sedangkan puasa Ramadan diqada setelahnya.</p></details>';
+h+='<div class="lb">Wawasan hari ini</div>';
+(INS[ph]||[]).forEach(function(x){h+='<div class="card"><h2>'+x[0]+'</h2><p style="margin:0">'+x[1]+'</p></div>'});
+if(k)h+='<div class="card"><h2>'+CX[k][0]+'</h2><p style="margin:0">'+CX[k][1]+'</p></div>';
+if(c.ov&&P.o.length){var ov=P.o[0]-c.lut;h+='<div class="card"><h2>Perkiraan ovulasi</h2><p style="margin:0">Sekitar '+ID(ov,SH)+'. Masa subur kira-kira '+ID(ov-5,SH)+' sampai '+ID(ov+1,SH)+'. Ingat ya, hitungan kalender nggak cukup andal kalau dipakai sebagai satu-satunya KB.</p></div>'}
+var rm=S.qd.filter(function(q){return!q.x}).length,nt=[],l=P.p[P.p.length-1];
+if(P.o.length&&P.o[0]-t>=0&&P.o[0]-t<=c.lead)nt.push('Haid diperkirakan datang dalam '+(P.o[0]-t)+' hari.');
+if(l&&l.e&&t-D(l.e)>=0&&t-D(l.e)<=2)nt.push('Kalau kamu udah lihat tanda suci, jangan lupa mandi wajib sebelum salat ya.');
+if(!S.log[F(t)])nt.push('Kamu belum catat gejala hari ini.');
+if(rm)nt.push('Masih ada '+rm+' hari puasa yang belum diqada.');
+if(nt.length){h+='<div class="lb">Pengingat</div>'+nt.map(function(x){return'<p class="msg">'+x+'</p>'}).join('')}
+if(w.length)h+='<div class="lb">Perlu diperhatiin</div>'+w.map(function(x){return'<p class="msg">'+x+'</p>'}).join('')+'<p class="mut">Ini bukan diagnosis. Kalau ragu, konsultasi ke tenaga kesehatan ya.</p>';
+return h};
+V.fase=function(){var p=PHS[PH],P=pred(),t=T(),cur=['haid','fol','ov','lut'].indexOf(phase(P,t,ongo(t,P))),
+h='<div class="lb">Kenalan sama fase siklusmu</div><div>'+PHS.map(function(x,i){return'<button class="btn'+(i==PH?'':' gh')+'" data-a="ph" data-i="'+i+'">'+x.n+(i==cur?' •':'')+'</button>'}).join('')+'</div><div class="card" style="margin-top:12px"><h2>'+p.n+'</h2><div>'+['Ringkasan','Hormon','Dampak','Referensi'].map(function(x,i){return'<label class="ch"><input type="radio" name="pt" '+(i==PT?'checked ':'')+'data-a="pt" data-i="'+i+'"><span>'+x+'</span></label>'}).join('')+'</div><p>';
+if(PT==3)return h+'</p><ul>'+REF.map(function(r){return'<li><a href="'+r[1]+'" rel="noopener" target="_blank" style="color:var(--acc)">'+r[0]+'</a></li>'}).join('')+'<li>QS. Al-Baqarah ayat 222; Sahih al-Bukhari dan Sahih Muslim tentang haid; kitab fikih empat mazhab.</li></ul></div>';
+h+=[p.s,p.h,p.i][PT]+'</p>';
+var f=function(i){return'<rect x="'+[0,0,125,150][i]+'" y="0" width="'+[45,125,25,150][i]+'" height="8" fill="var(--r'+(i+1)+')" opacity="'+(i==PH?1:.35)+'"/>'};
+return h+'<svg viewBox="0 0 300 130" width="100%" role="img" aria-label="Kurva hormon"><g fill="none" stroke-width="2"><path d="M0 85C40 82 70 85 100 55S130 20 150 35S180 70 195 62S225 50 245 70S285 92 300 95" stroke="var(--r3)"/><path d="M0 70C30 60 70 68 110 72S135 50 140 55S160 78 200 82S270 78 300 75" stroke="var(--r2)"/><path d="M0 80C60 78 100 82 118 60S128 8 140 5S152 55 170 82S300 82 300 82" stroke="var(--r1)"/><path d="M0 100L130 100C150 98 170 50 215 48S260 78 275 94S295 100 300 100" stroke="var(--rfc)"/></g><g transform="translate(0 108)">'+f(1)+f(0)+f(2)+f(3)+'</g></svg><p class="mut" style="margin:4px 0 0">Kurva skematis estrogen, FSH, LH, dan progesteron. Bukan data pribadimu.</p></div>'};
+V.kalender=function(){var t=T(),c=S.cfg,P=pred(),n=new Date();M=M||[n.getFullYear(),n.getMonth()];var y=M[0],mo=M[1],mk={};
+P.p.forEach(function(p){for(var d=D(p.s);d<=endOf(p);d++)mk[d]='pe'});
+P.o.forEach(function(b){for(var d=b;d<b+c.plen;d++)if(!mk[d])mk[d]='pr';if(c.ov){var o=b-c.lut;for(var d2=o-5;d2<=o+1;d2++)mk[d2]=(mk[d2]||'')+' fw';mk[o]=(mk[o]||'')+' ov'}});
+var f=Date.UTC(y,mo,1)/864e5,off=(new Date(f*864e5).getUTCDay()-c.wk+7)%7,nd=new Date(Date.UTC(y,mo+1,0)).getUTCDate(),dn=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],hd='',cl='';
+for(var i=0;i<7;i++)hd+='<i>'+dn[(i+c.wk)%7]+'</i>';for(var j=0;j<off;j++)cl+='<span class="d x"></span>';
+for(var d=1;d<=nd;d++){var n2=f+d-1,ds=F(n2),lg=S.log[ds],sl=SEL&&SEL.indexOf(n2)>-1;cl+='<button class="d '+(sl?'sel':mk[n2]||'')+(lg&&!SEL?' lg':'')+(n2==t?' td':'')+'" data-a="day" data-d="'+ds+'" aria-label="'+ID(n2)+'">'+d+(c.fq&&lg&&lg.fq&&!SEL?'<small>'+lg.fq[0].toUpperCase()+'</small>':'')+'</button>'}
+var h=SEL?'<div class="hd" style="margin:0 0 10px"><b class="ser" style="font-size:1.2rem">Ketuk tanggal haidmu</b><p>Pilih dari hari pertama sampai hari terakhir, terus simpan.</p></div>':'';
+h+='<div class="card"><div class="row" style="justify-content:space-between;margin:0"><button class="btn gh" data-a="mn" data-n="-1" aria-label="Bulan sebelumnya">‹</button><b class="ser" style="font-size:1.3rem">'+new Date(Date.UTC(y,mo,1)).toLocaleDateString('id-ID',{month:'long',year:'numeric',timeZone:'UTC'})+'</b><button class="btn gh" data-a="mn" data-n="1" aria-label="Bulan berikutnya">›</button></div><div class="cal">'+hd+cl+'</div>';
+h+=SEL?'<div class="row" style="justify-content:center"><button class="btn gh" data-a="cc">Batal</button><button class="btn" data-a="cm">Simpan</button></div>':'<div class="lgd"><span>● Haid tercatat</span><span>◌ Prediksi</span><span>◐ Masa subur</span><span>• Ada catatan</span>'+(c.fq?'<span>H/S/I status fikih</span>':'')+'</div><button class="btn" data-a="cs" style="margin-top:12px">Catat haid</button>';
+h+='</div>';if(SEL)return h;
+h+='<div class="lb">Riwayat haid</div><div class="card">';
+plist().map(function(p){return S.per.indexOf(p)}).reverse().forEach(function(i){var p=S.per[i];h+='<div class="row"><input type="date" data-p="'+i+':s" value="'+p.s+'" aria-label="Mulai"><input type="date" data-p="'+i+':e" value="'+(p.e||'')+'" aria-label="Selesai"><button class="btn gh" data-a="dp" data-i="'+i+'">Hapus</button></div>'});
+return h+'<div class="row"><input type="date" id="ns" aria-label="Mulai"><input type="date" id="ne" aria-label="Selesai"><button class="btn" data-a="ap">Tambah</button></div></div>'};
+V.ibadah=function(){var c=S.cfg,t=T(),P=pred(),h='<div class="lb">Calon hari puasa 5 hari ke depan</div><div class="fp">',lo=P.o.length?P.o[0]-P.sp:0,hi=P.o.length?P.o[0]+c.plen-1+P.sp:0,og=ongo(t,P);FD=FD||t;
+for(var i=0;i<5;i++){var n=t+i,s=sn(n),off=(og&&n<=endOf(og))||(n>=lo&&n<=hi)||/tasyrik/.test(s);
+h+='<button class="'+(off?'off':'')+'" data-a="ss" data-n="'+n+'" aria-pressed="'+(n==FD)+'">'+ID(n,{weekday:'short',timeZone:'UTC'})+'<br>'+ID(n,SH)+'</button>'}
+var sf=sn(FD);h+='</div><p class="mut" style="text-align:center;margin:6px 0 0">'+(sf||'Hari biasa')+(FD>=lo&&FD<=hi?' · masuk perkiraan haid':'')+'</p>';
+h+='<div class="card row" style="justify-content:space-between"><span>Mau niat puasa tanggal<br><b>'+ID(FD,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+'</b></span><button class="btn" data-a="nf" aria-label="Tambah niat">+</button></div>';
+if(S.nf.length)h+='<div>'+S.nf.map(function(d,i){return'<span class="ch"><span>Niat: '+ID(+d,SH)+' <button class="ck" style="width:22px;height:22px" data-a="dn" data-i="'+i+'" aria-label="Hapus niat">×</button></span></span>'}).join('')+'</div>';
+var dn=S.qd.filter(function(q){return q.x}).length;
+h+='<div class="lb">Puasa yang tertinggal</div><div class="st"><div><b>'+dn+'</b>Sudah diqada</div><div><b>'+(S.qd.length-dn)+'</b>Belum</div></div><div class="lb">Daftar qada <button class="btn gh" style="float:right;margin:-8px 0 0" data-a="qr">Hitung dari catatan haid</button></div>';
+S.qd.slice().sort(function(a,b){return a.d-b.d}).forEach(function(q){var i=S.qd.indexOf(q);h+='<div class="qi'+(q.x?' dn':'')+'"><button class="ck'+(q.x?' on':'')+'" data-a="qc" data-i="'+i+'" aria-label="Tandai sudah diqada">'+(q.x?'✓':'')+'</button><span class="t">'+ID(q.d,{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})+'<br><span class="mut">'+q.w+'</span></span><button class="btn gh" data-a="qx" data-i="'+i+'">Hapus</button></div>'});
+h+='<div class="row"><input type="date" id="qd" aria-label="Tanggal"><select id="qw" aria-label="Alasan"><option>Haid</option><option>Sakit</option><option>Lainnya</option></select><button class="btn" data-a="qa">+ Tambah puasa</button></div><p class="mut">Hitungan otomatis pakai kalender Hijriah Umm al-Qura, jadi bisa beda sehari dari penetapan resmi. Cek lagi dan sesuaikan ya.</p>';
+h+='<div class="lb">Mazhab dan batas waktu</div><div class="card"><p class="mut" style="margin:0">Ini ringkasan awal, bukan fatwa. Angkanya bisa kamu ubah sesuai pegangan mazhab atau ustazahmu.</p>'+sel('Mazhab','mz',c.mz,MZ)+fld('Batas minimal haid (hari)','hmin',c.hmin,{a:'min="0" step="0.5" data-f="1"'})+fld('Batas maksimal haid (hari)','hmax',c.hmax,{a:'min="1" data-f="1"'})+fld('Masa suci minimal antara dua haid (hari)','tmin',c.tmin,{a:'min="0" data-f="1"'});
+var pp=plist(),any=0;pp.slice(-6).forEach(function(p){var du=endOf(p)-D(p.s)+1,m='';if(du>c.hmax)m='Durasinya '+du+' hari, lewat dari batas maksimal '+c.hmax+' hari. Bisa jadi sebagian darahnya masuk istihadhah.';else if(du<c.hmin)m='Durasinya '+du+' hari, kurang dari batas minimal '+c.hmin+' hari.';
+var q=pp[pp.indexOf(p)-1];if(q&&D(p.s)-endOf(q)-1<c.tmin)m+=' Jeda sucinya '+(D(p.s)-endOf(q)-1)+' hari, kurang dari '+c.tmin+'.';if(m){any=1;h+='<p class="msg"><b>'+ID(D(p.s))+':</b> '+m+' Yuk tanyain ke ustazah buat kepastiannya.</p>'}});
+if(!any)h+='<p class="mut">Nggak ada catatan yang menyimpang dari batas yang kamu pilih.</p>';
+return h+'</div><div class="lb">Panduan ibadah</div><div class="card"><details><summary>Yang ditinggalkan saat haid</summary><p>Salat (nggak perlu diqada), puasa wajib (diqada), hubungan suami istri, dan tawaf.</p></details><details><summary>Yang tetap boleh</summary><p>Zikir, doa, istigfar, salawat, sedekah, dengerin Al-Qur’an, baca tafsir, belajar dan ikut kajian, serta amal baik lainnya. Haid bukan berarti putus hubungan sama Allah.</p></details><details><summary>Baca Al-Qur’an saat haid</summary><p>Ulama beda pendapat. Sebagian mazhab membatasi, ulama lain memberi kelonggaran buat belajar, ngajar, atau jaga hafalan. Ikuti pendapat mazhab atau ustazah pegangan kamu.</p></details><details><summary>Mandi wajib dan tanda suci</summary><p>Niat menghilangkan hadas besar, lalu basuh seluruh tubuh sampai air merata. Tanda suci: keluar cairan putih (al-qashshah al-baydha) atau tempat keluarnya darah sudah kering.</p></details><details><summary>Doa umum</summary><div class="ar" lang="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div><p>Rabbana atina fid-dunya hasanah, wa fil-akhirati hasanah, wa qina ‘adzaban-nar. Nggak ada doa khusus yang wajib dibaca di hari tertentu, kamu juga boleh berdoa pakai bahasamu sendiri.</p></details></div>'};
+V.analisis=function(){var P=pred(),L=P.L,c=S.cfg,sdv=sd(L),cat=L.length<3?'Belum cukup data':sdv<=c.c1?'Relatif konsisten':sdv<=c.c2?'Cukup bervariasi':'Sangat bervariasi',m=mae(L),du=P.p.filter(function(p){return p.e}).map(function(p){return D(p.e)-D(p.s)+1}),h='<div class="lb">Panjang siklus</div><div class="card">';
+if(L.length)h+='<table><tr><td>Rata-rata</td><td>'+r1(avg(L))+' hari</td></tr><tr><td>Median</td><td>'+r1(med(L))+' hari</td></tr><tr><td>Terpendek / terpanjang</td><td>'+Math.min.apply(0,L)+' / '+Math.max.apply(0,L)+' hari</td></tr><tr><td>Standar deviasi</td><td>'+r1(sdv)+' hari</td></tr><tr><td>Jumlah siklus</td><td>'+L.length+'</td></tr><tr><td>Konsistensi</td><td>'+cat+'</td></tr><tr><td>Selisih prediksi vs aktual (MAE)</td><td>'+(m===null?'butuh 4 siklus lebih':m+' hari')+'</td></tr></table>';else h+='<p class="mut">Catat minimal dua hari pertama haid biar siklusnya bisa dihitung.</p>';
+h+=bars(L,21,35)+'<p class="mut">Pita tipis menandai kisaran umum 21 sampai 35 hari. Konsisten dan akurat itu dua hal yang beda ya.</p></div><div class="lb">Lama haid (hari)</div><div class="card">'+bars(du)+'</div>';
+var sc={},ks=Object.keys(S.log).sort();ks.forEach(function(k){(S.log[k].sy||[]).forEach(function(s){sc[s]=(sc[s]||0)+1})});var ts=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]}).slice(0,5);
+h+='<div class="lb">Gejala paling sering</div><div class="card">'+(ts.length?'<table>'+ts.map(function(s){return'<tr><td>'+s+'</td><td>'+sc[s]+' kali dicatat</td></tr>'}).join('')+'</table>':'<p class="mut" style="margin:0">Belum ada gejala yang dicatat.</p>')+'</div><div class="lb">Skor nyeri 14 catatan terakhir</div><div class="card">'+bars(ks.slice(-14).map(function(k){return S.log[k].pain||0}))+'</div><div class="lb">Peringatan</div>'+(warn().map(function(x){return'<p class="msg">'+x+'</p>'}).join('')||'<p class="mut">Nggak ada pola yang perlu diwaspadai dari catatanmu.</p>')+'<div class="card" style="margin-top:12px"><details><summary>Cek tanda bahaya sekarang</summary><div id="rf">'+['Pembalut penuh tiap jam selama beberapa jam','Pingsan atau hampir pingsan','Nyeri perut mendadak yang sangat hebat','Perdarahan disertai kemungkinan hamil dan nyeri perut','Demam dan kondisi makin memburuk','Lemas berat atau sesak yang nggak biasa'].map(function(x){return'<label class="ch"><input type="checkbox" data-a="rf"><span>'+x+'</span></label>'}).join('')+'</div><div id="rfm"></div></details></div>';return h};
+V.data=function(){var h='<div class="lb">Ekspor</div><div class="card"><p class="mut" style="margin:0">Simpan salinan datamu, termasuk pengaturan.</p><button class="btn" data-a="xj">Cadangan JSON</button><button class="btn gh" data-a="xc">Riwayat haid CSV</button><button class="btn gh" onclick="print()">Cetak</button></div><div class="lb">Impor dari aplikasi lain</div><div class="card"><p class="mut" style="margin:0">Bisa pakai file <b>PDF</b>, CSV, JSON, atau XML Apple Health (export.xml). Sebelum masuk, kamu bisa cek dan edit dulu hasilnya, dan data lamamu nggak akan dihapus.</p><label class="fl">Pilih file<input type="file" id="fi" accept=".pdf,.csv,.json,.xml"></label><p class="mut">Tips PDF: yang kebaca cuma PDF berisi teks (bukan hasil scan atau foto), dan tanggalnya harus lengkap dengan tahun. Buat CSV, pakai kolom period_start dan period_end (contoh 2026-01-31). Buat Apple Health, unzip dulu lalu pilih export.xml. XLSX belum didukung, simpan dulu sebagai CSV.</p></div>';
+if(S.imp.length)h+='<div class="lb">Riwayat impor</div><div class="card"><table>'+S.imp.map(function(x){return'<tr><td>'+x.at+'</td><td>'+x.src+'</td><td>'+x.n+' masuk, '+x.x+' dilewati</td></tr>'}).join('')+'</table></div>';
+return h+'<div class="lb">Hapus data</div><div class="card"><p class="mut" style="margin:0">Hapus semua catatan dan pengaturan dari perangkat ini. Nggak bisa dibalikin ya.</p><button class="btn gh" data-a="wipe">Hapus semua data</button></div>'};
+V.atur=function(){var c=S.cfg;return'<div class="lb">Profil dan tampilan</div><div class="card">'+fld('Nama panggilan','nm',c.nm,{t:'text',a:'maxlength="30"'})+sel('Palet warna','ac',c.ac,PAL.map(function(a,i){return[i,a[0]]}))+sel('Tema','th',c.th,[['auto','Ikuti perangkat'],['light','Terang'],['dark','Gelap']])+sel('Awal pekan','wk',c.wk,[[1,'Senin'],[0,'Minggu']])+'<div style="margin-top:10px">'+ck('Renungan harian','rf',c.rf)+ck('Tanggal Hijriah','hij',c.hij)+ck('Ovulasi dan masa subur','ov',c.ov)+ck('Status fikih di kalender','fq',c.fq)+'</div>'+fld('Gejala tambahan (pisahkan pakai koma)','sx',c.sx.join(', '),{t:'text'})+fld('Ingetin haid berapa hari sebelumnya','lead',c.lead,{a:'min="0" max="14"'})+'</div><div class="lb">Prediksi</div><div class="card">'+fld('Panjang siklus awal (hari), dipakai sebelum ada riwayat','len',c.len,{a:'min="15" max="60"'})+fld('Lama haid awal (hari)','plen',c.plen,{a:'min="1" max="15"'})+sel('Metode prediksi','meth',c.meth,[['median','Median'],['mean','Rata-rata']])+fld('Jumlah siklus terakhir yang dipakai','win',c.win,{a:'min="2" max="24"'})+fld('Panjang fase luteal (hari)','lut',c.lut,{a:'min="10" max="18"'})+fld('Batas "relatif konsisten" (SD sampai)','c1',c.c1,{a:'min="0" step="0.5"'})+fld('Batas "cukup bervariasi" (SD sampai)','c2',c.c2,{a:'min="0" step="0.5"'})+'</div>'};
+var IC={beranda:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',fase:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',plus:'<path d="M12 5v14M5 12h14"/>',kalender:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',ibadah:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>'};
+var TT={beranda:'Beranda',fase:'Fase',kalender:'Kalender',ibadah:'Ibadah',analisis:'Analisis',data:'Data',atur:'Pengaturan'};
+function R(){theme();if(!V[tab])tab='beranda';var c=S.cfg;
+$('#hd').innerHTML='<h1>Assalamu’alaikum'+(c.nm?', '+c.nm:'')+'</h1><p class="mut" style="margin:2px 0 0">Ruang aman buat akhwat</p><div class="top">'+['analisis','data','atur'].map(function(k){return'<button data-a="tab" data-t="'+k+'"'+(k==tab?' aria-current="true"':'')+'>'+TT[k]+'</button>'}).join('')+'</div>';
+$('#nav').innerHTML=['beranda','fase','plus','kalender','ibadah'].map(function(k){return k=='plus'?'<button class="pl" data-a="day" data-d="'+F(T())+'" aria-label="Catat hari ini"><svg viewBox="0 0 24 24">'+IC.plus+'</svg></button>':'<button data-a="tab" data-t="'+k+'" aria-label="'+TT[k]+'"'+(k==tab?' aria-current="true"':'')+'><svg viewBox="0 0 24 24">'+IC[k]+'</svg></button>'}).join('');
+$('#v').innerHTML=V[tab]()}
+function inP(d){var t=D(d);return plist().filter(function(x){return D(x.s)<=t&&(x.e?D(x.e)>=t:t-D(x.s)<12)})[0]}
+function setDay(d,on){var t=D(d),p=inP(d);if(on&&!p){var q=plist().filter(function(x){return x.e&&D(x.e)==t-1})[0];if(q)q.e=d;else S.per.push({id:Date.now(),s:d,e:null})}
+if(!on&&p){if(t<=D(p.s))S.per.splice(S.per.indexOf(p),1);else p.e=F(t-1)}}
+function open(d){var l=S.log[d]||{},c=S.cfg,p=inP(d),yes=p||l.fl>0,fl=l.fl||0;
+$('#dlg').innerHTML='<h2>'+ID(D(d),{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+'</h2><div class="lb" style="margin-top:6px">Periode</div><b>Kamu haid hari ini?</b><div>'+chips('yn',['Ya','Tidak'],[yes?'Ya':'Tidak'],'radio')+'</div><div class="row"><label class="fl" style="flex:1;margin:0">Jam mulai<input id="ts" type="time" value="'+(l.ts||'')+'"></label><label class="fl" style="flex:1;margin:0">Jam selesai<input id="te" type="time" value="'+(l.te||'')+'"></label></div>'+
+'<label class="fl">Seberapa deras: <span id="fv">'+FL[fl]+'</span><input id="lf" type="range" min="0" max="5" value="'+fl+'" oninput="fv.textContent=[\'Nggak ada darah\',\'Bercak\',\'Ringan\',\'Sedang\',\'Deras\',\'Sangat deras\'][value]"></label><div class="lb">Warna darah atau bercak</div>'+chips('cl',CL,[l.cl||''],'radio')+
+'<div class="lb">Gejala di badan</div>'+chips('sy',SY.concat(c.sx),l.sy||[])+'<label class="fl">Seberapa berat gejalanya? (0 ringan, 10 berat): <span id="pv">'+(l.pain||0)+'</span><input id="lp" type="range" min="0" max="10" value="'+(l.pain||0)+'" oninput="pv.textContent=value"></label><div class="lb">Mood hari ini</div>'+chips('mo',MO,l.mo||[])+
+'<details style="margin-top:14px"><summary>Catatan tambahan</summary><label class="fl">Energi (1 sampai 5)<input id="le" type="range" min="1" max="5" value="'+(l.en||3)+'"></label><label class="fl">Kualitas tidur<select id="ls">'+['','Buruk','Cukup','Baik'].map(function(x){return'<option'+(l.sl==x?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label><label class="fl">Lendir serviks<select id="lm">'+['','Kering','Lengket','Seperti krim','Bening dan elastis'].map(function(x){return'<option'+(l.mu==x?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label><label class="fl">Suhu basal (°C)<input id="lb" type="number" step="0.01" value="'+(l.bt||'')+'"></label><label class="fl">Tes ovulasi<select id="lo">'+['','Negatif','Positif'].map(function(x){return'<option'+(l.ot==x?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label><label class="fl">Status fikih hari ini (kamu yang nentuin)<select id="lq">'+[['','Belum dikonfirmasi'],['haid','Haid'],['suci','Suci'],['istihadhah','Istihadhah']].map(function(x){return'<option value="'+x[0]+'"'+(l.fq==x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label><label class="fl">Catatan<textarea id="ln" rows="2">'+(l.nt||'').replace(/</g,'&lt;')+'</textarea></label></details>'+
+'<div class="row" style="justify-content:center;margin-top:16px"><button class="btn gh" data-a="cx">Batal</button><button class="btn" data-a="sv" data-d="'+d+'">Simpan</button></div><div class="row" style="justify-content:center"><button class="btn gh" data-a="dl" data-d="'+d+'">Hapus catatan</button></div>';$('#dlg').showModal()}
+function vals(n){return[].slice.call(document.getElementsByName(n)).filter(function(x){return x.checked}).map(function(x){return x.value})}
+function info(h,t){$('#dlg').innerHTML='<h2>'+h+'</h2><p>'+t+'</p><div class="row" style="justify-content:center"><button class="btn" data-a="cx">Oke</button></div>';$('#dlg').showModal()}
+var MN={jan:1,feb:2,mar:3,apr:4,mei:5,may:5,jun:6,jul:7,agu:8,aug:8,sep:9,okt:10,oct:10,nov:11,des:12,dec:12},MR='jan|feb|mar|apr|mei|may|jun|jul|agu|aug|sep|okt|oct|nov|des|dec';
+function mkd(y,mo,d){if(y<2000||y>2100||mo<1||mo>12||d<1||d>31)return null;var n=Date.UTC(y,mo-1,d)/864e5;return F(n).slice(8)==('0'+d).slice(-2)?n:null}
+function dts(l){var o=[],m,r,a,b,x;
+r=/(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/g;while(m=r.exec(l))if(x=mkd(+m[1],+m[2],+m[3]))o.push([m.index,x]);
+r=/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/g;while(m=r.exec(l)){a=+m[1];b=+m[2];if(x=a>12?mkd(+m[3],b,a):b>12?mkd(+m[3],a,b):mkd(+m[3],b,a))o.push([m.index,x])}
+r=new RegExp('(\\d{1,2})\\s*('+MR+')[a-z]*\\.?,?\\s*(\\d{4})','gi');while(m=r.exec(l))if(x=mkd(+m[3],MN[m[2].toLowerCase()],+m[1]))o.push([m.index,x]);
+r=new RegExp('('+MR+')[a-z]*\\.?\\s+(\\d{1,2}),?\\s+(\\d{4})','gi');while(m=r.exec(l))if(x=mkd(+m[3],MN[m[1].toLowerCase()],+m[2]))o.push([m.index,x]);
+return o.sort(function(p,q){return p[0]-q[0]}).map(function(p){return p[1]})}
+function mkp(s,p,c,solo){return{s:F(s),e:s==p&&!solo?'':F(p),c:c}}
+function grp(a,g,c,solo){a=Array.from(new Set(a)).sort(function(x,y){return x-y});var o=[],s=null,p=null;a.forEach(function(n){if(s!==null&&n-p<=g){p=n;return}if(s!==null)o.push(mkp(s,p,c,solo));s=p=n});if(s!==null)o.push(mkp(s,p,c,solo));return o}
+function fromText(tx){var rg=[],sg=[],t=T(),seen={};tx.split('\n').forEach(function(l){var d=dts(l);if(d.length>1&&d[1]>=d[0]&&d[1]-d[0]<=15)rg.push(mkp(d[0],d[1],1,1));else sg=sg.concat(d)});
+return rg.concat(grp(sg,2,0)).filter(function(p){if(D(p.s)>t+1||seen[p.s])return false;return seen[p.s]=1}).sort(function(a,b){return D(a.s)-D(b.s)})}
+function ahx(t){var r=/<Record type="HKCategoryTypeIdentifierMenstrualFlow"[^>]*?startDate="(\d{4}-\d{2}-\d{2})[^"]*"[^>]*?value="([^"]+)"/g,m,ds=[];while(m=r.exec(t))if(!/None/.test(m[2]))ds.push(D(m[1]));return grp(ds,3,1,1)}
+function csv(t){var o=[],ln=t.split(/\r?\n/).filter(Boolean),h=ln.shift().split(',').map(function(x){return x.trim().toLowerCase()}),a=h.indexOf('period_start'),b=h.indexOf('period_end');if(a<0)return o;ln.forEach(function(r){var c=r.split(',');o.push({s:(c[a]||'').trim(),e:b<0?'':(c[b]||'').trim(),c:1})});return o}
+function loadPdf(cb){if(window.pdfjsLib)return cb();var u='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',s=document.createElement('script');s.src=u+'pdf.min.js';s.onload=function(){pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob(['importScripts("'+u+'pdf.worker.min.js")'],{type:'text/javascript'}));cb()};s.onerror=function(){toast('Pembaca PDF gagal dimuat. Cek koneksi internetmu ya.')};document.head.appendChild(s)}
+function pdf(f){toast('Lagi baca PDF-nya...');loadPdf(function(){var r=new FileReader();r.onload=function(){pdfjsLib.getDocument({data:new Uint8Array(r.result)}).promise.then(function(d){var ps=[];for(var i=1;i<=d.numPages&&i<=60;i++)ps.push(d.getPage(i).then(function(p){return p.getTextContent()}));return Promise.all(ps)}).then(function(pgs){
+var tx=pgs.map(function(c){var ln={},ks=[];c.items.forEach(function(it){var y=Math.round(it.transform[5]/3);if(!ln[y]){ln[y]=[];ks.push(y)}ln[y].push(it.str)});return ks.sort(function(a,b){return b-a}).map(function(y){return ln[y].join(' ')}).join('\n')}).join('\n');
+if(tx.replace(/\s/g,'').length<20){info('PDF-nya nggak kebaca','Kayaknya PDF ini hasil scan atau berisi gambar, jadi nggak ada teks yang bisa dibaca. Coba ekspor ulang dari aplikasinya sebagai CSV atau JSON, atau masukin tanggalnya manual lewat Kalender.');return}
+var L=fromText(tx);if(!L.length){info('Belum nemu tanggal haid','Aku nggak nemu tanggal yang lengkap sama tahunnya di PDF ini. Pastikan tanggalnya ditulis lengkap (misal 12 Jan 2026 atau 2026-01-12), atau coba format CSV.');return}
+showImp(L,'PDF',f.name)}).catch(function(){info('PDF-nya nggak bisa dibuka','File-nya mungkin rusak atau dikunci pakai password.')})};r.readAsArrayBuffer(f)})}
+function showImp(L,src,fn,ex){var have={};S.per.forEach(function(p){have[p.s]=1});
+IMP={src:src,fn:fn,ex:ex,L:L.map(function(p){var bad=!OK.test(p.s||'')||(p.e&&(!OK.test(p.e)||D(p.e)<D(p.s))),dup=!bad&&have[p.s];return{s:p.s||'',e:p.e||'',c:p.c,dup:dup,on:!bad&&!dup&&!(p.e&&D(p.e)-D(p.s)>14)}})};impR();$('#dlg').showModal()}
+function impR(){var h='<h2>Cek dulu hasil impornya</h2><p class="mut">Dari '+IMP.fn.replace(/</g,'&lt;')+'. Hasil baca file bisa meleset, jadi cek tanggalnya dan centang yang mau dipakai ya. Kalau tanggal akhirnya kosong, nanti dianggap pakai lama haid bawaan.</p>';
+IMP.L.forEach(function(p,i){h+='<div class="row"><label class="ch"><input type="checkbox" data-ii="'+i+'"'+(p.on?' checked':'')+'><span>'+(p.dup?'Sudah ada':p.c?'Cukup yakin':'Perlu dicek')+'</span></label><input type="date" data-ip="'+i+':s" value="'+p.s+'" aria-label="Mulai"><input type="date" data-ip="'+i+':e" value="'+p.e+'" aria-label="Selesai"></div>'});
+$('#dlg').innerHTML=h+'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn gh" data-a="cx">Batal</button><button class="btn" data-a="ic">Masukin yang dicentang</button></div>'}
+function imp(f){var n=f.name.toLowerCase(),r=new FileReader();if(/\.pdf$/.test(n)){pdf(f);return}
+r.onload=function(){var L=[],ex=null,src='CSV';try{if(/\.json$/.test(n)){src='JSON';var j=JSON.parse(r.result);if(j.per){L=j.per.map(function(p){return{s:p.s,e:p.e||'',c:1}});ex=function(){Object.keys(j.log||{}).forEach(function(k){if(!S.log[k])S.log[k]=j.log[k]})}}else L=(Array.isArray(j)?j:[]).map(function(x){return{s:x.s||x.period_start,e:x.e||x.period_end||'',c:1}})}else if(/\.xml$/.test(n)){src='Apple Health';L=ahx(r.result)}else L=csv(r.result)}catch(e){toast('File-nya nggak kebaca');return}
+if(!L.length){toast('Nggak nemu data haid di file ini');return}showImp(L,src,f.name,ex)};r.readAsText(f)}
+function dl(n,t,m){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||b.type=='radio'||b.type=='checkbox'&&b.dataset.a!='rf')return;var a=b.dataset.a,d=b.dataset.d,i=+b.dataset.i;
+if(a=='tab'){tab=b.dataset.t;location.hash=tab;SEL=null;R();scrollTo(0,0)}else if(a=='mn'){M[1]+=+b.dataset.n;if(M[1]>11){M[1]=0;M[0]++}if(M[1]<0){M[1]=11;M[0]--}R()}
+else if(a=='day'){if(SEL){var n=D(d),k=SEL.indexOf(n);k>-1?SEL.splice(k,1):SEL.push(n);R()}else open(d)}else if(a=='cx'){IMP=null;$('#dlg').close()}
+else if(a=='cs'){var og=ongo(T(),pred());SEL=[];if(og)for(var x=D(og.s);x<=Math.min(T(),endOf(og));x++)SEL.push(x);tab='kalender';M=null;R()}
+else if(a=='cc'){SEL=null;R()}
+else if(a=='cm'){if(!SEL.length){toast('Pilih tanggalnya dulu ya');return}var lo=Math.min.apply(0,SEL),hi=Math.max.apply(0,SEL);S.per=S.per.filter(function(p){return!(D(p.s)<=hi&&endOf(p)>=lo)});S.per.push({id:Date.now(),s:F(lo),e:hi>=T()?null:F(hi)});SEL=null;save();tab='beranda';R();toast('Haid tercatat')}
+else if(a=='sv'){var y=vals('yn')[0]=='Ya';setDay(d,y);S.log[d]={fl:+$('#lf').value,pain:+$('#lp').value,en:+$('#le').value,sl:$('#ls').value,mo:vals('mo'),sy:vals('sy'),cl:vals('cl')[0]||'',ts:$('#ts').value,te:$('#te').value,mu:$('#lm').value,bt:$('#lb').value,ot:$('#lo').value,fq:$('#lq').value,nt:$('#ln').value};save();$('#dlg').close();R()}
+else if(a=='dl'){delete S.log[d];save();$('#dlg').close();R()}
+else if(a=='dp'){S.per.splice(i,1);save();R()}
+else if(a=='ap'){var s=$('#ns').value,en=$('#ne').value;if(!s||(en&&D(en)<D(s))){toast('Tanggalnya belum bener nih');return}S.per.push({id:Date.now(),s:s,e:en||null});save();R()}
+else if(a=='ph'){PH=i;R()}
+else if(a=='ss'){FD=+b.dataset.n;R()}
+else if(a=='nf'){if(S.nf.indexOf(FD)<0)S.nf.push(FD);save();R();toast('Niat puasa dicatat')}
+else if(a=='dn'){S.nf.splice(i,1);save();R()}
+else if(a=='qc'){S.qd[i].x=!S.qd[i].x;save();R()}
+else if(a=='qx'){S.qd.splice(i,1);save();R()}
+else if(a=='qa'){var q=$('#qd').value;if(!q){toast('Pilih tanggalnya dulu ya');return}if(S.qd.some(function(x){return x.d==D(q)})){toast('Tanggal itu udah ada');return}S.qd.push({id:Date.now(),d:D(q),w:$('#qw').value,x:false});save();R()}
+else if(a=='qr'){var add=0;ramD().forEach(function(n){if(!S.qd.some(function(x){return x.d==n})){S.qd.push({id:Date.now()+n,d:n,w:'Haid',x:false});add++}});save();R();toast(add?add+' hari ditambahin':'Nggak ada hari haid baru di bulan Ramadan')}
+else if(a=='ic'){var ad=0,sk=0,hv={};S.per.forEach(function(p){hv[p.s]=1});IMP.L.forEach(function(p){if(!p.on)return;if(!OK.test(p.s)||(p.e&&(!OK.test(p.e)||D(p.e)<D(p.s)))||hv[p.s]){sk++;return}hv[p.s]=1;S.per.push({id:Date.now()+ad,s:p.s,e:p.e||null});ad++});if(IMP.ex)IMP.ex();S.imp.unshift({src:IMP.src,n:ad,x:sk,at:new Date().toISOString().slice(0,16).replace('T',' ')});S.imp=S.imp.slice(0,10);save();IMP=null;$('#dlg').close();R();toast(ad+' haid berhasil masuk')}
+else if(a=='rf'){var c=document.querySelectorAll('#rf input:checked').length;$('#rfm').innerHTML=c?'<p class="msg"><b>Segera cari pertolongan medis.</b> Langsung ke fasilitas kesehatan atau IGD terdekat, jangan nunggu analisis aplikasi.</p>':''}
+else if(a=='xj')dl('haid-tracker-cadangan.json',JSON.stringify(S,null,1),'application/json');
+else if(a=='xc')dl('haid-tracker-riwayat.csv','period_start,period_end\n'+plist().map(function(p){return p.s+','+(p.e||'')}).join('\n'),'text/csv');
+else if(a=='wipe'&&confirm('Hapus semua data haid dan pengaturan dari perangkat ini? Nggak bisa dibalikin.')){localStorage.removeItem(K);location.reload()}});
+document.addEventListener('change',function(e){var t=e.target,k=t.dataset.k;
+if(t.dataset.a=='pt'){PT=+t.dataset.i;R();return}
+if(t.id=='fi'&&t.files[0]){imp(t.files[0]);t.value='';return}
+if(t.dataset.ii!==undefined&&IMP){IMP.L[+t.dataset.ii].on=t.checked;return}
+if(t.dataset.ip&&IMP){var z=t.dataset.ip.split(':');IMP.L[+z[0]][z[1]]=t.value;return}
+if(t.dataset.p){var x=t.dataset.p.split(':'),p=S.per[+x[0]];if(x[1]=='s'&&!t.value){R();return}p[x[1]]=t.value||null;save();R();return}
+if(!k)return;var c=S.cfg,v=t.type=='checkbox'?t.checked:t.type=='number'?+t.value:t.value;
+if(k=='sx')v=t.value.split(',').map(function(s){return s.trim()}).filter(Boolean);
+if(k=='ac'||k=='wk')v=+v;c[k]=v;
+if(k=='mz'&&PZ[v]){c.hmin=PZ[v][0];c.hmax=PZ[v][1];c.tmin=PZ[v][2]}else if(t.dataset.f)c.mz='custom';
+save();R()});
+R();
+})();
+</script>
+</body>
+</html>
