@@ -27,7 +27,7 @@
       desc: 'Buat undangan gratis untuk pernikahan, lamaran, Idul Fitri atau Idul Adha, dan aqiqah.' },
     { id: 'wedding', nama: 'Wedding Planner dan Dashboard', href: 'wedding/', ready: true, group: GROUPS[1],
       desc: 'Rencanakan pernikahan lengkap dengan dashboard anggaran dan daftar tugas.' },
-    { id: 'talk', nama: 'Before Wedding Talk', ready: false, group: GROUPS[1],
+    { id: 'talk', nama: 'Before Wedding Talk', href: 'wedding-talk/', ready: true, group: GROUPS[1],
       desc: 'Daftar periksa obrolan penting sebelum menikah bersama calon pasangan.' },
     { id: 'cerita', nama: 'Buku Cerita Bergambar', ready: false, group: GROUPS[2],
       desc: 'Buku cerita bergambar islami untuk dibaca bersama anak.' },

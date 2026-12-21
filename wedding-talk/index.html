@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Before Wedding Talk | Ummativerse</title><meta name="description" content="Daftar obrolan jujur sebelum ijab qabul: centang, tandai, dan lanjutkan kapan saja.">
+<link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#eef5f2;--card:#fff;--ink:#102f2b;--dim:#53706b;--line:#cfe0da;--teal:#0a4a44;--gold:#f2b53a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#081d1b;--card:#102e2a;--ink:#eaf5f1;--dim:#9dbab4;--line:#25504a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 16px 64px}h1,h2,.q{font-family:Fraunces,Georgia,serif;line-height:1.2}
+h1{font-size:clamp(2rem,8vw,3.2rem);margin:0}p{margin:8px 0}.dim{color:var(--dim)}
+button{font:inherit;font-weight:600;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#102f2b}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+progress{width:100%;height:10px;accent-color:var(--gold)}
+.deck{background:var(--teal);color:#fff;border-radius:28px 28px 28px 4px;padding:24px;margin:24px 0;box-shadow:10px 10px 0 var(--gold)}
+.q{font-size:1.6rem;min-height:4em;margin:12px 0}.row{display:flex;flex-wrap:wrap;gap:8px}
+.deck button{background:transparent;color:#fff;border-color:#ffffff66}.deck .go{background:var(--gold);color:#102f2b;border-color:var(--gold)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+summary{cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;gap:12px}h2{font-size:1.15rem;margin:0}
+details>p{padding:0 16px}ul{list-style:none;margin:0;padding:0 16px 8px}
+li{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}
+li label{flex:1;display:flex;gap:12px;cursor:pointer}li input{width:22px;height:22px;flex:none;accent-color:var(--teal)}
+li input:checked+span{color:var(--dim)}li button{font-size:.8rem;padding:4px 10px;flex:none}
+</style></head><body><div id="uv-bar"></div><script src="../assets/site.js" data-root="../" data-active="talk"></script>
+<main>
+<h1>Jujur sebelum ijab qabul</h1>
+<p>Jangan takut nikah. Obrolkan dulu yang penting, santai saja, satu per satu. Ini bukan ujian, dan tidak harus selesai sekali duduk.</p>
+<p class="dim" id="count" aria-live="polite"></p><progress id="bar" aria-label="Kemajuan obrolan"></progress>
+<section class="deck" aria-label="Kartu obrolan"><div id="tema"></div><p class="q" id="q" aria-live="polite"></p>
+<div class="row"><button class="go" id="done">Sudah ditanyakan</button><button id="later">Perlu dibahas lagi</button><button id="next">Ganti kartu</button></div></section>
+<div class="row" role="group" aria-label="Saring daftar"><button data-f="all" aria-pressed="true">Semua</button><button data-f="todo" aria-pressed="false">Belum ditanya</button><button data-f="flag" aria-pressed="false">Dibahas lagi</button><button id="reset">Hapus centang</button></div>
+<div id="list"></div>
+<p class="dim">Centang tersimpan hanya di browser ini. Bergantianlah menjawab, dengarkan sampai selesai, dan boleh jeda kalau mulai panas. Jika ada ancaman atau kekerasan, utamakan keselamatan dan hubungi SAPA 129.</p>
+<p class="dim">Lanjutkan ke <a href="../wedding/">Wedding Planner</a> atau <a href="../waris/">Kalkulator Waris</a>.</p>
+</main>
+<script src="data.js"></script><script>
+(function(){
+var KEY='uv-talk-v1',$=function(i){return document.getElementById(i)},S={},filter='all',cur;
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+var all=[];TOPIK.forEach(function(t){t[3].split('|').forEach(function(q){all.push({id:t[0]+':'+q,t:t,q:q})})});
+var get=function(x){return S[x.id]||{}};
+function set(x,k,v){var s=S[x.id]||{};s[k]=v;if(k==='d'&&v)s.f=0;if(k==='f'&&v)s.d=1;S[x.id]=s;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+function draw(){var p=all.filter(function(x){return !get(x).d&&x!==cur});if(!p.length)p=all.filter(function(x){return !get(x).d});
+cur=p[Math.floor(Math.random()*p.length)];$('tema').textContent=cur?cur.t[1]:'';$('q').textContent=cur?cur.q:'Semua sudah ditanyakan. Sekarang cek yang perlu dibahas lagi.';$('done').disabled=$('later').disabled=!cur}
+function el(tag,text){var e=document.createElement(tag);if(text)e.textContent=text;return e}
+function render(){
+var open={},focus=document.activeElement&&document.activeElement.dataset.k;
+[].forEach.call($('list').children,function(d){if(d.open)open[d.id]=1});$('list').textContent='';
+TOPIK.forEach(function(t){
+var mine=all.filter(function(x){return x.t===t}),n=mine.filter(function(x){return get(x).d}).length;
+var show=mine.filter(function(x){return filter==='todo'?!get(x).d:filter==='flag'?get(x).f:true});if(!show.length)return;
+var d=el('details');d.id=t[0];d.open=!!open[t[0]];var s=el('summary');s.append(el('h2',t[1]),el('span',n+'/'+mine.length));var ul=el('ul');
+show.forEach(function(x){var li=el('li'),l=el('label'),c=el('input'),b=el('button','Bahas lagi');c.type='checkbox';c.checked=!!get(x).d;c.dataset.k='c'+x.id;c.onchange=function(){set(x,'d',c.checked?1:0);if(x===cur)draw()};
+l.append(c,el('span',x.q));b.dataset.k='b'+x.id;b.setAttribute('aria-pressed',!!get(x).f);b.onclick=function(){set(x,'f',get(x).f?0:1)};li.append(l,b);ul.append(li)});
+d.append(s,el('p',t[2]),ul);$('list').append(d)});
+if(!$('list').children.length)$('list').append(el('p','Belum ada pertanyaan di saringan ini.'));
+if(focus){var f=[].filter.call(document.querySelectorAll('[data-k]'),function(e){return e.dataset.k===focus})[0];if(f)f.focus()}
+var done=all.filter(function(x){return get(x).d}).length,flag=all.filter(function(x){return get(x).f}).length;
+$('count').textContent=done+' dari '+all.length+' sudah ditanyakan, '+flag+' perlu dibahas lagi';$('bar').max=all.length;$('bar').value=done}
+$('done').onclick=function(){set(cur,'d',1);draw()};$('later').onclick=function(){set(cur,'f',1);draw()};$('next').onclick=draw;
+[].forEach.call(document.querySelectorAll('[data-f]'),function(b){b.onclick=function(){filter=b.dataset.f;[].forEach.call(document.querySelectorAll('[data-f]'),function(o){o.setAttribute('aria-pressed',o===b)});render()}});
+$('reset').onclick=function(){if(confirm('Hapus semua centang di browser ini?')){S={};try{localStorage.removeItem(KEY)}catch(e){}render();draw()}};
+render();draw()})();
+</script></body></html>
