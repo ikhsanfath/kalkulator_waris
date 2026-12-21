@@ -26,3 +26,5 @@
 .uv-fl a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .uv-small{grid-column:1/-1;opacity:.8;font-size:.8rem}
 @media print{.uv-bar,.uv-foot{display:none!important}}
+.uv-menu .uv-panel{display:block;position:absolute;top:calc(100% + 8px);margin:0;z-index:1000;overflow-x:hidden;background:#0a4a44}
+.uv-menu .uv-panel a{white-space:normal;border:0}SSSSSS
