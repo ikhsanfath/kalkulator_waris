@@ -31,6 +31,7 @@
   if (!cfg.url || !cfg.key) { box.textContent = 'Supabase belum diisi (assets/config.js). Data hanya di browser ini.'; return; }
   if (!window.supabase) { box.textContent = 'Gagal memuat Supabase. Periksa internet lalu muat ulang.'; return; }
   var db = supabase.createClient(cfg.url, cfg.key), ready = false, ver = null, queue = Promise.resolve();
+  window.UVDB = db;
   var local = save, LS = localStorage;
   function status(t) { box.firstChild.textContent = t + ' '; }
   function mark(v) { ver = v; LS.setItem('uv-wedding-ver', v); LS.removeItem('uv-wedding-dirty'); }
