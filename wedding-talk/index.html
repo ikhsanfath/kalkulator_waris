@@ -12,9 +12,25 @@ button{font:inherit;font-weight:600;color:inherit;background:var(--card);border:
 button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#102f2b}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 progress{width:100%;height:10px;accent-color:var(--gold)}
-.deck{background:var(--teal);color:#fff;border-radius:28px 28px 28px 4px;padding:24px;margin:24px 0;box-shadow:10px 10px 0 var(--gold)}
-.q{font-size:1.6rem;min-height:4em;margin:12px 0}.row{display:flex;flex-wrap:wrap;gap:8px}
-.deck button{background:transparent;color:#fff;border-color:#ffffff66}.deck .go{background:var(--gold);color:#102f2b;border-color:var(--gold)}
+.topics{display:flex;gap:10px;overflow-x:auto;padding:14px 2px}
+.topics button{flex:none;width:92px;height:112px;border-radius:14px;padding:8px;display:grid;place-items:center;font-size:.72rem;line-height:1.25;background:var(--c);color:#fff;border:3px solid #fff;box-shadow:0 3px 10px #0003}
+.topics button[aria-pressed=true]{background:var(--c);border-color:var(--gold);color:#fff;transform:translateY(-6px)}
+.topics svg{width:30px;height:30px}
+.stage{position:relative;width:min(320px,86vw);aspect-ratio:5/7;margin:16px auto 24px;perspective:900px}
+.stage:before,.stage:after{content:"";position:absolute;inset:0;border-radius:24px;background:var(--teal);border:8px solid #fff;box-shadow:0 8px 24px #0003}
+.stage:before{transform:rotate(-7deg)}.stage:after{transform:rotate(5deg)}
+.card{position:absolute;inset:0;z-index:1;box-sizing:border-box;border:10px solid #fff;border-radius:24px;background:var(--c);color:#fff;box-shadow:0 14px 34px #0005;touch-action:pan-y;cursor:grab;user-select:none;display:grid;place-items:center;overflow:hidden}
+.oval{position:absolute;width:130%;height:72%;border-radius:50%;background:#fff;transform:rotate(-32deg)}
+.q{position:relative;margin:0;padding:0 26px;color:#102f2b;text-align:center;font-size:clamp(1.15rem,5.4vw,1.45rem)}
+.corner{position:absolute;top:10px;left:12px;display:grid;justify-items:center;gap:2px;font:600 1.3rem Fraunces,serif}
+.corner.end{top:auto;left:auto;bottom:10px;right:12px;transform:rotate(180deg)}.corner svg{width:28px;height:28px}
+.stamp{position:absolute;top:44px;right:14px;padding:4px 12px;border:3px solid;border-radius:8px;background:#fff;color:#0a4a44;font-weight:700;opacity:0;transform:rotate(12deg)}
+.stamp.l{right:auto;left:14px;top:auto;bottom:44px;color:#9a5b00;transform:rotate(-12deg)}
+.in{animation:deal .45s cubic-bezier(.2,.8,.3,1.2)}@keyframes deal{from{transform:rotateY(-90deg) scale(.9);opacity:0}}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.actions button{display:flex;gap:8px;align-items:center}.actions svg{width:20px;height:20px}
+.actions #done{background:var(--teal);color:#fff;border-color:var(--teal)}.actions #later{border-color:var(--gold)}
+.hint{text-align:center;font-size:.85rem;margin-bottom:28px}
+@media(prefers-reduced-motion:reduce){.in{animation:none}}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
 summary{cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;gap:12px}h2{font-size:1.15rem;margin:0}
 details>p{padding:0 16px}ul{list-style:none;margin:0;padding:0 16px 8px}
@@ -26,8 +42,10 @@ li input:checked+span{color:var(--dim)}li button{font-size:.8rem;padding:4px 10p
 <h1>Jujur sebelum ijab qabul</h1>
 <p>Jangan takut nikah. Obrolkan dulu yang penting, santai saja, satu per satu. Ini bukan ujian, dan tidak harus selesai sekali duduk.</p>
 <p class="dim" id="count" aria-live="polite"></p><progress id="bar" aria-label="Kemajuan obrolan"></progress>
-<section class="deck" aria-label="Kartu obrolan"><div id="tema"></div><p class="q" id="q" aria-live="polite"></p>
-<div class="row"><button class="go" id="done">Sudah ditanyakan</button><button id="later">Perlu dibahas lagi</button><button id="next">Ganti kartu</button></div></section>
+<div class="topics" id="topics" role="group" aria-label="Pilih topik kartu"></div>
+<section aria-label="Kartu obrolan"><div class="stage"><article class="card" id="card" tabindex="0" aria-describedby="hint"></article></div>
+<div class="actions"><button id="later"></button><button id="next"></button><button id="done"></button></div>
+<p class="dim hint" id="hint">Geser kartu ke kanan jika sudah ditanyakan, ke kiri jika perlu dibahas lagi. Bisa juga pakai tombol panah.</p></section>
 <div class="row" role="group" aria-label="Saring daftar"><button data-f="all" aria-pressed="true">Semua</button><button data-f="todo" aria-pressed="false">Belum ditanya</button><button data-f="flag" aria-pressed="false">Dibahas lagi</button><button id="reset">Hapus centang</button></div>
 <div id="list"></div>
 <p class="dim">Centang tersimpan hanya di browser ini. Bergantianlah menjawab, dengarkan sampai selesai, dan boleh jeda kalau mulai panas. Jika ada ancaman atau kekerasan, utamakan keselamatan dan hubungi SAPA 129.</p>
@@ -40,8 +58,41 @@ try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 var all=[];TOPIK.forEach(function(t){t[3].split('|').forEach(function(q){all.push({id:t[0]+':'+q,t:t,q:q})})});
 var get=function(x){return S[x.id]||{}};
 function set(x,k,v){var s=S[x.id]||{};s[k]=v;if(k==='d'&&v)s.f=0;if(k==='f'&&v)s.d=1;S[x.id]=s;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
-function draw(){var p=all.filter(function(x){return !get(x).d&&x!==cur});if(!p.length)p=all.filter(function(x){return !get(x).d});
-cur=p[Math.floor(Math.random()*p.length)];$('tema').textContent=cur?cur.t[1]:'';$('q').textContent=cur?cur.q:'Semua sudah ditanyakan. Sekarang cek yang perlu dibahas lagi.';$('done').disabled=$('later').disabled=!cur}
+var IC={agama:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/><path d="M17 3v5M14.500 5.500h5"/>',
+hak:'<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>',tujuan:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l8-8"/>',
+karakter:'<path d="M3 5h12v9H8l-5 4zM15 9h6v10l-4-3h-6v-2"/>',masadepan:'<circle cx="12" cy="12" r="9"/><path d="M16 8l-2 6-6 2 2-6z"/>',
+uang:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15 15h3"/>',rumah:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',
+mertua:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M2 20c0-8 12-8 12 0M15 14c4-1 7 1 7 5"/>',
+anak:'<circle cx="12" cy="12" r="9"/><path d="M9 10h0M15 10h0M8 14c2 3 6 3 8 0M12 3c3 0 2 4 0 3"/>',tugas:'<path d="M4 6l2 2 3-4M4 16l2 2 3-4M12 7h9M12 17h9"/>',
+sehat:'<path d="M12 20S3 15 3 8.500C3 4 9 3 12 7c3-4 9-3 9 1.500C21 15 12 20 12 20zM6 12h3l2-3 2 6 2-3h3"/>',
+kebiasaan:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',privasi:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+intim:'<circle cx="9" cy="13" r="6"/><circle cx="15" cy="13" r="6"/><path d="M10 3h4l-2 3z"/>',acara:'<circle cx="12" cy="15" r="6"/><path d="M9 3h6l2 3-5 4-5-4z"/>',
+all:'<rect x="8" y="3" width="12" height="16" rx="2"/><path d="M5 6v13a2 2 0 0 0 2 2h9"/>',ok:'<path d="M4 12l5 5L20 6"/>',flag:'<path d="M5 21V4h12l-2 4 2 4H5"/>',skip:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>'};
+var COL=['#0a6b5c','#b0413e','#2a5ca8','#7a4596','#a85f0a'];
+function svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>'}
+var topic='',busy=false,card=$('card');
+function draw(){var pool=all.filter(function(x){return !get(x).d&&(!topic||x.t[0]===topic)}),p=pool.filter(function(x){return x!==cur});if(!p.length)p=pool;
+cur=p[Math.floor(Math.random()*p.length)];var i=cur?TOPIK.indexOf(cur.t):0,k=cur?cur.t[0]:'ok';
+var c='<div class="corner">'+svg(k)+(cur?cur.t[3].split('|').indexOf(cur.q)+1:'')+'</div>';
+card.style.cssText='--c:'+COL[i%5];card.setAttribute('aria-label',cur?cur.t[1]+': '+cur.q:'Semua kartu selesai');
+card.innerHTML='<div class="oval"></div><p class="q"></p>'+c+c.replace('"corner"','"corner end"')+'<b class="stamp">Sudah ditanya</b><b class="stamp l">Bahas lagi</b>';
+card.querySelector('.q').textContent=cur?cur.q:'Kartu di sini sudah habis. Pilih topik lain.';
+$('done').disabled=$('later').disabled=$('next').disabled=!cur;
+card.classList.remove('in');void card.offsetWidth;card.classList.add('in')}
+function fly(kind){if(busy||!cur)return;busy=true;var x=kind==='d'?1:kind==='f'?-1:0,old=cur,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+card.classList.remove('in');card.style.transition=still?'none':'transform .35s ease-in,opacity .35s ease-in';
+card.style.transform=x?'translate('+x*130+'%,30px) rotate('+x*22+'deg)':'translateY(40px) scale(.85)';card.style.opacity=0;
+setTimeout(function(){if(x)set(old,kind,1);draw();busy=false},still?0:350)}
+var x0=null,dx=0;
+function stamp(v){var s=card.querySelectorAll('.stamp');s[0].style.opacity=Math.max(0,v/90);s[1].style.opacity=Math.max(0,-v/90)}
+card.onpointerdown=function(e){if(busy||!cur)return;x0=e.clientX;dx=0;card.classList.remove('in');card.style.transition='none';card.setPointerCapture(e.pointerId)};
+card.onpointermove=function(e){if(x0===null)return;dx=e.clientX-x0;card.style.transform='translateX('+dx+'px) rotate('+dx/18+'deg)';stamp(dx)};
+card.onpointerup=card.onpointercancel=function(e){if(x0===null)return;x0=null;if(e.type==='pointerup'&&Math.abs(dx)>90){fly(dx>0?'d':'f');return}card.style.transition='transform .25s';card.style.transform='';stamp(0)};
+card.onkeydown=function(e){var k={ArrowRight:'d',ArrowLeft:'f',ArrowDown:'s'}[e.key];if(k){e.preventDefault();fly(k)}};
+[['','Semua topik','all']].concat(TOPIK.map(function(t){return[t[0],t[1],t[0]]})).forEach(function(t,i){var b=el('button');b.innerHTML=svg(t[2])+'<span></span>';b.lastChild.textContent=t[1];
+b.style.setProperty('--c',i?COL[(i-1)%5]:'#0a4a44');b.setAttribute('aria-pressed',!i);
+b.onclick=function(){if(busy)return;topic=t[0];[].forEach.call($('topics').children,function(o){o.setAttribute('aria-pressed',o===b)});draw()};$('topics').append(b)});
+$('later').innerHTML=svg('flag')+'Bahas lagi';$('next').innerHTML=svg('skip')+'Lewati';$('done').innerHTML=svg('ok')+'Sudah ditanya';
 function el(tag,text){var e=document.createElement(tag);if(text)e.textContent=text;return e}
 function render(){
 var open={},focus=document.activeElement&&document.activeElement.dataset.k;
@@ -57,7 +108,7 @@ if(!$('list').children.length)$('list').append(el('p','Belum ada pertanyaan di s
 if(focus){var f=[].filter.call(document.querySelectorAll('[data-k]'),function(e){return e.dataset.k===focus})[0];if(f)f.focus()}
 var done=all.filter(function(x){return get(x).d}).length,flag=all.filter(function(x){return get(x).f}).length;
 $('count').textContent=done+' dari '+all.length+' sudah ditanyakan, '+flag+' perlu dibahas lagi';$('bar').max=all.length;$('bar').value=done}
-$('done').onclick=function(){set(cur,'d',1);draw()};$('later').onclick=function(){set(cur,'f',1);draw()};$('next').onclick=draw;
+$('done').onclick=function(){fly('d')};$('later').onclick=function(){fly('f')};$('next').onclick=function(){fly('s')};
 [].forEach.call(document.querySelectorAll('[data-f]'),function(b){b.onclick=function(){filter=b.dataset.f;[].forEach.call(document.querySelectorAll('[data-f]'),function(o){o.setAttribute('aria-pressed',o===b)});render()}});
 $('reset').onclick=function(){if(confirm('Hapus semua centang di browser ini?')){S={};try{localStorage.removeItem(KEY)}catch(e){}render();draw()}};
 render();draw()})();
