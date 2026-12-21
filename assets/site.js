@@ -25,7 +25,7 @@
   desc: 'Catat siklus haid dan bantu memahami hukum ibadah yang berkaitan.' },
     { id: 'undangan', nama: 'Undangan Digital', href: 'undangan/', ready: true, group: GROUPS[1],
       desc: 'Buat undangan gratis untuk pernikahan, lamaran, Idul Fitri atau Idul Adha, dan aqiqah.' },
-    { id: 'wedding', nama: 'Wedding Planner dan Dashboard', ready: false, group: GROUPS[1],
+    { id: 'wedding', nama: 'Wedding Planner dan Dashboard', href: 'wedding/', ready: true, group: GROUPS[1],
       desc: 'Rencanakan pernikahan lengkap dengan dashboard anggaran dan daftar tugas.' },
     { id: 'talk', nama: 'Before Wedding Talk', ready: false, group: GROUPS[1],
       desc: 'Daftar periksa obrolan penting sebelum menikah bersama calon pasangan.' },

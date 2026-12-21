@@ -1,0 +1,13 @@
+const assert = require('assert');
+const W = require('../wedding/store.js');
+const t = (id, type, amt, o) => Object.assign({ id, type, amt, date: '2026-12-21' }, o);
+const tx = [t('1', 'in', 1000, { who: 'Suami' }), t('2', 'alloc', 600, { cat: 'Venue' }), t('3', 'pay', 250, { cat: 'Venue' })];
+let r = W.calc(tx);
+assert.deepStrictEqual([r.collected, r.balance, r.reserved, r.free, r.who.Suami], [1000, 750, 350, 400, 1000]);
+assert.ok(W.check(tx.concat(t('4', 'pay', 351, { cat: 'Venue' }))));
+assert.ok(W.check(tx.concat(t('4', 'alloc', 401, { cat: 'MUA' }))));
+assert.ok(W.check(tx.concat(t('4', 'refund', 251, { cat: 'Venue' }))));
+assert.strictEqual(W.calc(tx.concat(t('4', 'rev', 250, { ref: '3' }))).balance, 1000);
+assert.ok(W.check(tx.concat(t('4', 'rev', 1000, { ref: '1' }))));
+assert.deepStrictEqual(W.split(100, [1, 1, 1, 0]), [34, 33, 33, 0]);
+console.log('wedding: lulus');
