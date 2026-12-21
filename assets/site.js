@@ -23,7 +23,7 @@
       desc: 'Hitung zakat penghasilan, emas, perdagangan, pertanian, ternak, dan fitrah.' },
     { id: 'haid', nama: 'Haid Tracker', href: 'haid/', ready: true, group: GROUPS[0],
   desc: 'Catat siklus haid dan bantu memahami hukum ibadah yang berkaitan.' },
-    { id: 'undangan', nama: 'Undangan Digital', ready: false, group: GROUPS[1],
+    { id: 'undangan', nama: 'Undangan Digital', href: 'undangan/', ready: true, group: GROUPS[1],
       desc: 'Buat undangan gratis untuk pernikahan, lamaran, Idul Fitri atau Idul Adha, dan aqiqah.' },
     { id: 'wedding', nama: 'Wedding Planner dan Dashboard', ready: false, group: GROUPS[1],
       desc: 'Rencanakan pernikahan lengkap dengan dashboard anggaran dan daftar tugas.' },

@@ -35,7 +35,7 @@ jobs:
       - name: Siapkan berkas situs
         run: |
           mkdir _site
-          cp -r index.html 404.html assets waris ruang-bintang zakat haid _site/
+          cp -r index.html 404.html assets waris ruang-bintang zakat haid undangan _site/
           [ -f CNAME ] && cp CNAME _site/ || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
