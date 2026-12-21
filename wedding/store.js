@@ -38,3 +38,32 @@
   var api = { CATS: CATS, calc: calc, check: check, split: split };
   if (typeof module !== 'undefined') module.exports = api; else g.WS = api;
 })(this);
+// Tahap 2: anggaran. exp = [{title,cat,est,actual,terms:[{amt,due,paidOn,txId}]}]
+(function (W) {
+  W.budget = function (exp, tx) {
+    var off = {}, live = {}, r = W.calc(tx), linked = {};
+    tx.forEach(function (t) { if (t.type === 'rev') off[t.ref] = 1; });
+    tx.forEach(function (t) { if (t.type === 'pay' && !off[t.id]) live[t.id] = t; });
+    var b = { est: 0, value: 0, paid: r.paid, due: 0, cats: {}, months: {}, rows: [] };
+    W.CATS.forEach(function (c) { b.cats[c] = 0; });
+    Object.keys(r.months).forEach(function (m) { b.months[m] = r.months[m].out; });
+    exp.forEach(function (x) {
+      var value = x.actual || x.est, paid = 0;
+      var terms = x.terms.map(function (k) {
+        var t = k.txId && live[k.txId], on = t ? t.date : k.paidOn || '';
+        if (on) paid += k.amt;
+        if (t) linked[x.cat] = (linked[x.cat] || 0) + k.amt;
+        if (k.paidOn) { b.paid += k.amt; var m = k.paidOn.slice(0, 7); b.months[m] = (b.months[m] || 0) + k.amt; }
+        return { on: on };
+      });
+      b.est += x.est; b.value += value; b.cats[x.cat] += value; b.due += Math.max(0, value - paid);
+      b.rows.push({ value: value, paid: paid, terms: terms });
+    });
+    // Pembayaran langsung dari tab Tabungan (tanpa rincian) tetap dihitung sebagai biaya.
+    W.CATS.forEach(function (c) {
+      var extra = Math.max(0, r.cats[c].paid - (linked[c] || 0));
+      b.value += extra; b.cats[c] += extra;
+    });
+    return b;
+  };
+})(typeof module !== 'undefined' ? module.exports : this.WS);

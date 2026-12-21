@@ -59,8 +59,14 @@
 
   db.auth.getSession().then(function (s) {
     if (s.data.session) {
+      var uid = s.data.session.user.id, last = LS.getItem('uv-wedding-uid');
+      if (last && last !== uid) { D = blank(); LS.removeItem('uv-wedding-dirty'); LS.removeItem('uv-wedding-ver'); local(); render(); }
+      LS.setItem('uv-wedding-uid', uid);
       box.innerHTML = '<span>Memuat...</span><button id="out">Keluar</button>';
-      box.querySelector('#out').onclick = async function () { await db.auth.signOut(); location.reload(); };
+      box.querySelector('#out').onclick = async function () { if (LS.getItem('uv-wedding-dirty') && !confirm('Ada perubahan belum tersinkron dan akan hilang. Tetap keluar?')) return;
+        await db.auth.signOut();
+        ['-v1', '-ver', '-dirty', '-uid', '-backup'].forEach(function (k) { LS.removeItem('uv-wedding' + k); });
+        location.reload(); };
       document.querySelector('#view > p') && (document.querySelector('#view > p').hidden = true);
       return pull();
     }

@@ -11,3 +11,11 @@ assert.strictEqual(W.calc(tx.concat(t('4', 'rev', 250, { ref: '3' }))).balance, 
 assert.ok(W.check(tx.concat(t('4', 'rev', 1000, { ref: '1' }))));
 assert.deepStrictEqual(W.split(100, [1, 1, 1, 0]), [34, 33, 33, 0]);
 console.log('wedding: lulus');
+
+const exp = [{ cat: 'Venue', est: 900, actual: 1000, terms: [{ amt: 250, txId: '3' }, { amt: 100, paidOn: '2026-12-21' }, { amt: 650 }] }];
+let b = W.budget(exp, tx);
+assert.deepStrictEqual([b.value, b.paid, b.due, b.cats.Venue], [1000, 350, 650, 1000]);
+b = W.budget(exp, tx.concat(t('9', 'rev', 250, { ref: '3' })));
+assert.deepStrictEqual([b.paid, b.due], [100, 900]);
+assert.strictEqual(W.budget([], tx).value, 250);
+console.log('anggaran: lulus');
