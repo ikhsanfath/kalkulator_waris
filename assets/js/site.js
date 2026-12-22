@@ -53,7 +53,7 @@
   var svg = function (id, size, sw) {
     return '<svg viewBox="0 0 24 24" width="' + (size || 24) + '" height="' + (size || 24) + '" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[id] + '</svg>';
   };
-  var LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffffff" fill-opacity=".14"/><g transform="translate(13 15) scale(1.6)" fill="none" stroke="#f2b53a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><path d="M18 2v4M16 4h4"/></g></svg>';
+  var LOGO = '<svg viewBox="0 0 100 100" aria-hidden="true"><g><path fill="#fff" d="M12 24L22 8L32 24V60A18 18 0 0 0 68 60V24L78 8L88 24V60A38 38 0 0 1 12 60Z"/><polygon fill="#E0A94A" points="50.0,26.0 52.0,38.2 57.1,35.9 54.8,41.0 67.0,43.0 54.8,45.0 57.1,50.1 52.0,47.8 50.0,60.0 48.0,47.8 42.9,50.1 45.2,45.0 33.0,43.0 45.2,41.0 42.9,35.9 48.0,38.2"/></g></svg>';
 
   var ready = MODULES.filter(function (m) { return m.ready; });
 
@@ -61,12 +61,12 @@
     var el = document.getElementById('uv-bar');
     if (!el) return;
     el.className = 'uv-bar';
-    el.innerHTML = '<div class="uv-in"><a class="uv-brand" href="' + (root || './') + '">' + LOGO + 'Ummativerse</a>' +
-      '<details class="uv-menu"><summary>Menu</summary><nav class="uv-panel" aria-label="Layanan Ummativerse">' +
+    el.innerHTML = '<div class="uv-in"><a class="uv-brand" href="' + (root || './') + '">' + LOGO + '<span>ummativerse</span></a>' +
+      '<details class="uv-menu"><summary>Semua layanan</summary><nav class="uv-panel" aria-label="Layanan Ummativerse">' +
       '<a href="' + (root || './') + '">Beranda</a>' +
       GROUPS.map(function (g) {
         var ms = ready.filter(function (m) { return m.group === g; });
-        return ms.length ? '<p>' + g + '</p>' + ms.map(function (m) { return '<a href="' + root + m.href + '"' + (m.id === active ? ' aria-current="page"' : '') + '>' + m.nama + '</a>'; }).join('') : '';
+        return ms.length ? '<p>' + g + '</p>' + ms.map(function (m) { return '<a href="' + root + m.href + '"' + (m.id === active ? ' aria-current="page"' : '') + '>' + svg(m.id, 20) + m.nama + '</a>'; }).join('') : '';
       }).join('') +
       '</nav></details></div>';
     var menu = el.querySelector('.uv-menu');
@@ -77,31 +77,58 @@
   function foot() {
     var el = document.createElement('div');
     el.className = 'uv-foot';
-    el.innerHTML = '<div class="uv-in"><div><b>Ummativerse</b><p>One stop web for ummah. Layanan yang tersedia saat ini gratis dan tanpa akun.</p></div>' +
+    el.innerHTML = '<div class="uv-in"><div><b>ummativerse</b><p>One stop web for ummah. Layanan yang tersedia saat ini gratis dan tanpa akun.</p></div>' +
       '<div class="uv-fl"><a href="' + (root || './') + '">Beranda</a>' +
       ready.map(function (m) { return '<a href="' + root + m.href + '">' + m.nama + '</a>'; }).join('') + '</div>' +
       '<p class="uv-small">Semua alat hanya membantu perhitungan dan informasi. Bukan pengganti fatwa ulama, putusan pengadilan, atau penetapan resmi pemerintah. © ' + new Date().getFullYear() + ' Ummativerse</p></div>';
     document.body.appendChild(el);
   }
 
+  var fav = [];
+  try { fav = JSON.parse(localStorage.getItem('uv-fav')) || []; } catch (e) {}
+  var filter = 'Semua', q = '';
+
   function card(m) {
-    var inner = '<span class="ic">' + svg(m.id, 26) + '</span><span class="tx"><h3>' + m.nama + '</h3><p>' + m.desc + '</p></span>' +
-      '<span class="chip">' + (m.ready ? 'Siap dipakai' : 'Segera hadir') + '</span>';
-    return m.ready
-      ? '<a class="card ready" href="' + root + m.href + '">' + inner + '</a>'
-      : '<div class="card soon" aria-disabled="true">' + inner + '</div>';
+    var on = fav.indexOf(m.id) > -1;
+    var inner = '<span class="ic">' + svg(m.id, 26) + '</span><h3>' + m.nama + '</h3><p>' + m.desc + '</p>';
+    if (!m.ready) return '<div class="card soon">' + inner + '<span class="chip">Segera hadir</span></div>';
+    return '<div class="card ready"><a href="' + root + m.href + '">' + inner + '</a>' +
+      '<button type="button" class="pin" data-id="' + m.id + '" aria-pressed="' + on + '" aria-label="Favoritkan ' + m.nama + '">' + (on ? '★' : '☆') + '</button></div>';
+  }
+
+  function list() {
+    var el = document.getElementById('uv-grid');
+    var found = MODULES.filter(function (m) {
+      return (filter === 'Semua' || m.group === filter) && (m.nama + ' ' + m.desc).toLowerCase().indexOf(q) > -1;
+    });
+    var group = function (title, ms) { return ms.length ? '<section class="grp"><h2>' + title + '</h2><div class="cards">' + ms.map(card).join('') + '</div></section>' : ''; };
+    var favs = found.filter(function (m) { return m.ready && fav.indexOf(m.id) > -1; });
+    el.innerHTML = found.length
+      ? group('Favorit Anda', favs) + GROUPS.map(function (g) { return group(g, found.filter(function (m) { return m.group === g && favs.indexOf(m) < 0; })); }).join('')
+      : '<p class="empty">Belum ada layanan yang cocok. Coba kata lain, misalnya “zakat” atau “nikah”.</p>';
   }
 
   function grid() {
     var el = document.getElementById('uv-grid');
     if (!el) return;
-    el.innerHTML = GROUPS.map(function (g) {
-      var ms = MODULES.filter(function (m) { return m.group === g; })
-        .sort(function (a, b) { return (b.ready ? 1 : 0) - (a.ready ? 1 : 0); });
-      return '<div class="grp"><h2>' + g + '</h2><div class="cards">' + ms.map(card).join('') + '</div></div>';
-    }).join('');
-    var c = document.getElementById('uv-count');
-    if (c) c.innerHTML = '<b>' + ready.length + '</b> layanan siap dipakai <span>dan</span> <b>' + (MODULES.length - ready.length) + '</b> segera hadir';
+    var tabs = document.getElementById('uv-tabs');
+    tabs.innerHTML = ['Semua'].concat(GROUPS).map(function (g) { return '<button type="button" aria-pressed="' + (g === filter) + '">' + g + '</button>'; }).join('');
+    tabs.onclick = function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      filter = t.textContent;
+      [].forEach.call(tabs.children, function (c) { c.setAttribute('aria-pressed', c === t); });
+      list();
+    };
+    document.getElementById('uv-q').oninput = function (e) { q = e.target.value.trim().toLowerCase(); list(); };
+    el.onclick = function (e) {
+      var p = e.target.closest('.pin'); if (!p) return;
+      var id = p.getAttribute('data-id'), i = fav.indexOf(id);
+      if (i < 0) fav.push(id); else fav.splice(i, 1);
+      try { localStorage.setItem('uv-fav', JSON.stringify(fav)); } catch (err) {}
+      list();
+      var n = el.querySelector('.pin[data-id="' + id + '"]'); if (n) n.focus();
+    };
+    list();
   }
 
   window.UV = { modules: MODULES, groups: GROUPS };

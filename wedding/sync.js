@@ -28,7 +28,7 @@
   });
   render();
 
-  if (!cfg.url || !cfg.key) { box.textContent = 'Supabase belum diisi (assets/config.js). Data hanya di browser ini.'; return; }
+  if (!cfg.url || !cfg.key) { box.textContent = 'Supabase belum diisi (assets/js/config.js). Data hanya di browser ini.'; return; }
   if (!window.supabase) { box.textContent = 'Gagal memuat Supabase. Periksa internet lalu muat ulang.'; return; }
   var db = supabase.createClient(cfg.url, cfg.key), ready = false, ver = null, queue = Promise.resolve();
   window.UVDB = db;

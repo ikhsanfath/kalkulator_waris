@@ -5,13 +5,11 @@ One stop web for ummah. Situs statis tanpa build: HTML, CSS, dan JavaScript bias
 ## Struktur
 
 ```
-index.html            beranda dan daftar layanan
-404.html              halaman tidak ditemukan
-assets/site.js        bilah atas, kaki halaman, dan DAFTAR LAYANAN (MODULES)
-assets/site.css       gaya bilah atas dan kaki (kelas berawalan uv-)
-waris/                Kalkulator Waris (index.html + waris.js, mesin hitung tanpa dependensi)
-ruang-bintang/        Ruang Bintang Islam (jadwal salat, hilal, kalender, globe)
-tests/waris.test.js   uji mesin hitung waris: node tests/waris.test.js
+index.html, 404.html   beranda dan halaman galat
+assets/css|js|img      gaya, skrip (MODULES, konfigurasi), dan logo bersama
+<layanan>/             waris, zakat, haid, ruang-bintang, undangan, wedding, wedding-talk
+supabase/sql|functions skema basis data dan fungsi server
+tests/                 uji mesin hitung: npm test
 ```
 
 Tiap layanan hidup di foldernya sendiri dengan CSS dan JavaScript sendiri, jadi tidak saling bentrok. Yang dipakai bersama hanya bilah atas, kaki halaman, dan favicon.
@@ -21,12 +19,12 @@ Tiap layanan hidup di foldernya sendiri dengan CSS dan JavaScript sendiri, jadi 
 1. Buat folder, misalnya `zakat/`, dengan `index.html` di dalamnya.
 2. Pasang bilah bersama di halamannya:
    ```html
-   <link rel="stylesheet" href="../assets/site.css">
+   <link rel="stylesheet" href="../assets/css/site.css">
    ...
    <div id="uv-bar"></div>
-   <script src="../assets/site.js" data-root="../" data-active="zakat"></script>
+   <script src="../assets/js/site.js" data-root="../" data-active="zakat"></script>
    ```
-3. Di `assets/site.js`, ubah baris layanannya di `MODULES`: isi `href: 'zakat/'` dan `ready: true`. Kartu di beranda, tautan di bilah atas, dan kaki halaman ikut otomatis.
+3. Di `assets/js/site.js`, ubah baris layanannya di `MODULES`: isi `href: 'zakat/'` dan `ready: true`. Kartu di beranda, tautan di bilah atas, dan kaki halaman ikut otomatis.
 
 Pakai alamat relatif (`../assets/...`), bukan `/assets/...`, supaya situs jalan di `user.github.io/repo/` maupun di domain sendiri.
 

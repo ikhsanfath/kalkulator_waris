@@ -6,15 +6,15 @@
 <title>Kalkulator Waris Islam | Ummativerse</title>
 <meta name="description" content="Hitung pembagian warisan menurut hukum Islam (faraidh). Isi harta dan keluarga yang ditinggalkan, hasil langsung muncul. Berjalan penuh di browser Anda.">
 <meta name="theme-color" content="#0a4a44">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/site.css">
 <style>
 :root{
   --mist:#eaf0ee; --paper:#ffffff; --ink:#122a2b; --ink2:#506866; --line:#d5dfdc; --soft:#f3f7f6;
-  --pine:#0d5f57; --pine-d:#0a4a44; --pine-t:#e1f0ed; --gold:#f2b53a;
+  --pine:#0d5f57; --pine-d:#0a4a44; --pine-t:#e1f0ed; --gold:#e0a94a;
   --note:#fff3d6; --note-ink:#6b4300; --bad:#b3261e;
   --r-in:10px; --r-card:18px;
 }
@@ -172,12 +172,14 @@ footer{margin-top:30px;color:var(--ink2);font-size:.82rem;max-width:760px}
   .band h2,.band .sub{opacity:1}
   .rr details{display:none}
 }
+.field,.ig,.ig>*{min-width:0;max-width:100%}.ig input{width:100%;min-width:0}
+:has(>.field){grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 </style>
 </head>
 <body>
 <button class="skip" type="button" data-go="hasil">Lewati ke hasil</button>
 <div id="uv-bar"></div>
-<script src="../assets/site.js" data-root="../" data-active="waris"></script>
+<script src="../assets/js/site.js" data-root="../" data-active="waris"></script>
 
 <main class="wrap">
   <div class="intro">
@@ -318,7 +320,7 @@ footer{margin-top:30px;color:var(--ink2);font-size:.82rem;max-width:760px}
     { t: 'Kerabat lain (keponakan, paman, sepupu)', ids: ['ponakan_kandung', 'ponakan_sebapak', 'paman_kandung', 'paman_sebapak', 'sepupu_kandung', 'sepupu_sebapak'], fold: true }
   ];
   var HINT = { istri: 'maksimal 4 orang', suami: 'maksimal 1 orang', ayah: 'maksimal 1', ibu: 'maksimal 1', kakek: 'maksimal 1', nenek_ibu: 'maksimal 1', nenek_ayah: 'maksimal 1' };
-  var PAL = ['#f2b53a', '#5fd0b8', '#7db8ff', '#ff8fa3', '#b9a0ff', '#c4dc5a', '#ffb27a', '#4fd1e8', '#e58fd6', '#9bd17a', '#ffd36e', '#8fa8ff'];
+  var PAL = ['#e0a94a', '#5fd0b8', '#7db8ff', '#ff8fa3', '#b9a0ff', '#c4dc5a', '#ffb27a', '#4fd1e8', '#e58fd6', '#9bd17a', '#ffd36e', '#8fa8ff'];
   var colorOf = function (id) { return PAL[W.IDS.indexOf(id) % PAL.length]; };
 
   function blank() {

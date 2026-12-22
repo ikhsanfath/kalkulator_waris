@@ -28,3 +28,18 @@
 @media print{.uv-bar,.uv-foot{display:none!important}}
 .uv-menu .uv-panel{display:block;position:absolute;top:calc(100% + 8px);margin:0;z-index:1000;overflow-x:hidden;background:#0a4a44}
 .uv-menu .uv-panel a{white-space:normal;border:0}SSSSSS
+.uv-bar{position:sticky;top:0;padding-top:env(safe-area-inset-top,0px)}
+.uv-menu summary{min-height:44px;display:flex;align-items:center}
+.uv-menu summary::after{margin-left:9px}
+.uv-menu .uv-panel{width:min(540px,calc(100vw - 36px));display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));align-content:start;gap:2px;max-height:75vh}
+.uv-panel p{grid-column:1/-1}
+.uv-menu .uv-panel a{display:flex;align-items:center;gap:10px;min-height:44px}
+.uv-panel svg{flex:none}
+/* dasar bersama semua modul */
+:where(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #e0a94a;outline-offset:2px}
+:where(button,summary){cursor:pointer;touch-action:manipulation}
+:where(button):active{transform:scale(.97)}
+:where(img,svg,video,canvas){max-width:100%}
+html{scroll-padding-top:72px}
+@media(pointer:coarse){input,select,textarea{font-size:16px!important}:where(button,select){min-height:42px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}

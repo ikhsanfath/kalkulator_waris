@@ -6,11 +6,11 @@
 <title>Haid Tracker untuk Akhwat | Ummativerse</title>
 <meta name="description" content="Pelacak siklus haid buat muslimah: catat gejala, pahami fase siklus, panduan ibadah, dan pelacak qada puasa. Datamu tersimpan di perangkatmu sendiri.">
 <meta name="theme-color" content="#0a4a44">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/site.css">
 <style>
 :root{--mist:#fffaf6;--card:#faefe7;--ink:#2a2220;--ink2:#8c7b75;--line:#ecd3c2;--acc:#b0506d;--on:#fff;--bl:#d22856;--hd:#6b4238;--gold:#ebbd9d;--rfc:#a65f27;--r1:#d22856;--r2:#ffa0b8;--r3:#ebbd9d;--r4:#d7b0bb}
 *{box-sizing:border-box}
@@ -73,7 +73,7 @@ details>summary{cursor:pointer;font-weight:700;color:var(--acc)}
 </head>
 <body>
 <div id="uv-bar"></div>
-<script src="../assets/site.js" data-root="../" data-active="haid"></script>
+<script src="../assets/js/site.js" data-root="../" data-active="haid"></script>
 <main class="wrap">
 <div id="hd"></div>
 <div id="v"></div>
@@ -131,7 +131,7 @@ if(lg.some(function(x){return x.pain>=8}))w.push('Ada catatan nyeri 8 ke atas da
 if(lg.some(function(x){return x.fl==5}))w.push('Ada catatan perdarahan sangat deras dalam 60 hari terakhir.');return w}
 function ramD(){var f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric',timeZone:'UTC'}),o=[];plist().forEach(function(p){for(var d=D(p.s);d<=endOf(p);d++)if(d<=T()&&parseInt(f.format(d*864e5))==9)o.push(d)});return o}
 var KEYS=['--mist','--card','--ink','--ink2','--line','--acc','--on','--bl','--hd','--gold','--rfc','--r1','--r2','--r3','--r4'];
-var PAL=[['Hangat',['#fffaf6','#faefe7','#2a2220','#8c7b75','#ecd3c2','#b0506d','#ffffff','#d22856','#6b4238','#ebbd9d','#a65f27','#d22856','#ffa0b8','#ebbd9d','#d7b0bb'],['#1a1210','#2a1c19','#f6e8e2','#bfa59d','#4a342f','#e58aa4','#2a1018','#ff5c86','#f0c9bb','#c99a7c','#8a4e22','#ff5c86','#b8587a','#c99a7c','#8d6b78']],['Pine Ummativerse',['#eaf0ee','#ffffff','#122a2b','#506866','#d5dfdc','#0d5f57','#ffffff','#b3261e','#0a4a44','#f2b53a','#0a4a44','#b3261e','#7fb8ae','#f2b53a','#a9c8c2'],['#0d1918','#142524','#e7f1ef','#9db4b1','#27403d','#4fd6c2','#08302c','#e0605a','#e7f1ef','#f2b53a','#08302c','#e0605a','#3f9a8d','#f2b53a','#5d8a84']]];
+var PAL=[['Hangat',['#fffaf6','#faefe7','#2a2220','#8c7b75','#ecd3c2','#b0506d','#ffffff','#d22856','#6b4238','#ebbd9d','#a65f27','#d22856','#ffa0b8','#ebbd9d','#d7b0bb'],['#1a1210','#2a1c19','#f6e8e2','#bfa59d','#4a342f','#e58aa4','#2a1018','#ff5c86','#f0c9bb','#c99a7c','#8a4e22','#ff5c86','#b8587a','#c99a7c','#8d6b78']],['Pine Ummativerse',['#eaf0ee','#ffffff','#122a2b','#506866','#d5dfdc','#0d5f57','#ffffff','#b3261e','#0a4a44','#e0a94a','#0a4a44','#b3261e','#7fb8ae','#e0a94a','#a9c8c2'],['#0d1918','#142524','#e7f1ef','#9db4b1','#27403d','#4fd6c2','#08302c','#e0605a','#e7f1ef','#e0a94a','#08302c','#e0605a','#3f9a8d','#e0a94a','#5d8a84']]];
 function theme(){var c=S.cfg,dk=c.th=='dark'||(c.th=='auto'&&matchMedia('(prefers-color-scheme:dark)').matches),p=PAL[c.ac]||PAL[0],v=dk?p[2]:p[1];KEYS.forEach(function(k,i){document.documentElement.style.setProperty(k,v[i])})}
 var FL=['Nggak ada darah','Bercak','Ringan','Sedang','Deras','Sangat deras'],CL=['Merah','Merah tua','Oranye','Cokelat','Merah muda'];
 var SY=['Kram','Sakit kepala','Nyeri punggung','Nyeri badan','Insomnia','Kembung','Mual','Muntah','Diare','Sembelit','Ngidam','Lemas','Nyeri payudara','Jerawat'],MO=['Bahagia','Tenang','Sedih','Cemas','Gampang marah','Stres'];

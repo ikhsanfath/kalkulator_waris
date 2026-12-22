@@ -2,7 +2,7 @@
   var asli = P.Tamu;
   async function ambil() {
     var c = window.UV_SB || {};
-    if (!c.url || !c.key || !window.supabase) return alert('Supabase belum diisi di assets/config.js.');
+    if (!c.url || !c.key || !window.supabase) return alert('Supabase belum diisi di assets/js/config.js.');
     var db = supabase.createClient(c.url, c.key);
     var s = await db.auth.getSession();
     if (!s.data.session) return alert('Masuk dulu di halaman Wedding Planner, lalu kembali ke sini.');

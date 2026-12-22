@@ -1,0 +1,8 @@
+{
+  "name": "ummativerse",
+  "private": true,
+  "scripts": {
+    "test": "node tests/waris.test.js && node tests/zakat.test.js && node tests/wedding.test.js",
+    "start": "python -m http.server 8000"
+  }
+}
