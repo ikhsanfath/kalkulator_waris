@@ -41,6 +41,22 @@ h1{margin:0 0 12px;font-size:clamp(2rem,6vw,3.5rem);line-height:1.08;letter-spac
 .soon{background:var(--tint);opacity:.85}.chip{display:inline-block;margin-top:12px;font-size:.8rem;font-weight:700}
 .empty{padding:40px 0;text-align:center;color:var(--ink2)}
 @media(max-width:520px){.hero-in{grid-template-columns:1fr}.big{order:-1}}
+@media(prefers-reduced-motion:no-preference){
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;inset:-220px 0 0;z-index:-1;pointer-events:none;background-image:radial-gradient(2px 2px at 30px 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 150px 120px,#e0a94a,transparent),radial-gradient(1px 1px at 90px 190px,#fff,transparent);background-size:220px 220px;opacity:.45;animation:drift 24s linear infinite}
+.hero::after{background-size:330px 330px;animation-duration:50s;opacity:.3}
+@keyframes drift{to{translate:0 220px}}
+.big g{animation:float 6s ease-in-out infinite}
+.big path{animation:pop .9s cubic-bezier(.3,1.6,.5,1) backwards;transform-origin:50px 50px}
+.big polygon{animation:uv-twinkle 4s 1s ease-in-out infinite}
+.hero h1,.hero p,#uv-q{animation:rise .6s ease-out backwards}.hero p{animation-delay:.1s}#uv-q{animation-delay:.2s}
+@keyframes float{50%{translate:0 -4px}}
+@keyframes pop{from{scale:.3;rotate:-25deg;opacity:0}}
+@keyframes rise{from{translate:0 18px;opacity:0}}
+@supports(animation-timeline:view()){.card{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 60%}}
+.pin[aria-pressed=true]{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
+#uv-tabs button{transition:background .25s,color .25s,scale .2s}#uv-tabs button:hover{scale:1.06}
+}
 </style>
 </head>
 <body>

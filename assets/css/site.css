@@ -43,3 +43,12 @@
 html{scroll-padding-top:72px}
 @media(pointer:coarse){input,select,textarea{font-size:16px!important}:where(button,select){min-height:42px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
+/* animasi bersama; mati bila pengguna memilih kurangi gerak */
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+.uv-brand polygon{transform-origin:50px 43px;animation:uv-twinkle 4s ease-in-out infinite}
+.uv-brand:hover polygon{animation-duration:.8s}
+.uv-menu[open] .uv-panel{animation:uv-drop .28s cubic-bezier(.3,1.4,.5,1)}
+@keyframes uv-twinkle{0%,70%,100%{scale:1;rotate:0deg}85%{scale:1.35;rotate:90deg}}
+@keyframes uv-drop{from{opacity:0;translate:0 -10px;scale:.97}}
+}

@@ -117,7 +117,7 @@
       var t = e.target.closest('button'); if (!t) return;
       filter = t.textContent;
       [].forEach.call(tabs.children, function (c) { c.setAttribute('aria-pressed', c === t); });
-      list();
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(list); else list();
     };
     document.getElementById('uv-q').oninput = function (e) { q = e.target.value.trim().toLowerCase(); list(); };
     el.onclick = function (e) {
