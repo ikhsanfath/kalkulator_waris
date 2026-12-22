@@ -1,0 +1,175 @@
+{
+ "buku": [
+  {
+   "id": "kiko",
+   "judul": "Wortel Terakhir untuk Teman",
+   "bahasa": "id-ID",
+   "halaman": [
+    {
+     "gambar": "img/00.webp",
+     "judul": "Wortel Terakhir untuk Teman",
+     "teks": "Petualangan Kelinci Kiko Belajar Berbagi"
+    },
+    {
+     "gambar": "img/01.webp",
+     "judul": "Kiko dan Wortel Kesukaannya",
+     "teks": "Di sebuah hutan yang indah, hiduplah seekor kelinci kecil bernama Kiko.\nKiko sangat suka makan wortel. Setiap hari, ia selalu membawa wortel ke mana pun pergi.\nWortel adalah makanan kesukaannya!"
+    },
+    {
+     "gambar": "img/02.webp",
+     "judul": "Wortel yang Sangat Spesial",
+     "teks": "Suatu pagi, Ibu memberikan Kiko tiga buah wortel besar.\n“Wah! Terima kasih, Ibu!” seru Kiko dengan gembira.\nIbu tersenyum dan berkata, “Makanlah dengan baik, ya, Kiko. Jangan lupa berbagi dengan teman.”\nKiko mengangguk."
+    },
+    {
+     "gambar": "img/03.webp",
+     "judul": "Bertemu Teman di Hutan",
+     "teks": "Dalam perjalanan bermain, Kiko bertemu dengan Bubu, seekor anak beruang kecil.\n“Halo, Kiko! Apa yang kamu bawa?” tanya Bubu.\n“Aku membawa wortel kesukaanku!” jawab Kiko.\nBubu tersenyum, tetapi perutnya berbunyi…\n“Kruuuk… kruuuk…”\nTernyata Bubu belum sarapan!"
+    },
+    {
+     "gambar": "img/04.webp",
+     "judul": "Wortel Terakhir",
+     "teks": "Kiko melihat keranjang makanannya.\nTernyata, ia hanya memiliki satu wortel tersisa!\nKiko ingin sekali memakannya sendiri karena ia sangat lapar.\nNamun, ia juga melihat Bubu yang tampak kelaparan.\n“Hmm… bagaimana, ya?” pikir Kiko."
+    },
+    {
+     "gambar": "img/05.webp",
+     "judul": "Pilihan Kiko",
+     "teks": "Kiko memandangi wortel di tangannya. Kemudian, ia tersenyum dan berkata, “Bubu, maukah kamu makan wortel ini bersamaku?”\nBubu terkejut. “Benarkah? Tapi itu wortel terakhirmu!”\nKiko mengangguk. “Tidak apa-apa. Kita bisa membaginya berdua!”"
+    },
+    {
+     "gambar": "img/06.webp",
+     "judul": "Berbagi Itu Menyenangkan",
+     "teks": "Kiko membagi wortelnya menjadi dua bagian. Satu untuk Kiko dan satu lagi untuk Bubu.\n“Terima kasih, Kiko! Kamu teman yang baik!” kata Bubu bahagia.\nKiko tertawa. “Sama-sama! Ternyata makan bersama teman lebih menyenangkan!”\nMereka pun makan sambil bercanda."
+    },
+    {
+     "gambar": "img/07.webp",
+     "judul": "Kejutan dari Bubu",
+     "teks": "Setelah selesai makan, Bubu mengajak Kiko pulang ke rumahnya.\n“Sebentar, Kiko! Aku punya sesuatu untukmu.”\nBubu kembali membawa sebuah keranjang besar. Di dalamnya terdapat banyak wortel segar!\n“Wah! Banyak sekali wortelnya!” seru Kiko.\nBubu tersenyum. “Ini hasil panen kebun keluargaku. Aku ingin membagikannya dengan teman baikku!”"
+    },
+    {
+     "gambar": "img/08.webp",
+     "judul": "Pelajaran Hari Ini",
+     "teks": "Kiko sangat bahagia. Ia akhirnya mengerti bahwa berbagi tidak membuat kita kehilangan kebahagiaan. Justru, berbagi bisa membuat teman ikut tersenyum.\nSejak hari itu, Kiko selalu senang berbagi makanan dan mainan dengan teman-temannya.\nKebahagiaan akan terasa lebih indah jika dinikmati bersama."
+    },
+    {
+     "gambar": "img/09.webp",
+     "judul": "Tamat",
+     "teks": "Selamat tidur, anak hebat!\nHari ini kita belajar: berbagi dengan teman, tidak bersikap egois, peduli kepada orang lain, dan berterima kasih atas kebaikan.\nYuk, besok kita belajar menjadi anak yang lebih baik lagi!"
+    }
+   ]
+  },
+  {
+   "id": "bruno",
+   "judul": "Beruang Kecil yang Lupa Berkata Maaf",
+   "bahasa": "id-ID",
+   "halaman": [
+    {
+     "gambar": "img/bruno-00.webp",
+     "judul": "Beruang Kecil yang Lupa Berkata Maaf",
+     "teks": "Petualangan Bruno Belajar Mengakui Kesalahan"
+    },
+    {
+     "gambar": "img/bruno-01.webp",
+     "judul": "Bruno si Beruang Kecil",
+     "teks": "Di sebuah hutan yang hijau, hiduplah seekor beruang kecil bernama Bruno.\nBruno sangat suka bermain bersama teman-temannya.\nIa suka berlari, melompat, dan menyusun balok warna-warni.\nNamun, Bruno terkadang sulit mengakui kesalahannya."
+    },
+    {
+     "gambar": "img/bruno-02.webp",
+     "judul": "Menara Balok Milik Lulu",
+     "teks": "Suatu sore, Bruno bermain bersama Lulu, seekor kelinci kecil.\nLulu sedang menyusun balok-balok menjadi menara yang sangat tinggi.\n“Wah, menaraku sudah hampir selesai!” seru Lulu dengan gembira.\nBruno ingin ikut bermain. “Aku juga mau mencoba!” katanya."
+    },
+    {
+     "gambar": "img/bruno-03.webp",
+     "judul": "Ups! Menaranya Roboh",
+     "teks": "Bruno berlari terlalu cepat melewati menara Lulu.\nBRAAAK!\nKakinya tidak sengaja menyenggol balok-balok itu. Menara Lulu langsung roboh berantakan!\n“Hu… hu… hu… Menaraku!” Lulu menangis sedih.\nBruno terkejut melihat balok-balok yang berserakan."
+    },
+    {
+     "gambar": "img/bruno-04.webp",
+     "judul": "Bruno Tidak Mau Mengaku",
+     "teks": "“Bruno, kenapa menaraku kamu robohkan?” tanya Lulu.\nBruno merasa takut dimarahi.\n“Bukan aku! Mungkin angin yang merobohkannya!” jawab Bruno.\nPadahal, Bruno tahu bahwa dialah yang menyenggol menara itu.\nLulu semakin sedih. Bruno pun pergi meninggalkan Lulu."
+    },
+    {
+     "gambar": "img/bruno-05.webp",
+     "judul": "Hati Bruno Terasa Tidak Nyaman",
+     "teks": "Bruno duduk sendirian di bawah pohon.\nIa mencoba bermain dengan bola, tetapi tidak merasa senang.\nIa mencoba makan madu, tetapi rasanya tidak selezat biasanya.\nBruno teringat wajah Lulu yang menangis.\n“Hmm… sepertinya Lulu sedih karena aku,” pikir Bruno.\nIa mulai merasa tidak nyaman."
+    },
+    {
+     "gambar": "img/bruno-06.webp",
+     "judul": "Nasihat Ibu Beruang",
+     "teks": "Ketika pulang, Bruno bercerita kepada Ibu tentang kejadian tadi.\nIbu mendengarkan dengan lembut. “Bruno, setiap orang bisa melakukan kesalahan. Tetapi kita harus berani mengakuinya.”\n“Kalau aku meminta maaf, apakah Lulu masih mau berteman denganku?” tanya Bruno.\nIbu tersenyum. “Kita tidak bisa memaksa orang lain langsung memaafkan kita. Tetapi meminta maaf adalah cara kita menunjukkan bahwa kita peduli.”\nBruno mengangguk pelan."
+    },
+    {
+     "gambar": "img/bruno-07.webp",
+     "judul": "Bruno Berani Meminta Maaf",
+     "teks": "Keesokan harinya, Bruno menemui Lulu.\n“Lulu, aku mau mengatakan sesuatu.”\nLulu menoleh.\n“Maafkan aku karena sudah menyenggol menaramu. Aku juga salah karena tidak mau mengakuinya.”\nBruno menunduk. “Aku benar-benar minta maaf.”\nLulu tersenyum kecil. “Terima kasih sudah jujur, Bruno.”"
+    },
+    {
+     "gambar": "img/bruno-08.webp",
+     "judul": "Memperbaiki Kesalahan",
+     "teks": "Bruno kemudian berkata, “Apakah aku boleh membantumu membuat menara baru?”\n“Tentu saja!” jawab Lulu gembira.\nMereka menyusun balok bersama-sama. Kali ini Bruno lebih berhati-hati dan tidak berlari sembarangan.\nAkhirnya, menara mereka menjadi lebih tinggi dan lebih indah!\nBruno dan Lulu tertawa bahagia.\nBruno pun belajar bahwa meminta maaf harus disertai usaha untuk memperbaiki kesalahan."
+    },
+    {
+     "gambar": "img/bruno-09.webp",
+     "judul": "Tamat",
+     "teks": "Selamat tidur, anak hebat!\nHari ini kita belajar: setiap orang bisa melakukan kesalahan, berani mengakui kesalahan, jangan berbohong atau menyalahkan orang lain, ucapkan maaf dengan tulus, dan perbaiki kesalahan dengan tindakan baik.\nIngat tiga kata ajaib: maaf, tolong, dan terima kasih."
+    }
+   ]
+  },
+  {
+   "id": "elmo",
+   "judul": "Gajah Kecil dan Tiga Kata Ajaib",
+   "bahasa": "id-ID",
+   "halaman": [
+    {
+     "gambar": "img/elmo-00.webp",
+     "judul": "Gajah Kecil dan Tiga Kata Ajaib",
+     "teks": "Belajar Mengucapkan Tolong, Maaf, dan Terima Kasih"
+    },
+    {
+     "gambar": "img/elmo-01.webp",
+     "judul": "Di Hutan yang Indah",
+     "teks": "Di sebuah hutan yang indah, hiduplah seekor gajah kecil bernama Elmo.\nElmo sangat ceria dan suka bermain.\nNamun, ada satu hal yang belum ia pelajari.\nIa sering lupa mengucapkan tiga kata ajaib."
+    },
+    {
+     "gambar": "img/elmo-02.webp",
+     "judul": "Layang-Layang Tersangkut",
+     "teks": "Suatu hari, layang-layang Elmo tersangkut di pohon.\nElmo mencoba mengambilnya sendiri.\nIa menarik, melompat, dan mengangkat belalainya.\nTetapi, layang-layang itu belum juga terambil.\nMimi datang menghampiri.\n“Aku bisa membantumu, Elmo,” kata Mimi."
+    },
+    {
+     "gambar": "img/elmo-03.webp",
+     "judul": "Bantuan dari Mimi",
+     "teks": "Mimi membantu mengambil layang-layang itu.\n“Ini layang-layangmu, Elmo,” kata Mimi.\nElmo langsung mengambilnya. Ia lupa mengatakan sesuatu.\nMimi tersenyum kecil dan berkata, “Elmo, kalau membutuhkan bantuan, jangan lupa mengucapkan TOLONG, ya.”"
+    },
+    {
+     "gambar": "img/elmo-04.webp",
+     "judul": "Bruk!",
+     "teks": "Saat bermain, Elmo berlari sangat cepat.\nBRUK!\nTanpa sengaja, ia menabrak Toto.\nKeranjang apel Toto terjatuh. Apel-apelnya berserakan di tanah.\nToto terlihat sedih.\n“Maaf, Toto,” kata Elmo."
+    },
+    {
+     "gambar": "img/elmo-05.webp",
+     "judul": "Elmo Meminta Maaf",
+     "teks": "Elmo merasa bersalah.\n“Aku tidak sengaja menabrakmu. Maafkan aku, Toto,” katanya.\nElmo lalu membantu memungut semua apel.\nToto tersenyum.\n“Tidak apa-apa, Elmo. Terima kasih sudah meminta maaf dan membantuku.”"
+    },
+    {
+     "gambar": "img/elmo-06.webp",
+     "judul": "Bertanya kepada Ibu",
+     "teks": "Malam harinya, Elmo bercerita kepada Ibu.\n“Ibu, mengapa kita harus mengucapkan kata-kata itu?”\nIbu tersenyum.\n“Ada tiga kata sederhana yang membuat hati orang lain senang.”\n“Yaitu TOLONG, MAAF, dan TERIMA KASIH.”"
+    },
+    {
+     "gambar": "img/elmo-07.webp",
+     "judul": "Tiga Kata Ajaib",
+     "teks": "Ibu menjelaskan:\n“TOLONG, saat kita membutuhkan bantuan.”\n“MAAF, saat kita melakukan kesalahan.”\n“TERIMA KASIH, saat seseorang berbuat baik kepada kita.”\nElmo mengangguk.\n“Wow! Ternyata kata-kata itu sangat penting!”"
+    },
+    {
+     "gambar": "img/elmo-08.webp",
+     "judul": "Elmo Mencoba",
+     "teks": "Keesokan harinya, Elmo mencoba mengingat pelajaran Ibu.\n“Mimi, bolehkah aku minta TOLONG ambilkan balok itu?”\nSaat menara mereka roboh, Elmo berkata, “MAAF, teman-teman. Ayo kita bangun lagi!”\nKetika Toto memberinya balok, “TERIMA KASIH, Toto!”\nMimi dan Toto tersenyum bahagia."
+    },
+    {
+     "gambar": "img/elmo-09.webp",
+     "judul": "Tamat",
+     "teks": "Sejak hari itu, Elmo tidak lupa lagi mengucapkan tiga kata ajaib.\nIngat, anak hebat!\nUcapkan TOLONG saat membutuhkan bantuan.\nUcapkan MAAF saat melakukan kesalahan.\nUcapkan TERIMA KASIH saat menerima kebaikan.\nTiga kata sederhana, membuat hati bahagia.\nSelamat tidur, anak hebat!"
+    }
+   ]
+  }
+ ]
+}

@@ -29,7 +29,7 @@
       desc: 'Rencanakan pernikahan lengkap dengan dashboard anggaran dan daftar tugas.' },
     { id: 'talk', nama: 'Before Wedding Talk', href: 'wedding-talk/', ready: true, group: GROUPS[1],
       desc: 'Daftar periksa obrolan penting sebelum menikah bersama calon pasangan.' },
-    { id: 'cerita', nama: 'Buku Cerita Bergambar', ready: false, group: GROUPS[2],
+    { id: 'cerita', nama: 'Buku Cerita Bergambar', href: 'cerita/', ready: true, group: GROUPS[2],
       desc: 'Buku cerita bergambar islami untuk dibaca bersama anak.' },
     { id: 'video', nama: 'Video Animasi', ready: false, group: GROUPS[2],
       desc: 'Video animasi islami untuk belajar dan menghibur.' },

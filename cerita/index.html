@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Buku Cerita Bergambar | Ummativerse</title><meta name="description" content="Buku cerita bergambar untuk dibaca bersama anak.">
+<link rel="icon" href="../assets/img/favicon.svg"><link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap">
+<style>
+:root{--s1:#cdeaff;--s2:#fff1dc;--ink:#2b2559;--card:#fffdf6;--gold:#ffc44d;--coral:#e8604f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--s1:#141a45;--s2:#3a2a66;--ink:#f6f1ff;--card:#241f4d}}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--s1),var(--s2)) fixed;color:var(--ink);font:500 17px/1.7 Nunito,system-ui,sans-serif;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:900px;margin:auto;padding:20px 14px 56px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2.1rem,8vw,3.4rem);text-align:center}.sub{text-align:center;margin:8px 0 34px}
+[hidden]{display:none!important}
+#rak{display:flex;flex-wrap:wrap;justify-content:center;gap:42px 30px;perspective:1200px}
+.buku{width:min(260px,78vw);border:0;background:none;padding:0;cursor:pointer;color:inherit;font:700 1.05rem/1.3 "Baloo 2",sans-serif;animation:layang 5s ease-in-out infinite}
+.buku:nth-child(2){animation-delay:-1.7s}.buku:nth-child(3){animation-delay:-3.4s}
+.jilid{display:block;position:relative;aspect-ratio:4/3;transform-style:preserve-3d;transform:rotateY(-20deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.jilid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px 14px 14px 4px;box-shadow:-2px 0 0 #0003,14px 18px 30px #1b12404d}
+.jilid:before{content:"";position:absolute;inset:4px -10px 4px auto;width:14px;background:repeating-linear-gradient(90deg,#fff,#fff 2px,#d9cdb2 3px);transform:translateZ(-8px)}
+.jilid:after{content:"";position:absolute;inset:0;z-index:1;border-radius:4px 14px 14px 4px;background:linear-gradient(105deg,#0004 0 4%,#fff0 8% 35%,#fff7 50%,#fff0 65%) 0 0/300% 100%;transition:background-position .9s}
+.buku:hover .jilid,.buku:focus-visible .jilid{transform:rotateY(-4deg) scale(1.06)}.buku:hover .jilid:after{background-position:100% 0}
+.bayang{display:block;height:14px;margin:14px 24px 8px;border-radius:50%;background:#1b124033;filter:blur(6px);animation:bayang 5s ease-in-out infinite}
+@keyframes layang{50%{translate:0 -14px}}@keyframes bayang{50%{scale:.75;opacity:.5}}
+button.bt{font:700 1rem "Baloo 2",sans-serif;color:var(--ink);background:var(--card);border:0;border-radius:99px;padding:10px 20px;cursor:pointer;box-shadow:0 4px 0 #2b255933;transition:translate .15s,box-shadow .15s}
+button.bt:hover{translate:0 -2px;box-shadow:0 6px 0 #2b255933}button.bt:active{translate:0 3px;box-shadow:0 1px 0 #2b255933}
+button.bt.utama{background:var(--gold);color:#2b2559}button:disabled{opacity:.4;pointer-events:none}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.atas,nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.panggung{perspective:1800px;position:relative;margin:16px 0}
+.lembar{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px #1b124040;view-transition-name:sampul;touch-action:pan-y}
+.lembar img,.balik{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.balik{border-radius:18px;transform-origin:left center;backface-visibility:hidden;z-index:2;pointer-events:none}
+article{background:var(--card);border-radius:18px;padding:16px 20px;margin-bottom:16px}article h2{font-size:1.5rem;color:var(--coral)}article p{margin:6px 0 0;white-space:pre-line}
+.masuk{animation:masuk .6s ease both}@keyframes masuk{from{opacity:0;translate:0 14px}}
+#titik{display:flex;justify-content:center;gap:6px;margin-bottom:14px}#titik i{width:9px;height:9px;border-radius:9px;background:#8883;transition:.35s}#titik i.on{width:26px;background:var(--gold)}
+::view-transition-group(sampul){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+</style></head><body><div id="uv-bar"></div><script src="../assets/js/site.js" data-root="../" data-active="cerita"></script>
+<canvas id="sihir" aria-hidden="true"></canvas>
+<main>
+<section id="depan"><h1>Buku Cerita Bergambar</h1><p class="sub" id="info">Membuka rak buku…</p><div id="rak"></div></section>
+<section id="baca" hidden>
+<div class="atas"><button class="bt" id="tutup">Kembali ke rak</button><button class="bt" id="suara" aria-pressed="false">Bacakan</button></div>
+<div class="panggung"><div class="lembar" id="lembar"><img id="gbr" alt=""></div></div>
+<div id="titik" aria-hidden="true"></div>
+<article aria-live="polite" id="teksbox"><h2 id="judul"></h2><p id="teks"></p></article>
+<nav><button class="bt" id="prev">Sebelumnya</button><span id="no"></span><button class="bt utama" id="next">Berikutnya</button></nav>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const diam=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let semua=[],b,i=0,baca=false;
+
+/* partikel sihir: kunang-kunang dan percikan bintang */
+const c=$('sihir'),g=c.getContext('2d'),W=['#ffc44d','#ff8a7a','#8fe3cf','#c3a6ff','#fff'];
+let p=[];
+const ukur=()=>{c.width=innerWidth;c.height=innerHeight};ukur();addEventListener('resize',ukur);
+const acak=(a,z)=>a+Math.random()*(z-a),warna=()=>W[Math.random()*W.length|0];
+const kunang=Array.from({length:26},()=>({x:acak(0,innerWidth),y:acak(0,innerHeight),r:acak(1.5,3.5),f:acak(0,7),k:warna()}));
+function percik(x,y,n){for(let j=0;j<n;j++){const a=acak(0,6.3),v=acak(1,6);p.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,u:1,r:acak(3,8),k:warna()})}}
+function bintang(x,y,r){g.beginPath();for(let j=0;j<8;j++){const a=j*Math.PI/4,d=j%2?r/3:r;g.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d)}g.fill()}
+(function gerak(t){
+  g.clearRect(0,0,c.width,c.height);
+  for(const k of kunang){k.y-=.18;k.x+=Math.sin(t/1400+k.f)*.3;if(k.y<-9)k.y=c.height+9;
+    g.globalAlpha=.3+.6*Math.abs(Math.sin(t/900+k.f));g.fillStyle=g.shadowColor=k.k;g.shadowBlur=12;bintang(k.x,k.y,k.r*1.7)}
+  p=p.filter(s=>s.u>0);
+  for(const s of p){s.x+=s.vx;s.y+=s.vy;s.vy+=.09;s.vx*=.97;s.u-=.018;g.globalAlpha=Math.max(s.u,0);g.fillStyle=g.shadowColor=s.k;bintang(s.x,s.y,s.r*s.u)}
+  requestAnimationFrame(gerak);
+})(0);
+addEventListener('pointerdown',e=>percik(e.clientX,e.clientY,12));
+let jeda=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.timeStamp-jeda>60){jeda=e.timeStamp;p.push({x:e.clientX,y:e.clientY,vx:acak(-.5,.5),vy:0,u:.7,r:6,k:warna()})}});
+
+function ucap(){
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  if(!baca||!b)return;
+  const h=b.halaman[i],u=new SpeechSynthesisUtterance(h.judul+'. '+h.teks);
+  u.lang=b.bahasa;u.rate=.9;speechSynthesis.speak(u);
+}
+function setSuara(v){baca=v;$('suara').setAttribute('aria-pressed',v);$('suara').textContent=v?'Hentikan suara':'Bacakan';ucap()}
+function isi(){
+  const h=b.halaman[i],n=b.halaman.length;
+  $('gbr').src=h.gambar;$('gbr').alt='Ilustrasi: '+h.judul;
+  $('judul').textContent=h.judul;$('teks').textContent=h.teks;
+  $('no').textContent=(i+1)+' / '+n;
+  [...$('titik').children].forEach((t,j)=>t.className=j===i?'on':'');
+  $('prev').disabled=!i;$('next').textContent=i===n-1?'Baca lagi':'Berikutnya';
+  const x=$('teksbox');x.classList.remove('masuk');x.offsetWidth;x.classList.add('masuk');
+  history.replaceState(null,'','#'+b.id+'-'+(i+1));
+  if(b.halaman[i+1])new Image().src=b.halaman[i+1].gambar;
+  ucap();
+}
+function ke(n){
+  n=(n+b.halaman.length)%b.halaman.length;
+  const mundur=n<i,lama=b.halaman[i].gambar;
+  i=n;
+  const kertas=new Image();kertas.className='balik';
+  document.querySelectorAll('.balik').forEach(e=>e.remove());
+  if(!diam){
+    kertas.src=mundur?b.halaman[i].gambar:lama;
+    $('lembar').parentNode.append(kertas);
+    const f=[{transform:'rotateY(0)',filter:'brightness(1)'},{transform:'rotateY(-105deg)',filter:'brightness(.6)'}];
+    const a=kertas.animate(mundur?f.reverse():f,{duration:750,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
+    if(mundur){a.onfinish=()=>{isi();kertas.remove()};}else{a.onfinish=()=>kertas.remove();isi()}
+  }else isi();
+  const r=$('lembar').getBoundingClientRect();
+  percik(mundur?r.left+20:r.right-20,r.top+r.height/2,i===b.halaman.length-1?0:18);
+  if(i===b.halaman.length-1)for(let j=0;j<6;j++)setTimeout(()=>percik(acak(.1,.9)*innerWidth,acak(.1,.6)*innerHeight,40),600+j*220);
+}
+const ubah=f=>document.startViewTransition&&!diam?document.startViewTransition(f):f();
+function buka(buku,n,dari){
+  if(dari)dari.style.viewTransitionName='sampul';
+  ubah(()=>{
+    if(dari)dari.style.viewTransitionName='';
+    b=buku;i=Math.max(0,Math.min(n||0,b.halaman.length-1));
+    $('titik').replaceChildren(...b.halaman.map(()=>document.createElement('i')));
+    $('depan').hidden=true;$('baca').hidden=false;isi();scrollTo(0,0);
+  });
+}
+function tutup(){
+  ubah(()=>{setSuara(false);b=null;$('baca').hidden=true;$('depan').hidden=false;history.replaceState(null,'',location.pathname)});
+}
+fetch('buku.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  semua=d.buku;$('info').textContent='Pilih satu buku, lalu baca bersama.';
+  semua.forEach(x=>{
+    const t=document.createElement('button');t.className='buku';
+    t.innerHTML='<span class="jilid"><img alt=""></span><span class="bayang"></span>';
+    const img=t.querySelector('img');img.src=x.halaman[0].gambar;
+    t.append(x.judul);t.onclick=()=>buka(x,0,t.querySelector('.jilid'));$('rak').append(t);
+  });
+  const [id,n]=location.hash.slice(1).split('-'),x=semua.find(s=>s.id===id);
+  if(x)buka(x,n-1);
+}).catch(()=>$('info').textContent='Cerita gagal dimuat. Periksa koneksi lalu muat ulang.');
+$('next').onclick=()=>ke(i+1);$('prev').onclick=()=>ke(i-1);$('tutup').onclick=tutup;
+$('suara').onclick=()=>setSuara(!baca);if(!window.speechSynthesis)$('suara').hidden=true;
+addEventListener('keydown',e=>{if(!b)return;if(e.key==='ArrowRight')ke(i+1);if(e.key==='ArrowLeft'&&i)ke(i-1);if(e.key==='Escape')tutup()});
+let x0;$('lembar').ontouchstart=e=>x0=e.touches[0].clientX;
+$('lembar').ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(d<-50)ke(i+1);if(d>50&&i)ke(i-1)};
+addEventListener('pagehide',()=>window.speechSynthesis&&speechSynthesis.cancel());
+</script></body></html>
