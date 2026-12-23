@@ -36,13 +36,29 @@ article{background:var(--card);border-radius:18px;padding:16px 20px;margin-botto
 ::view-transition-group(sampul){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
 mark{background:#ffc44d66;color:inherit;border-radius:6px}
+.fs{position:absolute;z-index:6;border:0;border-radius:99px;width:46px;height:46px;font:700 22px/1 system-ui;background:#000a;color:#fff;cursor:pointer;transition:opacity .35s}
+#besar{right:10px;bottom:10px}#kecil,#fprev,#fnext,#fno{display:none}
+.panggung.penuh{position:fixed;inset:0;z-index:1000;margin:0;width:100vw;height:100vh;height:100dvh;background:#000}
+.penuh .lembar{aspect-ratio:auto;height:100%;border-radius:0;box-shadow:none}
+.penuh .lembar img,.penuh .balik{object-fit:contain;border-radius:0}.penuh .balik{background:#000}
+.penuh #besar{display:none}.penuh #kecil,.penuh #fprev,.penuh #fnext,.penuh #fno{display:block}
+#kecil{top:12px;right:12px}#fprev{left:10px;top:calc(50% - 23px)}#fnext{right:10px;top:calc(50% - 23px)}
+#fno{position:absolute;z-index:6;left:12px;bottom:10px;padding:2px 12px;border-radius:99px;background:#000a;color:#fff;transition:opacity .35s}
+.penuh.sepi .fs,.penuh.sepi #fno{opacity:0;pointer-events:none}
+body.penuh{overflow:hidden}body.penuh main{z-index:1000}
+@media(orientation:portrait) and (pointer:coarse){.panggung.penuh{inset:auto;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}}
 </style></head><body><div id="uv-bar"></div><script src="../assets/js/site.js" data-root="../" data-active="cerita"></script>
 <canvas id="sihir" aria-hidden="true"></canvas>
 <main>
 <section id="depan"><h1>Buku Cerita Bergambar</h1><p class="sub" id="info">Membuka rak buku…</p><div id="rak"></div></section>
 <section id="baca" hidden>
 <div class="atas"><button class="bt" id="tutup">Kembali ke rak</button><button class="bt" id="suara" aria-pressed="false">Bacakan</button></div>
-<div class="panggung"><div class="lembar" id="lembar"><img id="gbr" alt=""></div></div>
+<div class="panggung"><div class="lembar" id="lembar"><img id="gbr" alt=""></div>
+<button class="fs" id="besar" aria-label="Layar penuh" title="Layar penuh (F)">⛶</button>
+<button class="fs" id="kecil" aria-label="Tutup layar penuh">✕</button>
+<button class="fs" id="fprev" aria-label="Halaman sebelumnya">‹</button>
+<button class="fs" id="fnext" aria-label="Halaman berikutnya">›</button>
+<span id="fno"></span></div>
 <div id="titik" aria-hidden="true"></div>
 <article aria-live="polite" id="teksbox"><h2 id="judul"></h2><p id="teks"></p></article>
 <nav><button class="bt" id="prev">Sebelumnya</button><span id="no"></span><button class="bt utama" id="next">Berikutnya</button></nav>
@@ -98,7 +114,8 @@ function isi(){
   const h=b.halaman[i],n=b.halaman.length;
   $('gbr').src=h.gambar;$('gbr').alt='Ilustrasi: '+h.judul;
   $('judul').textContent=h.judul;$('teks').textContent=h.teks;
-  $('no').textContent=(i+1)+' / '+n;
+  $('no').textContent=$('fno').textContent=(i+1)+' / '+n;
+  $('fprev').disabled=!i;
   [...$('titik').children].forEach((t,j)=>t.className=j===i?'on':'');
   $('prev').disabled=!i;$('next').textContent=i===n-1?'Baca lagi':'Berikutnya';
   const x=$('teksbox');x.classList.remove('masuk');x.offsetWidth;x.classList.add('masuk');
@@ -133,7 +150,28 @@ function buka(buku,n,dari){
     $('depan').hidden=true;$('baca').hidden=false;isi();scrollTo(0,0);
   });
 }
+const panggung=$('lembar').parentNode,penuh=()=>panggung.classList.contains('penuh');
+let diamkan;
+function tampil(){panggung.classList.remove('sepi');clearTimeout(diamkan);if(penuh())diamkan=setTimeout(()=>panggung.classList.add('sepi'),3000)}
+function modePenuh(v){
+  panggung.classList.toggle('penuh',v);document.body.classList.toggle('penuh',v);tampil();
+}
+function besar(){
+  modePenuh(true);
+  const minta=panggung.requestFullscreen||panggung.webkitRequestFullscreen;
+  if(minta)Promise.resolve(minta.call(panggung)).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{});
+}
+function kecil(){
+  if(!penuh())return;
+  modePenuh(false);
+  if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+}
+for(const e of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{if(!document.fullscreenElement&&!document.webkitFullscreenElement)modePenuh(false)});
+panggung.addEventListener('pointerdown',tampil);panggung.addEventListener('pointermove',tampil);
+$('besar').onclick=besar;$('kecil').onclick=kecil;
+$('fprev').onclick=()=>ke(i-1);$('fnext').onclick=()=>ke(i+1);
 function tutup(){
+  kecil();
   ubah(()=>{setSuara(false);b=null;$('baca').hidden=true;$('depan').hidden=false;history.replaceState(null,'',location.pathname)});
 }
 fetch('buku.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
@@ -149,8 +187,9 @@ fetch('buku.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
 }).catch(()=>$('info').textContent='Cerita gagal dimuat. Periksa koneksi lalu muat ulang.');
 $('next').onclick=()=>ke(i+1);$('prev').onclick=()=>ke(i-1);$('tutup').onclick=tutup;
 $('suara').onclick=()=>setSuara(!baca);
-addEventListener('keydown',e=>{if(!b)return;if(e.key==='ArrowRight')ke(i+1);if(e.key==='ArrowLeft'&&i)ke(i-1);if(e.key==='Escape')tutup()});
-let x0;$('lembar').ontouchstart=e=>x0=e.touches[0].clientX;
-$('lembar').ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(d<-50)ke(i+1);if(d>50&&i)ke(i-1)};
+addEventListener('keydown',e=>{if(!b)return;if(e.key==='ArrowRight')ke(i+1);if(e.key==='ArrowLeft'&&i)ke(i-1);if(e.key==='Escape')penuh()?kecil():tutup();if(e.key==='f'||e.key==='F')penuh()?kecil():besar()});
+const putar=()=>penuh()&&matchMedia('(orientation:portrait) and (pointer:coarse)').matches;
+let x0;$('lembar').ontouchstart=e=>x0=e.touches[0][putar()?'clientY':'clientX'];
+$('lembar').ontouchend=e=>{const d=e.changedTouches[0][putar()?'clientY':'clientX']-x0;if(d<-50)ke(i+1);if(d>50&&i)ke(i-1)};
 addEventListener('pagehide',()=>{au.pause();window.speechSynthesis&&speechSynthesis.cancel()});
 </script></body></html>
