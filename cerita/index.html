@@ -35,6 +35,7 @@ article{background:var(--card);border-radius:18px;padding:16px 20px;margin-botto
 #titik{display:flex;justify-content:center;gap:6px;margin-bottom:14px}#titik i{width:9px;height:9px;border-radius:9px;background:#8883;transition:.35s}#titik i.on{width:26px;background:var(--gold)}
 ::view-transition-group(sampul){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+mark{background:#ffc44d66;color:inherit;border-radius:6px}
 </style></head><body><div id="uv-bar"></div><script src="../assets/js/site.js" data-root="../" data-active="cerita"></script>
 <canvas id="sihir" aria-hidden="true"></canvas>
 <main>
@@ -71,11 +72,25 @@ function bintang(x,y,r){g.beginPath();for(let j=0;j<8;j++){const a=j*Math.PI/4,d
 addEventListener('pointerdown',e=>percik(e.clientX,e.clientY,12));
 let jeda=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.timeStamp-jeda>60){jeda=e.timeStamp;p.push({x:e.clientX,y:e.clientY,vx:acak(-.5,.5),vy:0,u:.7,r:6,k:warna()})}});
 
+const au=new Audio();
+function sorot(h,t){
+  const s=h.teks,p=t?s.indexOf(t):-1,el=$('teks');
+  if(p<0){el.textContent=s;return}
+  const m=document.createElement('mark');m.textContent=t;
+  el.replaceChildren(s.slice(0,p),m,s.slice(p+t.length));
+}
 function ucap(){
+  au.pause();au.onended=null;window.speechSynthesis&&speechSynthesis.cancel();
+  if(!b)return;
+  const h=b.halaman[i];sorot(h);
+  if(!baca)return;
+  if(h.audio){
+    let k=0;
+    (au.onended=()=>{const a=h.audio[k++];sorot(h,a&&a.teks);if(a){au.src=a.src;au.play().catch(()=>{})}})();
+    return;
+  }
   if(!window.speechSynthesis)return;
-  speechSynthesis.cancel();
-  if(!baca||!b)return;
-  const h=b.halaman[i],u=new SpeechSynthesisUtterance(h.judul+'. '+h.teks);
+  const u=new SpeechSynthesisUtterance(h.judul+'. '+h.teks);
   u.lang=b.bahasa;u.rate=.9;speechSynthesis.speak(u);
 }
 function setSuara(v){baca=v;$('suara').setAttribute('aria-pressed',v);$('suara').textContent=v?'Hentikan suara':'Bacakan';ucap()}
@@ -133,9 +148,9 @@ fetch('buku.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   if(x)buka(x,n-1);
 }).catch(()=>$('info').textContent='Cerita gagal dimuat. Periksa koneksi lalu muat ulang.');
 $('next').onclick=()=>ke(i+1);$('prev').onclick=()=>ke(i-1);$('tutup').onclick=tutup;
-$('suara').onclick=()=>setSuara(!baca);if(!window.speechSynthesis)$('suara').hidden=true;
+$('suara').onclick=()=>setSuara(!baca);
 addEventListener('keydown',e=>{if(!b)return;if(e.key==='ArrowRight')ke(i+1);if(e.key==='ArrowLeft'&&i)ke(i-1);if(e.key==='Escape')tutup()});
 let x0;$('lembar').ontouchstart=e=>x0=e.touches[0].clientX;
 $('lembar').ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(d<-50)ke(i+1);if(d>50&&i)ke(i-1)};
-addEventListener('pagehide',()=>window.speechSynthesis&&speechSynthesis.cancel());
+addEventListener('pagehide',()=>{au.pause();window.speechSynthesis&&speechSynthesis.cancel()});
 </script></body></html>
