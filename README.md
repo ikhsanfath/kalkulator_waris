@@ -7,7 +7,7 @@ One stop web for ummah. Situs statis tanpa build: HTML, CSS, dan JavaScript bias
 ```
 index.html, 404.html   beranda dan halaman galat
 assets/css|js|img      gaya, skrip (MODULES, konfigurasi), dan logo bersama
-<layanan>/             waris, zakat, haid, ruang-bintang, undangan, wedding, wedding-talk
+<layanan>/             waris, zakat, haid, ruang-bintang, undangan, wedding, wedding-talk, quran
 supabase/sql|functions skema basis data dan fungsi server
 tests/                 uji mesin hitung: npm test
 ```

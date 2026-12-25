@@ -15,6 +15,8 @@
 
   // ready: true = sudah bisa dipakai. href relatif terhadap akar situs.
   var MODULES = [
+    { id: 'quran', nama: 'Al-Qur’an Al-Majid', href: 'quran/', ready: true, group: GROUPS[0],
+      desc: 'Baca dan dengarkan Al-Qur’an kata per kata, lengkap dengan arti dan ilustrasi bergerak.' },
     { id: 'ruang-bintang', nama: 'Ruang Bintang Islam', href: 'ruang-bintang/', ready: true, group: GROUPS[0],
       desc: 'Jadwal salat, arah kiblat, globe realtime, simulasi hilal, kalender Hijriah, dan perkiraan hari raya.' },
     { id: 'waris', nama: 'Kalkulator Waris', href: 'waris/', ready: true, group: GROUPS[0],
@@ -39,6 +41,7 @@
 
   // Ikon garis 24x24
   var ICON = {
+    quran: '<path d="M12 7C10 5 7 4.5 3 5v13c4-.5 7 0 9 2 2-2 5-2.5 9-2V5c-4-.5-7 0-9 2zM12 7v13"/>',
     'ruang-bintang': '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
     waris: '<path d="M12 4v16M6 20h12M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
     zakat: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
