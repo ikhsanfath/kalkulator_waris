@@ -58,6 +58,19 @@ td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 #map{height:72vh;min-height:420px;border-radius:18px;overflow:hidden}
 .mk{font-size:12px;font-weight:700;white-space:nowrap;text-shadow:0 1px 3px #000}
 .mk i{display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:5px;animation:p 1.4s infinite}
+#sky{width:100%;height:clamp(300px,52vw,500px);border-radius:20px;background:#0a1430;border:1px solid var(--line)}
+.hw{position:relative}
+#play{position:absolute;top:12px;right:12px;background:#050b16b0;border-radius:99px;padding:7px 16px}
+#off{accent-color:var(--br);vertical-align:middle}
+#verdict{font-size:1.15rem;font-weight:700;border:1px solid var(--vc,var(--line));border-radius:14px;padding:12px 16px;color:var(--vc,var(--ink));background:color-mix(in srgb,var(--vc,#000) 10%,var(--panel))}
+#verdict.pop{animation:pop .9s ease-out}
+@keyframes pop{0%{transform:scale(.97);box-shadow:0 0 0 0 var(--vc)}100%{transform:none;box-shadow:0 0 0 18px transparent}}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.meter{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.meter i{flex-basis:100%;height:10px;border-radius:9px;background:var(--line);position:relative;overflow:hidden}
+.meter i::before{content:"";position:absolute;inset:0;width:var(--w,0%);background:var(--c);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.meter i::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink)}
+@media(prefers-reduced-motion:reduce){#verdict.pop{animation:none}.meter i::before{transition:none}}
 </style>
 </head>
 <body>
@@ -79,7 +92,7 @@ td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 <section data-t="hilal"><h2>Simulasi hilal</h2>
 <div class="row"><select id="nm" aria-label="Ijtimak"></select><select id="day" aria-label="Hari rukyat"><option value="0">Hari ijtimak</option><option value="1">Sehari sesudahnya</option></select>
 <label>Menit dari magrib <input id="off" type="range" min="-30" max="60" value="0"></label><span id="offv"></span></div>
-<canvas id="sky" width="900" height="420"></canvas><p id="verdict"></p><div class="grid" id="hd"></div>
+<div class="hw"><canvas id="sky" role="img" aria-label="Langit barat saat magrib: posisi Matahari dan hilal"></canvas><button id="play" type="button">▶ Putar senja</button></div><p id="verdict" aria-live="polite"></p><div class="meters"><div class="meter" id="ma"></div><div class="meter" id="me"></div></div><div class="grid" id="hd"></div>
 <p class="note">Kriteria MABIMS: tinggi hilal toposentrik minimal 3° dan elongasi geosentrik minimal 6,4°. Ini prediksi, bukan hasil rukyat atau keputusan pemerintah.</p></section>
 <section data-t="kalender"><h2>Kalender Hijriah</h2><div class="row"><button id="pm" aria-label="Bulan sebelumnya">‹</button><input id="mon" type="month" aria-label="Bulan"><button id="nx" aria-label="Bulan berikutnya">›</button></div><div id="cal"></div>
 <p class="note">Angka kuning adalah tanggal Hijriah hasil hisab (MABIMS dengan markaz Sabang). Bisa berbeda dari penetapan resmi Kemenag.</p></section>
@@ -167,19 +180,69 @@ function hilal(){
  const sun=topo(B.Sun,c.set,c.o),moonset=rise(B.Moon,c.o,-1,new Date(c.cd*DAY-L.tz*36e5));
  const elT=A.AngleBetween(c.m.vec,sun.vec),sd=Math.asin(1737.4/(A.GeoVector(B.Moon,c.set,true).Length()*149597870.7))/RAD*60;
  const ill=A.Illumination(B.Moon,c.set).phase_fraction;
- $('offv').textContent=off+' menit';
- $('verdict').textContent=n>c.set?'Ijtimak belum terjadi saat magrib, hilal belum ada.':c.ok?'Memenuhi kriteria MABIMS di lokasi ini.':'Belum memenuhi kriteria MABIMS di lokasi ini.';
+ const vt=n>c.set?'Ijtimak belum terjadi saat magrib, hilal belum ada.':c.ok?'Memenuhi kriteria MABIMS di lokasi ini.':'Belum memenuhi kriteria MABIMS di lokasi ini.';
+ const v=$('verdict');v.style.setProperty('--vc',c.ok?'#4cd7c4':'#f0a06a');
+ if(v.textContent!==vt){v.textContent=vt;v.classList.remove('pop');void v.offsetWidth;v.classList.add('pop')}
+ meter('ma','Tinggi hilal',c.m.alt,3,'°');meter('me','Elongasi',c.el,6.4,'°');
  const utc=d=>d.toISOString().slice(0,16).replace('T',' '),at=h=>utc(new Date(+n+h*36e5));
  $('hd').innerHTML=cells([['Ijtimak UTC',utc(n)],['Ijtimak WIB',at(7)],['Ijtimak WITA',at(8)],['Ijtimak WIT',at(9)],['Magrib (terbenam)',dayTxt(c.cd)+', '+hm(c.set)],['Umur hilal saat magrib',num((c.set-n)/36e5,1)+' jam'],['Tinggi Bulan',num(c.m.alt)+'°'],['Azimut Bulan / Matahari',num(c.m.az,1)+'° / '+num(sun.az,1)+'°'],['Tinggi Matahari',num(sun.alt)+'°'],['Elongasi geosentrik',num(c.el)+'°'],['Elongasi toposentrik',num(elT)+'°'],['Iluminasi',num(ill*100)+'%'],['Lebar sabit',num(sd*(1-Math.cos(elT*RAD)))+'′'],['Bulan terbenam',hm(moonset)],['Selisih terbenam',moonset?num((moonset-c.set)/6e4,0)+' menit':'tidak tersedia']]);
- const g=$('sky').getContext('2d'),m=topo(B.Moon,t,c.o),s=topo(B.Sun,t,c.o),H=320,k=17;
- const X=az=>450+(((az-sun.az+540)%360)-180)*k,Y=a=>H-a*k;
- g.fillStyle=off<0?'#3b4f7d':off<25?'#1d2a52':'#0a1430';g.fillRect(0,0,900,H);g.fillStyle='#030813';g.fillRect(0,H,900,100);
- g.font='20px sans-serif';g.fillStyle='#93a8c8';for(let a=0;a<=15;a+=3){g.fillText(a+'°',8,Y(a)-4);g.fillRect(45,Y(a),855,.5)}
- g.fillText(`Ufuk, menghadap azimut ${Math.round(sun.az)}°`,330,405);
- g.globalAlpha=s.alt<0?.35:1;g.fillStyle='#ffb648';g.beginPath();g.arc(X(s.az),Y(s.alt),14,0,7);g.fill();
- g.globalAlpha=m.alt<0?.35:1;g.save();g.translate(X(m.az),Y(m.alt));g.rotate(Math.atan2(Y(s.alt)-Y(m.alt),X(s.az)-X(m.az)));
- g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(0,0,14,-1.45,1.45);g.stroke();g.restore();g.fillStyle='#fff';g.fillText('Bulan (diperbesar)',X(m.az)+20,Y(m.alt));g.globalAlpha=1}
-$('nm').onchange=$('day').onchange=$('off').oninput=hilal;
+ const at2=min=>{const d=new Date(+c.set+min*6e4);return{m:topo(B.Moon,d,c.o),s:topo(B.Sun,d,c.o)}};
+ scene={at:at2,az:sun.az,path:Array.from({length:19},(_,i)=>at2(-30+i*5).m),born:n<=c.set};
+ sky()}
+function meter(id,label,val,min,u){const e=$(id);
+ if(!e.firstChild)e.innerHTML='<span></span><b></b><i></i>';
+ e.children[0].textContent=`${label} (minimal ${String(min).replace('.',',')}${u})`;e.children[1].textContent=num(val)+u;
+ e.style.setProperty('--w',Math.max(0,Math.min(100,val/min*50))+'%');e.style.setProperty('--c',val>=min?'#4cd7c4':'#f0a06a')}
+let scene=null,pos=null,playing=false,raf=0,last=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const STARS=Array.from({length:150},(_,i)=>{const r=k=>{const x=Math.sin(i*k)*43758.5453;return x-Math.floor(x)};return[r(12.9),r(78.2),r(37.7)*1.4+.4,r(4.1)*7]});
+function sky(){if(!scene)return;const off=+$('off').value;$('offv').textContent=Math.round(off)+' menit';
+ const p=scene.at(off);scene.to=[p.s.az,p.s.alt,p.m.az,p.m.alt];kick()}
+function kick(){if(!raf)raf=requestAnimationFrame(frame)}
+const mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t))+')';
+const SKY=[[-14,[3,7,20],[10,18,45]],[-6,[14,24,62],[92,56,98]],[0,[36,52,105],[238,122,72]],[7,[66,112,175],[250,196,128]]];
+function colors(alt){let i=1;while(i<3&&alt>SKY[i][0])i++;const a=SKY[i-1],b=SKY[i],t=Math.max(0,Math.min(1,(alt-a[0])/(b[0]-a[0])));return[mix(a[1],b[1],t),mix(a[2],b[2],t)]}
+function frame(ms){raf=0;const cv=$('sky');if(!scene||!cv.offsetParent){playing=false;return}
+ const dt=Math.min(.05,(ms-last)/1000||.016);last=ms;const t=calm.matches?0:ms/1000;
+ if(playing){const e=$('off');scene.f=Math.min(60,scene.f+dt*9);e.value=Math.round(scene.f);const p=scene.at(scene.f);scene.to=[p.s.az,p.s.alt,p.m.az,p.m.alt];$('offv').textContent=e.value+' menit';if(scene.f>=60){playing=false;$('play').textContent='▶ Putar senja'}}
+ pos=pos&&!calm.matches?pos.map((v,i)=>v+(scene.to[i]-v)*Math.min(1,dt*9)):scene.to.slice();
+ const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);
+ if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+ const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);
+ const hz=H*.74,k=hz/19,X=az=>W/2+wrap(az-scene.az)*k,Y=a=>hz-a*k;
+ const [sa,sl,ma,ml]=pos,sx=X(sa),sy=Y(sl),mx=X(ma),my=Y(ml),dark=Math.max(0,Math.min(1,(2-sl)/12));
+ const dot=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+ const glow=(x,y,r,c)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,c.replace(/[\d.]+\)$/,'0)'));g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)};
+ const [top,low]=colors(sl),bg=g.createLinearGradient(0,0,0,hz);bg.addColorStop(0,top);bg.addColorStop(1,low);g.fillStyle=bg;g.fillRect(0,0,W,hz);
+ for(const[x,y,r,f]of STARS){g.globalAlpha=dark*(.55+.45*Math.sin(t*1.7+f*3));dot(x*W,y*hz*.92,r,'#fff')}
+ const c=(t%9)/.9;if(t&&dark>.5&&c<1){g.globalAlpha=1-c;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();const x=W*.12+c*W*.3,y=H*.08+c*H*.16;g.moveTo(x,y);g.lineTo(x-34,y-18);g.stroke()}
+ g.globalAlpha=1;
+ g.save();g.beginPath();g.rect(0,0,W,hz);g.clip();
+ glow(sx,Math.min(sy,hz),k*9,`rgba(255,160,70,${.75*(1-dark*.7)})`);
+ g.shadowColor='#ffb648';g.shadowBlur=30;dot(sx,sy,15,'#ffd27a');g.shadowBlur=0;
+ g.setLineDash([2,7]);g.strokeStyle='#ffffff66';g.beginPath();scene.path.forEach((p,i)=>g[i?'lineTo':'moveTo'](X(p.az),Y(p.alt)));g.stroke();
+ g.setLineDash([8,6]);g.lineDashOffset=-t*14;g.strokeStyle='#4cd7c4aa';g.beginPath();g.moveTo(0,Y(3));g.lineTo(W,Y(3));g.stroke();g.setLineDash([]);
+ if(scene.born){const pulse=.5+.5*Math.sin(t*2.2);glow(mx,my,46+pulse*14,'rgba(214,232,255,.45)');
+  g.save();g.translate(mx,my);g.rotate(Math.atan2(sy-my,sx-mx));g.shadowColor='#dceaff';g.shadowBlur=12+pulse*10;g.fillStyle='#fff';
+  g.beginPath();g.arc(0,0,17,-Math.PI/2,Math.PI/2);g.ellipse(0,0,11,17,0,Math.PI/2,-Math.PI/2,true);g.fill();g.restore();
+  if(t){g.strokeStyle='#4cd7c4';const q=(t*.6)%1;g.globalAlpha=1-q;g.beginPath();g.arc(mx,my,22+q*24,0,7);g.stroke();g.globalAlpha=1}}
+ g.restore();
+ g.font='12px "Plus Jakarta Sans",sans-serif';g.fillStyle='#fffc';for(let a=3;a<=15;a+=3)g.fillText(a===3?'3° batas MABIMS':a+'°',a===3?W-112:8,Y(a)-5);
+ if(scene.born)g.fillText(ml<0?'Hilal di bawah ufuk':'Hilal (diperbesar)',Math.min(mx+26,W-118),Math.min(my+4,hz-8));
+ const sea=g.createLinearGradient(0,hz,0,H);sea.addColorStop(0,low);sea.addColorStop(.25,'#0b1730');sea.addColorStop(1,'#02060f');g.fillStyle=sea;g.fillRect(0,hz,W,H-hz);
+ for(let i=0;i<22;i++){const y=hz+5+i*(H-hz-8)/22,w=(12+i*2.4)*(.65+.35*Math.sin(t*2+i*1.9)),j=Math.sin(t*1.3+i)*5;
+  g.fillStyle=`rgba(255,184,100,${.5*(1-dark)*(1-i/24)})`;g.fillRect(sx-w/2+j,y,w,2);
+  if(scene.born&&ml>0){g.fillStyle=`rgba(220,235,255,${.35*(1-i/22)})`;g.fillRect(mx-w/4-j,y,w/2,1.5)}}
+ /* siluet masjid */
+ g.fillStyle='#020611';const bx=W*.04,u=Math.max(.65,Math.min(1.2,W/800)),R=(x,y,w,h)=>g.fillRect(bx+x*u,hz-y*u,w*u,h*u),O=(x,y,r)=>{g.beginPath();g.arc(bx+x*u,hz-y*u,r*u,Math.PI,0);g.fill()};
+ R(0,28,110,34);O(55,28,30);R(53,66,4,10);R(-12,74,9,80);O(-7.5,74,6);R(113,62,9,68);O(117.5,62,6);
+ g.fillStyle='#f0c674';for(let i=0;i<5;i++){g.globalAlpha=dark*(.7+.3*Math.sin(t*3+i*2));R(12+i*20,16,6,10)}g.globalAlpha=1;
+ g.fillStyle='#93a8c8';const l=`Ufuk barat, azimut ${Math.round(scene.az)}°`;g.fillText(l,W-g.measureText(l).width-12,H-12);
+ if(!calm.matches||playing)kick()}
+$('play').onclick=()=>{playing=!playing;if(playing){const v=+$('off').value;scene.f=v>=60?-30:v}$('play').textContent=playing?'❚❚ Jeda':'▶ Putar senja';kick()};
+$('nm').onchange=$('day').onchange=hilal;
+$('off').oninput=()=>{playing=false;$('play').textContent='▶ Putar senja';sky()};
+addEventListener('hashchange',()=>setTimeout(kick));addEventListener('resize',kick);
 function calendar(){
  if(!$('mon').value)$('mon').value=local(Date.now()).slice(0,7);
  const [y,m]=$('mon').value.split('-').map(Number),a=Date.UTC(y,m-1,1)/DAY,b=Date.UTC(y,m,1)/DAY;
