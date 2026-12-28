@@ -1,0 +1,40 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Akun | Ummativerse</title>
+<script src="../assets/js/akun.js"></script><link rel="stylesheet" href="../assets/css/site.css">
+<style>body{margin:0;background:#f2f6f4;color:#12302d;font:15px/1.55 system-ui,sans-serif}main{max-width:420px;margin:24px auto;padding:0 16px}
+form,#in{background:#fff;border-radius:16px;padding:20px;display:grid;gap:12px}[hidden]{display:none!important}
+input:not([type=checkbox]),button{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid #cfdedb}
+button{background:#0a4a44;color:#fff;cursor:pointer;font-weight:700}.tab{display:flex;gap:8px;margin-bottom:10px}.tab button{flex:1}
+label.c{display:flex;gap:8px;align-items:flex-start}#msg{font-weight:600}</style></head><body>
+<div id="uv-bar"></div><script src="../assets/js/site.js" data-root="../" data-active=""></script>
+<main><h1>Akun Ummativerse</h1><p id="msg" role="status"></p>
+<div id="out"><div class="tab"><button data-f="masuk">Masuk</button><button data-f="daftar">Daftar</button></div>
+<button type="button" id="google" style="width:100%;margin-bottom:12px;background:#fff;color:#1f1f1f">Lanjutkan dengan Google</button>
+<form id="masuk"><input name="email" type="email" placeholder="Email" required><input name="pw" type="password" placeholder="Password" required><button>Masuk</button><a href="#" id="lupa">Lupa password?</a></form>
+<form id="daftar" hidden><input name="nama" placeholder="Nama" required><input name="email" type="email" placeholder="Email" required><input name="hp" type="tel" placeholder="Nomor HP, contoh 0812..." pattern="[0-9+ \-]{9,16}" required><input name="pw" type="password" placeholder="Password (minimal 8 karakter)" minlength="8" required>
+<label class="c"><input type="checkbox" name="privasi" required><span>Saya telah membaca dan menyetujui <a href="../privasi/" target="_blank">Kebijakan Privasi</a>.</span></label><button>Daftar</button></form></div>
+<form id="baru" hidden><input name="pw" type="password" placeholder="Password baru" minlength="8" required><button>Simpan password</button></form>
+<form id="lengkapi" hidden><b>Satu langkah lagi</b><input name="hp" type="tel" placeholder="Nomor HP, contoh 0812..." pattern="[0-9+ \-]{9,16}" required>
+<label class="c"><input type="checkbox" required><span>Saya telah membaca dan menyetujui <a href="../privasi/" target="_blank">Kebijakan Privasi</a>.</span></label><button>Selesai daftar</button><a href="#" id="batal">Batal dan keluar</a></form>
+<div id="in" hidden><b id="who"></b><a href="../">Ke beranda</a><button id="keluar">Keluar</button></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script src="../assets/js/config.js"></script>
+<script>
+const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t,db=supabase.createClient(UV_SB.url,UV_SB.key),url=location.origin+location.pathname;
+let recovery=location.hash.includes('type=recovery');
+const tab=f=>['masuk','daftar'].forEach(i=>$(i).hidden=i!==f);
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>tab(b.dataset.f));
+const kirim=(id,fn)=>$(id).onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;say('Memproses...');
+ const r=await fn(Object.fromEntries(new FormData(e.target)));b.disabled=false;if(r)say(r)};
+kirim('masuk',async f=>{const r=await db.auth.signInWithPassword({email:f.email,password:f.pw});if(r.error)return 'Gagal masuk: '+r.error.message;location.reload()});
+kirim('daftar',async f=>{const r=await db.auth.signUp({email:f.email,password:f.pw,options:{emailRedirectTo:url,data:{nama:f.nama,hp:f.hp,setuju_privasi:!!f.privasi,versi_privasi:'2026-12-28'}}});
+ if(r.error)return 'Gagal daftar: '+r.error.message;if(r.data.session)return location.reload();return 'Cek email Anda (termasuk folder spam) untuk mengaktifkan akun.'});
+kirim('baru',async f=>{const r=await db.auth.updateUser({password:f.pw});if(r.error)return 'Gagal: '+r.error.message;location.href=url});
+$('lupa').onclick=async e=>{e.preventDefault();const m=$('masuk').email.value;if(!m)return say('Isi email dulu.');const r=await db.auth.resetPasswordForEmail(m,{redirectTo:url});say(r.error?r.error.message:'Tautan reset sudah dikirim ke email.')};
+$('google').onclick=async()=>{const r=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:url}});if(r.error)say('Gagal: '+r.error.message)};
+kirim('lengkapi',async f=>{const a=await db.rpc('lengkapi_profil',{p_hp:f.hp});if(a.error)return 'Gagal: '+a.error.message;
+ const b=await db.auth.updateUser({data:{setuju_privasi:true,versi_privasi:'2026-12-28',hp:f.hp}});if(b.error)return 'Gagal: '+b.error.message;location.href=url});
+$('batal').onclick=async e=>{e.preventDefault();await db.auth.signOut();location.reload()};
+$('keluar').onclick=async()=>{await db.auth.signOut();location.reload()};
+async function tampil(s){if(recovery){$('out').hidden=true;$('baru').hidden=false;return}if(!s)return;$('out').hidden=true;if(!s.user.user_metadata.setuju_privasi){$('lengkapi').hidden=false;return}$('in').hidden=false;$('who').textContent=s.user.email;}
+db.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recovery=true;tampil()}});
+db.auth.getSession().then(r=>tampil(r.data.session));
+</script></body></html>

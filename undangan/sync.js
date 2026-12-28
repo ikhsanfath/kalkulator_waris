@@ -5,7 +5,7 @@
     if (!c.url || !c.key || !window.supabase) return alert('Supabase belum diisi di assets/js/config.js.');
     var db = supabase.createClient(c.url, c.key);
     var s = await db.auth.getSession();
-    if (!s.data.session) return alert('Masuk dulu di halaman Wedding Planner, lalu kembali ke sini.');
+    if (!s.data.session) return alert('Masuk dulu di halaman Akun, lalu kembali ke sini.');
     var r = await db.from('wedding_data').select('data').maybeSingle();
     if (r.error) return alert('Gagal: ' + r.error.message);
     var names = ((r.data && r.data.data.guests) || []).map(function (x) { return x.name; });

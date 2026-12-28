@@ -65,6 +65,7 @@
     if (!el) return;
     el.className = 'uv-bar';
     el.innerHTML = '<div class="uv-in"><a class="uv-brand" href="' + (root || './') + '">' + LOGO + '<span>ummativerse</span></a>' +
+      '<a href="' + root + 'akun/" style="margin-left:auto;margin-right:12px;color:inherit">Akun</a>' +
       '<details class="uv-menu"><summary>Semua layanan</summary><nav class="uv-panel" aria-label="Layanan Ummativerse">' +
       '<a href="' + (root || './') + '">Beranda</a>' +
       GROUPS.map(function (g) {
@@ -80,7 +81,7 @@
   function foot() {
     var el = document.createElement('div');
     el.className = 'uv-foot';
-    el.innerHTML = '<div class="uv-in"><div><b>ummativerse</b><p>One stop web for ummah. Layanan yang tersedia saat ini gratis dan tanpa akun.</p></div>' +
+    el.innerHTML = '<div class="uv-in"><div><b>ummativerse</b><p>One stop web for ummah. Layanan gratis. Daftar akun untuk menyimpan data. <a href="' + root + 'privasi/" style="color:inherit">Kebijakan Privasi</a></p></div>' +
       '<div class="uv-fl"><a href="' + (root || './') + '">Beranda</a>' +
       ready.map(function (m) { return '<a href="' + root + m.href + '">' + m.nama + '</a>'; }).join('') + '</div>' +
       '<p class="uv-small">Semua alat hanya membantu perhitungan dan informasi. Bukan pengganti fatwa ulama, putusan pengadilan, atau penetapan resmi pemerintah. © ' + new Date().getFullYear() + ' Ummativerse</p></div>';

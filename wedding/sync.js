@@ -71,12 +71,6 @@
       document.querySelector('#view > p') && (document.querySelector('#view > p').hidden = true);
       return pull();
     }
-    box.innerHTML = '<form><b>Masuk untuk sinkron</b> <input type="email" placeholder="Email" required> <input type="password" placeholder="Password" required> <button class="pri">Masuk</button></form>';
-    box.firstChild.onsubmit = async function (e) {
-      e.preventDefault();
-      var i = e.target.querySelectorAll('input');
-      var r = await db.auth.signInWithPassword({ email: i[0].value, password: i[1].value });
-      if (r.error) alert('Gagal masuk: ' + r.error.message); else location.reload();
-    };
+    box.innerHTML = '<b>Mode tamu: data tidak tersimpan.</b> <a href="../akun/">Daftar atau masuk untuk menyimpan</a>';
   });
 })();
