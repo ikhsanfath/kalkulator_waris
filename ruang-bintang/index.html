@@ -71,6 +71,15 @@ td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 .meter i::before{content:"";position:absolute;inset:0;width:var(--w,0%);background:var(--c);transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .meter i::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink)}
 @media(prefers-reduced-motion:reduce){#verdict.pop{animation:none}.meter i::before{transition:none}}
+.obs{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#14264a,#050b16 70%)}
+#ac{height:clamp(340px,58vw,520px);touch-action:pan-y;cursor:grab}
+.seg{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.seg button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#04201c;font-weight:700}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.ctl input{flex:1;min-width:160px;accent-color:var(--br);padding:0}
+#tl{min-width:92px;font-weight:700;font-variant-numeric:tabular-nums}
+#info{border-left:3px solid var(--br);background:var(--panel);border-radius:0 12px 12px 0;padding:12px 16px;min-height:74px}
+#astro h3{font-size:1rem;margin:16px 0 8px}
+#astro .grid button{text-align:left;border-radius:12px;padding:10px 12px}#astro .grid button small{display:block}
+#astro .grid button[aria-pressed=true]{border-color:var(--br);box-shadow:0 0 16px #f0c67455}
 </style>
 </head>
 <body>
@@ -88,7 +97,11 @@ td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 <p class="key"><span style="color:#b69cff">━ Subuh</span><span style="color:#ffe36e">━ Zuhur</span><span style="color:#5ee08a">━ Asar</span><span style="color:#ff7a59">━ Magrib</span><span style="color:#53c7ff">━ Isya</span></p>
 <div class="row"><select id="speed" aria-label="Kecepatan simulasi"><option value="-3600">Mundur 1 jam/detik</option><option value="0">Jeda</option><option value="1" selected>Waktu nyata</option><option value="60">1 menit/detik</option><option value="600">10 menit/detik</option><option value="3600">1 jam/detik</option></select><input id="simt" type="datetime-local" aria-label="Waktu simulasi"><button id="nowb">Sekarang</button></div><p class="note" id="pinfo"></p></section>
 <section data-t="jadwal"><h2 id="next"></h2><div class="grid" id="today"></div><p id="qib"></p><div class="row"><button id="snd" aria-pressed="false">Bunyi: mati</button></div><h2>Jadwal sebulan</h2><div class="row"><button id="bm">Tampilkan jadwal bulan ini</button></div><div class="scroll" id="month"></div></section>
-<section data-t="data"><h2>Data astronomi</h2><p class="note" id="stamp"></p><div class="grid" id="astro"></div></section>
+<section data-t="data"><h2>Data astronomi</h2><p class="note">Geser waktu, putar kubah langit, lalu ketuk angka mana pun untuk melihat artinya pada gambar.</p>
+<div class="seg" role="group" aria-label="Pilih ilustrasi"><button type="button" data-v="langit" aria-pressed="true">Kubah langit</button><button type="button" data-v="bulan" aria-pressed="false">Fase dan orbit Bulan</button></div>
+<div class="obs"><canvas id="ac" role="img" aria-label="Ilustrasi posisi Matahari dan Bulan"></canvas></div>
+<div class="ctl"><button type="button" id="ap">▶ Putar</button><span id="tl"></span><input id="ts" type="range" aria-label="Geser waktu"><button type="button" id="an">Sekarang</button></div>
+<p id="info" aria-live="polite"></p><p class="note" id="stamp"></p><div id="astro"></div></section>
 <section data-t="hilal"><h2>Simulasi hilal</h2>
 <div class="row"><select id="nm" aria-label="Ijtimak"></select><select id="day" aria-label="Hari rukyat"><option value="0">Hari ijtimak</option><option value="1">Sehari sesudahnya</option></select>
 <label>Menit dari magrib <input id="off" type="range" min="-30" max="60" value="0"></label><span id="offv"></span></div>
@@ -164,14 +177,106 @@ $('loc').onchange=e=>{const p=PROV[e.target.value];L={i:+e.target.value,lat:+p[1
 $('bm').onclick=()=>{const d=new Date(schedDay*DAY),y=d.getUTCFullYear(),m=d.getUTCMonth();let h='';
  for(let n=Date.UTC(y,m,1)/DAY;n<Date.UTC(y,m+1,1)/DAY;n++){const p=prayers(L.lat,L.lon,L.tz,n);if(!h)h='<table><tr><th>Tgl</th>'+p.map(x=>`<th>${x[0]}</th>`).join('')+'</tr>';h+=`<tr><td>${new Date(n*DAY).getUTCDate()}</td>`+p.map(x=>`<td>${hm(x[1])}</td>`).join('')+'</tr>'}
  $('month').innerHTML=h+'</table>'};
+const INFO={
+alt:['langit','Tinggi (altitude) adalah sudut benda dari ufuk. 0° tepat di ufuk, 90° di atas kepala, minus berarti di bawah ufuk.'],
+az:['langit','Azimut adalah arah kompas diukur dari utara ke timur: 90° timur, 180° selatan, 270° barat.'],
+ra:['langit','Asensio rekta adalah “bujur” di bola langit, diukur dalam jam sepanjang ekuator langit (garis ungu).'],
+dec:['langit','Deklinasi adalah jarak sudut utara atau selatan dari ekuator langit (garis ungu).'],
+ha:['langit','Sudut jam menunjukkan berapa lama sejak benda melewati meridian, garis utara ke selatan lewat atas kepala.'],
+rs:['langit','Terbit dan terbenam terjadi saat jalur benda memotong ufuk. Geser waktu untuk melihatnya.'],
+ecl:['langit','Bujur ekliptika adalah posisi Matahari pada lintasan tahunannya terhadap bintang.'],
+phase:['bulan','Sudut fase: 0° bulan baru (ijtimak), 90° kuartal awal, 180° purnama, 270° kuartal akhir.'],
+ill:['bulan','Iluminasi adalah persentase piringan Bulan yang tampak bercahaya dari Bumi.'],
+age:['bulan','Umur Bulan dihitung sejak ijtimak terakhir. Satu siklus sekitar 29,5 hari.'],
+el:['bulan','Elongasi adalah jarak sudut Bulan dari Matahari (busur kuning). Makin besar, hilal makin mudah terlihat.'],
+dia:['bulan','Diameter tampak adalah besar Bulan di langit. Berubah karena jarak Bulan ke Bumi tidak tetap.'],
+next:['bulan','Ijtimak adalah saat Bulan dan Matahari segaris bujur, penanda bulan baru astronomis.']};
+let V='langit',SEL='alt',WHO='Bulan',ST=null,paths=null,key='',yaw=.5,ap=false,araf=0,al=0,drag=null;
+const clock=d=>local(d).slice(0,16).replace('T',' ')+' '+zone();
 function data(){
- const t=new Date(sim),o=new A.Observer(L.lat,L.lon,0),t0=new Date(dnum(t,L.tz)*DAY-L.tz*36e5);
+ const t=new Date(sim),o=new A.Observer(L.lat,L.lon,0),day=dnum(t,L.tz),t0=new Date(day*DAY-L.tz*36e5);
  const s=topo(B.Sun,t,o),m=topo(B.Moon,t,o),sv=A.GeoVector(B.Sun,t,true),mv=A.GeoVector(B.Moon,t,true);
- const dist=mv.Length()*149597870.7,last=prevNM(t),next=nextNM(t);
- $('stamp').textContent=`Dihitung lokal untuk ${local(t).slice(0,16).replace('T',' ')} ${zone()} (Astronomy Engine). Posisi toposentrik kecuali disebut geosentrik.`;
- const body=(n,x,b)=>[[n+' tinggi / azimut',num(x.alt)+'° / '+num(x.az)+'°'],[n+' asensio rekta',num(x.e.ra,3)+' jam'],[n+' deklinasi',num(x.e.dec)+'°'],[n+' sudut jam',num(A.HourAngle(b,t,o),3)+' jam'],[n+' terbit',hm(rise(b,o,1,t0))],[n+' terbenam',hm(rise(b,o,-1,t0))]];
- $('astro').innerHTML=cells([...body('Matahari',s,B.Sun),['Matahari transit',hm(A.SearchHourAngle(B.Sun,o,0,t0).time.date)],['Bujur ekliptika Matahari',num(A.Ecliptic(sv).elon)+'°'],...body('Bulan',m,B.Moon),
- ['Sudut fase Bulan',num(A.MoonPhase(t),1)+'°'],['Iluminasi',num(A.Illumination(B.Moon,t).phase_fraction*100,1)+'%'],['Umur Bulan',num((t-last)/DAY,1)+' hari'],['Elongasi geosentrik',num(geoElong(t))+'°'],['Elongasi toposentrik',num(A.AngleBetween(m.vec,s.vec))+'°'],['Diameter tampak',num(2*Math.asin(1737.4/dist)/RAD*60)+'′'],['Ijtimak berikutnya (geosentrik)',local(next).slice(0,16).replace('T',' ')+' '+zone()]])}
+ const last=prevNM(t),next=nextNM(t),ph=A.MoonPhase(t),ill=A.Illumination(B.Moon,t).phase_fraction,age=(t-last)/DAY,el=geoElong(t);
+ const k=day+'|'+L.lat+'|'+L.lon;
+ if(k!==key){key=k;const path=b=>Array.from({length:49},(_,i)=>topo(b,new Date(+t0+i*18e5),o));paths={Matahari:path(B.Sun),Bulan:path(B.Moon)}}
+ ST={s,m,ph,ill,el,age};
+ const body=(n,x,b)=>[[n,'Tinggi',num(x.alt)+'°','alt'],[n,'Azimut',num(x.az)+'°','az'],[n,'Asensio rekta',num(x.e.ra,3)+' jam','ra'],[n,'Deklinasi',num(x.e.dec)+'°','dec'],[n,'Sudut jam',num(A.HourAngle(b,t,o),3)+' jam','ha'],[n,'Terbit',hm(rise(b,o,1,t0)),'rs'],[n,'Terbenam',hm(rise(b,o,-1,t0)),'rs']];
+ const rows=[...body('Matahari',s,B.Sun),['Matahari','Transit',hm(A.SearchHourAngle(B.Sun,o,0,t0).time.date),'ha'],['Matahari','Bujur ekliptika',num(A.Ecliptic(sv).elon)+'°','ecl'],...body('Bulan',m,B.Moon),
+ ['Bulan','Sudut fase',num(ph,1)+'°','phase'],['Bulan','Iluminasi',num(ill*100,1)+'%','ill'],['Bulan','Umur',num(age,1)+' hari','age'],['Bulan','Elongasi geosentrik',num(el)+'°','el'],['Bulan','Elongasi toposentrik',num(A.AngleBetween(m.vec,s.vec))+'°','el'],['Bulan','Diameter tampak',num(2*Math.asin(1737.4/(mv.Length()*149597870.7))/RAD*60)+'′','dia'],['Bulan','Ijtimak berikutnya',clock(next),'next']];
+ const box=$('astro');
+ if(!box.firstChild){box.innerHTML=['Matahari','Bulan'].map(n=>`<h3>${n}</h3><div class="grid">`+rows.map((r,i)=>r[0]===n?`<button type="button" data-i="${i}" data-k="${r[3]}" data-w="${n}" aria-pressed="false"><small>${r[1]}</small><b></b></button>`:'').join('')+'</div>').join('');pick()}
+ box.querySelectorAll('button').forEach(e=>e.lastChild.textContent=rows[e.dataset.i][2]);
+ $('stamp').textContent=`Dihitung lokal untuk ${clock(t)} (Astronomy Engine). Posisi toposentrik kecuali disebut geosentrik.`;
+ const r=$('ts');
+ if(V==='langit'){r.min=0;r.max=1439;r.value=Math.floor((t-t0)/6e4);$('tl').textContent=hm(t)+' '+zone()}
+ else{r.min=0;r.max=29.8;r.step=.1;r.value=age;$('tl').textContent='Hari ke-'+num(age,1)}
+ akick()}
+function pick(){$('info').textContent=INFO[SEL][1];
+ $('astro').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===SEL&&e.dataset.w===WHO))}
+function view(v){V=v;$('ts').step=v==='langit'?1:.1;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+const setSim=v=>{sim=v;$('speed').value=0;data()};
+const halt=()=>{ap=false;$('ap').textContent='▶ Putar'};
+document.querySelector('.seg').onclick=e=>{const v=e.target.dataset.v;if(!v)return;view(v);SEL=v==='langit'?'alt':'phase';WHO='Bulan';pick();data()};
+$('astro').onclick=e=>{const b=e.target.closest('button');if(!b)return;SEL=b.dataset.k;WHO=b.dataset.w;view(INFO[SEL][0]);pick();data();$('ac').scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'})};
+$('ts').oninput=e=>{halt();const v=+e.target.value;
+ if(V==='langit')setSim((dnum(sim,L.tz)*DAY-L.tz*36e5)+v*6e4);else setSim(sim+(v-ST.age)*DAY)};
+$('ap').onclick=()=>{ap=!ap;$('ap').textContent=ap?'❚❚ Jeda':'▶ Putar';al=0;akick()};
+$('an').onclick=()=>{halt();sim=Date.now();$('speed').value=1;data()};
+$('ac').onpointerdown=e=>{drag=e.clientX;e.target.setPointerCapture(e.pointerId)};
+$('ac').onpointermove=e=>{if(drag===null)return;const dx=e.clientX-drag;drag=e.clientX;
+ if(V==='langit'){yaw+=dx*.008;akick()}else{halt();setSim(sim+dx*.08*DAY)}};
+$('ac').onpointerup=$('ac').onpointercancel=()=>drag=null;
+function akick(){if(!araf)araf=requestAnimationFrame(draw)}
+function draw(ms){araf=0;const cv=$('ac');if(!ST||!cv.offsetParent){halt();return}
+ if(ap){const dt=al?Math.min(.1,(ms-al)/1000):0;al=ms;if(dt){sim+=dt*(V==='langit'?72e5:4*DAY);$('speed').value=0;data()}}
+ const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1),T=calm.matches?0:ms/1000;
+ if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+ const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+ const dot=(x,y,r,c,blur=0)=>{g.shadowColor=c;g.shadowBlur=blur;g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.shadowBlur=0};
+ const line=(pts,c,w=1.5,dash=[])=>{g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dash);g.beginPath();pts.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0],p[1]));g.stroke();g.setLineDash([])};
+ const text=(t,x,y,c='#edf3fb')=>{g.font='700 12px "Plus Jakarta Sans",sans-serif';g.textAlign='center';g.fillStyle=c;const h=g.measureText(t).width/2+6;g.fillText(t,Math.max(h,Math.min(W-h,x)),y)};
+ for(const[x,y,r,f]of STARS){g.globalAlpha=.25+.3*Math.abs(Math.sin(T+f));dot(x*W,y*H,r*.7,'#fff')}g.globalAlpha=1;
+ const moon=(x,y,r)=>{dot(x,y,r,'#26354f');const q=Math.cos(ST.ph*RAD),wax=ST.ph<180;g.save();g.translate(x,y);if(!wax)g.scale(-1,1);
+  g.fillStyle='#f4f1dc';g.shadowColor='#f4f1dc';g.shadowBlur=14;g.beginPath();g.arc(0,0,r,-Math.PI/2,Math.PI/2);g.ellipse(0,0,r*Math.abs(q),r,0,Math.PI/2,-Math.PI/2,q>0);g.fill();g.restore()};
+ if(V==='langit'){
+  const R=Math.min(W*.42,H*.43),cx=W/2,cy=H*.52,tilt=.42;
+  const P=(alt,az)=>{const a=alt*RAD,z=az*RAD+yaw,x=Math.cos(a)*Math.sin(z),n=Math.cos(a)*Math.cos(z);return[cx+R*x,cy-R*(Math.sin(a)*Math.cos(tilt)+n*Math.sin(tilt)),n]};
+  const ring=alt=>Array.from({length:73},(_,i)=>P(alt,i*5));
+  const gr=g.createRadialGradient(cx,cy,0,cx,cy,R);gr.addColorStop(0,'#1d4a46');gr.addColorStop(1,'#0b2326');
+  g.fillStyle=gr;g.beginPath();ring(0).forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0],p[1]));g.fill();line(ring(0),'#4cd7c4',2);
+  line(ring(30),'#ffffff1c');line(ring(60),'#ffffff1c');
+  line(Array.from({length:37},(_,i)=>P(i<19?i*5:180-i*5,i<19?0:180)),'#ffffff40',1,[3,5]);
+  ['U','T','S','B'].forEach((n,i)=>{const p=P(0,i*90);text(n,cx+(p[0]-cx)*1.09,cy+(p[1]-cy)*1.16+4,'#8fa3bf')});
+  if(['ra','dec','ha'].includes(SEL)){const f=L.lat*RAD;line(Array.from({length:73},(_,i)=>{const h=i*5*RAD;return P(Math.asin(Math.cos(f)*Math.cos(h))/RAD,Math.atan2(-Math.sin(h),-Math.cos(h)*Math.sin(f))/RAD)}),'#b69cff',2)}
+  for(const[n,x,c]of[['Matahari',ST.s,'#ffc95e'],['Bulan',ST.m,'#cfe0ff']]){
+   const pts=paths[n];for(let i=1;i<pts.length;i++){const up=pts[i].alt>0;g.globalAlpha=up?.9:.3;line([P(pts[i-1].alt,pts[i-1].az),P(pts[i].alt,pts[i].az)],c,up?2.5:1.5,up?[]:[3,5])}
+   g.globalAlpha=1;const p=P(x.alt,x.az),on=n===WHO;
+   if(on&&(SEL==='alt'||SEL==='az')){line([[cx,cy],p],'#ffffff66');
+    if(SEL==='alt'){const arc=Array.from({length:21},(_,i)=>P(x.alt*i/20,x.az));line(arc,'#f0c674',4);line([[cx,cy],P(0,x.az)],'#f0c67488',1.5,[5,4]);text(num(x.alt,1)+'°',arc[10][0]+26,arc[10][1],'#f0c674')}
+    else{const arc=Array.from({length:41},(_,i)=>P(0,x.az*i/40));line(arc,'#f0c674',4);line([[cx,cy],P(0,x.az)],'#f0c674');line([[cx,cy],P(0,0)],'#f0c674',1.5,[5,4]);text(num(x.az,1)+'°',arc[20][0],arc[20][1]+18,'#f0c674')}}
+   g.globalAlpha=x.alt>0?1:.45;
+   if(n==='Bulan')moon(p[0],p[1],11);else dot(p[0],p[1],13,c,28);
+   if(on&&T){const q=(T*.7)%1;g.globalAlpha=1-q;g.strokeStyle=c;g.beginPath();g.arc(p[0],p[1],15+q*18,0,7);g.stroke()}
+   g.globalAlpha=1;text(n+(x.alt<0?' (di bawah ufuk)':''),p[0],p[1]-22,c)}
+  dot(cx,cy,5,'#4cd7c4',10);text('Anda',cx,cy+18);
+ }else{
+  const narrow=W<560,cx=narrow?W*.45:W*.36,cy=narrow?H*.62:H*.52,R=Math.min(narrow?W*.34:W*.22,narrow?H*.27:H*.34);
+  for(let i=-3;i<=3;i++){const y=cy+i*R*.36,o=(T*40+i*23)%24;line([[W,y],[cx+R+30,y]],'#ffc95e44',1.5,[10,14]);dot(W-10-o,y,2,'#ffc95e')}
+  text('Cahaya Matahari',W-70,cy-R*1.25,'#ffc95e');
+  g.strokeStyle='#ffffff33';g.setLineDash([3,6]);g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();g.setLineDash([]);
+  dot(cx,cy,20,'#2f86d6',18);g.save();g.beginPath();g.arc(cx,cy,20,0,7);g.clip();for(let i=0;i<3;i++)dot(cx-30+((T*8+i*24)%60),cy-10+i*9,7,'#4caf7d');g.restore();text('Bumi',cx,cy+38);
+  const a=ST.ph*RAD,mx=cx+R*Math.cos(a),my=cy-R*Math.sin(a);
+  line([[cx,cy],[mx,my]],'#cfe0ff77');line([[cx,cy],[cx+R+40,cy]],'#ffc95e88',1.5,[5,4]);
+  const e=Math.min(ST.ph,360-ST.ph)*RAD;g.strokeStyle='#f0c674';g.lineWidth=SEL==='el'?5:2.5;g.beginPath();g.arc(cx,cy,R*.45,ST.ph<180?-e:0,ST.ph<180?0:e);g.stroke();
+  text('Elongasi '+num(ST.el,1)+'°',cx+R*.55,cy+(ST.ph<180?-R*.55:R*.6),'#f0c674');
+  dot(mx,my,12,'#26354f');g.fillStyle='#f4f1dc';g.beginPath();g.arc(mx,my,12,-Math.PI/2,Math.PI/2);g.fill();
+  const bx=narrow?W*.5:W*.77,by=narrow?H*.17:H*.55,br=Math.min(narrow?H*.11:W*.11,H*.2);
+  moon(bx,by,br);text('Terlihat dari Bumi (skema)',bx,by+br+20);
+  const F=['Bulan baru','Sabit awal','Kuartal awal','Cembung awal','Purnama','Cembung akhir','Kuartal akhir','Sabit akhir'];
+  text(F[Math.round(ST.ph/45)%8]+', terang '+num(ST.ill*100,1)+'%',bx,by+br+38,'#4cd7c4');
+ }
+ if(ap||!calm.matches)akick()}
+addEventListener('hashchange',()=>setTimeout(akick));addEventListener('resize',akick);
 let q=prevNM(new Date(Date.now()-35*DAY));
 for(let i=0;i<18;i++){$('nm').add(new Option(BULAN[monthOf(q).m]+' '+monthOf(q).y+' H',+q));q=nextNM(new Date(+q+DAY))}
 $('nm').value=+nextNM(new Date(Date.now()-2*DAY));
