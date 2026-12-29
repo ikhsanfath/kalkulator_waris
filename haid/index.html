@@ -68,7 +68,26 @@ details>summary{cursor:pointer;font-weight:700;color:var(--acc)}
 .nav .pl{background:var(--acc);color:var(--on);border-radius:50%;width:50px;height:50px;padding:0}
 .nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--mist);padding:9px 16px;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw;text-align:center}.toast.on{opacity:1}
-@media print{.nav,.top,.btn,.uv-bar{display:none!important}}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.bg i{position:absolute;top:-40px;width:14px;height:20px;border-radius:100% 0 100% 0;background:var(--r2);opacity:.28;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(70px,110vh) rotate(420deg)}}
+.rg svg{filter:drop-shadow(0 10px 18px color-mix(in srgb,var(--bl) 22%,transparent));touch-action:pan-y;cursor:grab}
+.rc{pointer-events:none}
+.halo{animation:halo 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes halo{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+.fx-hint{text-align:center;margin:6px 0 0}
+.bloom{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--r2) 28%,var(--card)));border-radius:26px;padding:14px 18px;margin:12px 0}
+.bloom svg{width:120px;flex:none;overflow:visible}.bloom h2{margin:0 0 4px}.bloom p{margin:0;font-size:.92rem}
+.pt{transform-origin:0 0;transition:transform .7s cubic-bezier(.3,1.4,.5,1),fill .5s}
+.sway{animation:sway 6s ease-in-out infinite;transform-origin:0 0}@keyframes sway{50%{transform:rotate(14deg) scale(1.04)}}
+.drop{animation:drop 2.4s ease-in infinite;opacity:0}@keyframes drop{20%{opacity:1}to{opacity:0;transform:translateY(34px)}}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.tiles div{background:var(--card);border-radius:18px;text-align:center;padding:12px 4px;font-size:.76rem;color:var(--ink2)}
+.tiles b{display:block;font:700 1.9rem "EB Garamond",serif;color:var(--bl)}
+.hz{width:100%;accent-color:var(--bl)}.lvl{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:.8rem;align-items:center}
+.lvl i{height:9px;border-radius:9px;transform-origin:left;transition:transform .15s}
+@media (prefers-reduced-motion:reduce){.bg{display:none}.halo,.sway,.drop{animation:none}.pt{transition:none}}
+@media print{.bg,.nav,.top,.btn,.uv-bar{display:none!important}}
 </style>
 </head>
 <body>
@@ -215,10 +234,48 @@ return h+'<div class="lb">Hapus data</div><div class="card"><p class="mut" style
 V.atur=function(){var c=S.cfg;return'<div class="lb">Profil dan tampilan</div><div class="card">'+fld('Nama panggilan','nm',c.nm,{t:'text',a:'maxlength="30"'})+sel('Palet warna','ac',c.ac,PAL.map(function(a,i){return[i,a[0]]}))+sel('Tema','th',c.th,[['auto','Ikuti perangkat'],['light','Terang'],['dark','Gelap']])+sel('Awal pekan','wk',c.wk,[[1,'Senin'],[0,'Minggu']])+'<div style="margin-top:10px">'+ck('Renungan harian','rf',c.rf)+ck('Tanggal Hijriah','hij',c.hij)+ck('Ovulasi dan masa subur','ov',c.ov)+ck('Status fikih di kalender','fq',c.fq)+'</div>'+fld('Gejala tambahan (pisahkan pakai koma)','sx',c.sx.join(', '),{t:'text'})+fld('Ingetin haid berapa hari sebelumnya','lead',c.lead,{a:'min="0" max="14"'})+'</div><div class="lb">Prediksi</div><div class="card">'+fld('Panjang siklus awal (hari), dipakai sebelum ada riwayat','len',c.len,{a:'min="15" max="60"'})+fld('Lama haid awal (hari)','plen',c.plen,{a:'min="1" max="15"'})+sel('Metode prediksi','meth',c.meth,[['median','Median'],['mean','Rata-rata']])+fld('Jumlah siklus terakhir yang dipakai','win',c.win,{a:'min="2" max="24"'})+fld('Panjang fase luteal (hari)','lut',c.lut,{a:'min="10" max="18"'})+fld('Batas "relatif konsisten" (SD sampai)','c1',c.c1,{a:'min="0" step="0.5"'})+fld('Batas "cukup bervariasi" (SD sampai)','c2',c.c2,{a:'min="0" step="0.5"'})+'</div>'};
 var IC={beranda:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',fase:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',plus:'<path d="M12 5v14M5 12h14"/>',kalender:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',ibadah:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>'};
 var TT={beranda:'Beranda',fase:'Fase',kalender:'Kalender',ibadah:'Ibadah',analisis:'Analisis',data:'Data',atur:'Pengaturan'};
+var calm=matchMedia('(prefers-reduced-motion:reduce)'),lastTab='';
+var BL={haid:[.55,'var(--r1)','Waktunya istirahat','Kelopak mengecil: tubuhmu lagi butuh jeda. Minum hangat dan tidur cukup ya.'],fol:[.75,'var(--r2)','Mulai bertunas','Energi biasanya pelan-pelan naik. Enak buat mulai hal baru.'],ov:[1.15,'#ec6f98','Mekar penuh','Perkiraan masa subur. Ingat, ini hitungan kalender, bukan kepastian.'],lut:[.85,'var(--r4)','Menguncup pelan','Wajar kalau mood dan energi mulai turun. Pelan-pelan aja.'],'':[.4,'var(--line)','Masih kuncup','Catat haid pertamamu, nanti bunganya mekar mengikuti siklusmu.']};
+function flower(ph){var h='<svg viewBox="-60 -60 120 120" aria-hidden="true"><g class="sway">';
+for(var i=0;i<16;i++)h+='<g transform="rotate('+(i<8?i*45:i*45+22)+')"><path class="pt" d="M0 0C-17 -14-15 -44 0 -52C15 -44 17 -14 0 0Z" opacity="'+(i<8?.55:.95)+'"/></g>';
+return h+'</g><circle r="11" fill="var(--gold)"/><circle class="drop" cy="30" r="4" fill="var(--r1)"/></svg>'}
+function paint(box,ph){var b=BL[ph];box.querySelectorAll('.pt').forEach(function(e,i){e.style.fill=b[1];e.style.transform='scale('+(b[0]*(i<8?1:.66))+')'});box.querySelector('.drop').style.display=ph=='haid'?'':'none';box.querySelector('h2').textContent=b[2];box.querySelector('p').textContent=b[3]}
+function bloom(ph){var d=document.createElement('div');d.className='bloom';d.innerHTML=flower(ph)+'<div><h2></h2><p></p></div>';paint(d,ph);return d}
+function count(el,to){if(calm.matches){el.textContent=to;return}var t0;requestAnimationFrame(function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/800);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})}
+function burst(x,y){if(calm.matches)return;for(var i=0;i<22;i++){var e=document.createElement('i'),a=i/22*6.283,r=50+Math.random()*90;e.style.cssText='position:fixed;pointer-events:none;z-index:99;width:10px;height:14px;border-radius:100% 0 100% 0;left:'+x+'px;top:'+y+'px;background:var(--r'+(i%3+1)+')';document.body.appendChild(e);e.animate([{transform:'none',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+(Math.sin(a)*r+40)+'px) rotate(360deg) scale(.4)',opacity:0}],{duration:900,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=e.remove.bind(e)}}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b&&/^(cm|sv|nf|ap)$|^qc$/.test(b.dataset.a)&&!(b.dataset.a=='qc'&&b.classList.contains('on')))burst(e.clientX,e.clientY)});
+function home(){var v=$('#v'),rg=v.querySelector('.rg'),t=T(),P=pred(),og=ongo(t,P),ph=phase(P,t,og),box=bloom(ph),l=P.p[P.p.length-1];
+rg.after(box);if(!l||!P.o.length)return;
+var ls=D(l.s),L=Math.max(15,P.o[0]-ls),ovd=L-S.cfg.lut,du=P.p.filter(function(x){return x.e}).map(function(x){return D(x.e)-D(x.s)+1}),pd=du.length?Math.round(avg(du)):S.cfg.plen,day=Math.max(1,Math.min(L,t-ls+1));
+var ti=document.createElement('div');ti.className='tiles';ti.innerHTML=[['Hari siklus',day],[P.o[0]>=t?'Hari menuju haid':'Hari terlambat',Math.abs(P.o[0]-t)],['Rata-rata siklus',Math.round(P.n)]].map(function(x){return'<div><b data-n="'+x[1]+'">0</b>'+x[0]+'</div>'}).join('');box.before(ti);
+ti.querySelectorAll('b').forEach(function(e){count(e,+e.dataset.n)});
+var sv=rg.querySelector('svg'),c=sv.querySelectorAll('circle'),m=c[c.length-1],tx=sv.querySelectorAll('text'),rc=rg.querySelector('.rc'),orig=rc.innerHTML;
+var halo=m.cloneNode();halo.setAttribute('class','halo');halo.setAttribute('fill','none');m.before(halo);
+var hint=document.createElement('p');hint.className='mut fx-hint';hint.textContent='Geser lingkaran buat mengintip hari lain di siklusmu';rg.after(hint);
+function go(d){var a=(d-.5)/L*6.283-1.5708,x=110+88*Math.cos(a),y=110+88*Math.sin(a);[m,halo].forEach(function(e){e.setAttribute('cx',x);e.setAttribute('cy',y)});tx[0].setAttribute('x',x);tx[0].setAttribute('y',y-3);tx[1].setAttribute('x',x);tx[1].setAttribute('y',y+10);tx[1].textContent=d;
+var q=d<=pd?'haid':!S.cfg.ov?(d-1<ovd?'fol':'lut'):d-1<ovd-5?'fol':d-1<=ovd+1?'ov':'lut';
+if(d==day){rc.innerHTML=orig;q=ph}else rc.innerHTML='<span>'+ID(ls+d-1,{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})+'</span><b class="ser" style="font-size:1.5rem">'+PN[q]+'</b><span class="mut">Perkiraan hari ke-'+d+'</span>';paint(box,q)}
+function at(e){var r=sv.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)+1.5708;if(a<0)a+=6.283;go(Math.min(L,Math.floor(a/6.283*L)+1))}
+sv.onpointerdown=function(e){sv.setPointerCapture(e.pointerId);at(e)};sv.onpointermove=function(e){if(sv.hasPointerCapture(e.pointerId))at(e)};
+if(!calm.matches&&lastTab!=tab)sv.querySelectorAll('g circle').forEach(function(e,i){e.animate([{strokeDasharray:'0 553'},{strokeDasharray:e.getAttribute('stroke-dasharray')}],{duration:900,delay:i*150,fill:'backwards',easing:'ease-out'})})}
+function fase(){var card=$('#v .card');card.before(bloom(['haid','fol','ov','lut'][PH]));
+var sv=card.querySelector('svg[aria-label="Kurva hormon"]');if(!sv)return;var paths=[].slice.call(sv.querySelectorAll('path'));
+var ln=document.createElementNS('http://www.w3.org/2000/svg','line');ln.setAttribute('y1',0);ln.setAttribute('y2',104);ln.setAttribute('stroke','var(--ink)');ln.setAttribute('stroke-dasharray','3 3');sv.appendChild(ln);
+var w=document.createElement('div');w.innerHTML='<input class="hz" type="range" min="1" max="28" aria-label="Geser hari contoh siklus"><p class="mut" style="margin:2px 0 8px"></p><div class="lvl">'+[['Estrogen','r3'],['FSH','r2'],['LH','r1'],['Progesteron','rfc']].map(function(x){return'<span>'+x[0]+'</span><i style="background:var(--'+x[1]+')"></i>'}).join('')+'</div>';sv.after(w);
+var r=w.querySelector('input'),bar=w.querySelectorAll('i'),lab=w.querySelector('p');r.value=[3,9,14,21][PH];
+function upd(){var x=(r.value-.5)/28*300;ln.setAttribute('x1',x);ln.setAttribute('x2',x);lab.textContent='Contoh siklus 28 hari, hari ke-'+r.value;
+paths.forEach(function(p,i){var a=0,b=p.getTotalLength();for(var k=0;k<20;k++){var h=(a+b)/2;p.getPointAtLength(h).x<x?a=h:b=h}bar[i].style.transform='scaleX('+Math.max(.04,(108-p.getPointAtLength(a).y)/108)+')'})}
+r.oninput=upd;upd();
+if(!calm.matches)paths.forEach(function(p){var n=p.getTotalLength();p.animate([{strokeDasharray:n,strokeDashoffset:n},{strokeDasharray:n,strokeDashoffset:0}],{duration:1400,easing:'ease-in-out'})})}
+function fx(){if(tab=='beranda')home();if(tab=='fase')fase();
+if(!calm.matches&&lastTab!=tab){[].forEach.call($('#v').children,function(e,i){e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(i,8)*60,fill:'backwards'})});
+$('#v').querySelectorAll('svg[aria-label="Grafik batang"] rect[rx]').forEach(function(e,i){e.style.transformBox='fill-box';e.style.transformOrigin='bottom';e.animate([{transform:'scaleY(0)'},{transform:'none'}],{duration:600,delay:i*50,fill:'backwards'})})}
+lastTab=tab}
+var bg=document.createElement('div');bg.className='bg';for(var bi=0;bi<12;bi++)bg.innerHTML+='<i style="left:'+(bi*8.5)+'%;animation-duration:'+(14+bi*7%11)+'s;animation-delay:-'+(bi*5%17)+'s"></i>';document.body.appendChild(bg);
 function R(){theme();if(!V[tab])tab='beranda';var c=S.cfg;
 $('#hd').innerHTML='<h1>Assalamu’alaikum'+(c.nm?', '+c.nm:'')+'</h1><p class="mut" style="margin:2px 0 0">Ruang aman buat akhwat</p><div class="top">'+['analisis','data','atur'].map(function(k){return'<button data-a="tab" data-t="'+k+'"'+(k==tab?' aria-current="true"':'')+'>'+TT[k]+'</button>'}).join('')+'</div>';
 $('#nav').innerHTML=['beranda','fase','plus','kalender','ibadah'].map(function(k){return k=='plus'?'<button class="pl" data-a="day" data-d="'+F(T())+'" aria-label="Catat hari ini"><svg viewBox="0 0 24 24">'+IC.plus+'</svg></button>':'<button data-a="tab" data-t="'+k+'" aria-label="'+TT[k]+'"'+(k==tab?' aria-current="true"':'')+'><svg viewBox="0 0 24 24">'+IC[k]+'</svg></button>'}).join('');
-$('#v').innerHTML=V[tab]()}
+$('#v').innerHTML=V[tab]();fx()}
 function inP(d){var t=D(d);return plist().filter(function(x){return D(x.s)<=t&&(x.e?D(x.e)>=t:t-D(x.s)<12)})[0]}
 function setDay(d,on){var t=D(d),p=inP(d);if(on&&!p){var q=plist().filter(function(x){return x.e&&D(x.e)==t-1})[0];if(q)q.e=d;else S.per.push({id:Date.now(),s:d,e:null})}
 if(!on&&p){if(t<=D(p.s))S.per.splice(S.per.indexOf(p),1);else p.e=F(t-1)}}
