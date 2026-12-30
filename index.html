@@ -131,21 +131,31 @@ details.f{background:var(--soft);border-radius:16px;padding:18px 22px;margin-bot
 </div><div id="stage"></div></div><label id="time"><span id="tl"></span><input id="hr" type="range" min="0" max="23.75" step="0.25" aria-label="Geser untuk mengubah suasana waktu"><span id="tc"></span></label></header>
 
 <main>
+<section class="s w" id="layanan">
+  <h2>Satu tempat, untuk banyak solusi.</h2>
+  <p class="lead">Dari ibadah harian, rencana keluarga, sampai menemani anak membaca. Tiap fitur dibuat untuk satu kebutuhan nyata.</p>
+</section>
 <style>
 .dm{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--soft);border-radius:32px;padding:56px 40px;margin-top:40px}
 .dm:nth-of-type(even) .dm-txt{order:2}.dm ul{list-style:none;padding:0;margin:0 0 28px}.dm li::before{content:"✓";color:var(--ac);font-weight:700;margin-right:10px}
 .dm .rec{display:block;width:min(290px,100%);aspect-ratio:300/608;margin:auto;border:10px solid #111;border-radius:42px;background:#111;box-shadow:0 34px 60px -28px #0007}
 @media(max-width:800px){.dm{grid-template-columns:1fr;padding:36px 20px;margin-inline:12px}.dm:nth-of-type(even) .dm-txt{order:0}}
+.dm-grp{color:var(--ac);font-size:1.15rem;margin-top:48px}
 </style>
-<section class="w dm"><div class="dm-txt"><h2>Waris terhitung, tiap bagian jelas</h2><p class="lead">Hitung pembagian warisan menurut hukum Islam.</p><ul><li>Bagian tiap ahli waris dalam rupiah</li><li>Alasan tiap bagian dijelaskan</li><li>Data tidak dikirim ke mana pun</li></ul><a class="btn p" href="waris/">Hitung waris</a></div><img class="rec" width="300" height="608" loading="lazy" src="demo/waris.webp" alt="Cuplikan Waris terhitung, tiap bagian jelas"></section>
-<section class="w dm"><div class="dm-txt"><h2>Ruang Bintang Islam</h2><p class="lead">Simulasi hilal, data hisab, dan jadwal sholat.</p><ul><li>Simulasi posisi hilal di ufuk</li><li>Tinggi dan elongasi dibanding kriteria MABIMS</li><li>Waktu ijtimak & jadwal sholat WIB, WITA, dan WIT</li></ul><a class="btn p" href="ruang-bintang/">Buka Ruang Bintang</a></div><img class="rec" width="300" height="608" loading="lazy" src="demo/bintang.webp" alt="Cuplikan Ruang Bintang Islam"></section>
+<div id="dm-list">
+<h3 class="w dm-grp">Untuk ibadah dan ilmu</h3>
 <section class="w dm"><div class="dm-txt"><h2>Al-Qur’an kata per kata</h2><p class="lead">Pahami ayat satu kata demi satu kata.</p><ul><li>Arti muncul di tiap kata</li><li>Murottal dengan animasi</li><li>Catatan nahwu sharaf</li></ul><a class="btn p" href="quran/">Buka Al-Qur’an</a></div><img class="rec" width="300" height="608" loading="lazy" src="demo/quran.webp" alt="Cuplikan Al-Qur’an kata per kata"></section>
+<section class="w dm"><div class="dm-txt"><h2>Ruang Bintang Islam</h2><p class="lead">Simulasi hilal, data hisab, dan jadwal sholat.</p><ul><li>Simulasi posisi hilal di ufuk</li><li>Tinggi dan elongasi dibanding kriteria MABIMS</li><li>Waktu ijtimak & jadwal sholat WIB, WITA, dan WIT</li></ul><a class="btn p" href="ruang-bintang/">Buka Ruang Bintang</a></div><img class="rec" width="300" height="608" loading="lazy" src="demo/bintang.webp" alt="Cuplikan Ruang Bintang Islam"></section>
+<section class="w dm"><div class="dm-txt"><h2>Waris terhitung, tiap bagian jelas</h2><p class="lead">Hitung pembagian warisan menurut hukum Islam.</p><ul><li>Bagian tiap ahli waris dalam rupiah</li><li>Alasan tiap bagian dijelaskan</li><li>Data tidak dikirim ke mana pun</li></ul><a class="btn p" href="waris/">Hitung waris</a></div><img class="rec" width="300" height="608" loading="lazy" src="demo/waris.webp" alt="Cuplikan Waris terhitung, tiap bagian jelas"></section>
 <section class="w dm"><div class="dm-txt"><h2>Zakat langsung terhitung</h2><p class="lead">Penghasilan, emas, tabungan, sampai fitrah.</p><ul><li>Hasil muncul saat angka diisi</li><li>Nisab ikut ditampilkan</li><li>Panduan singkat di halaman yang sama</li></ul><a class="btn p" href="zakat/">Hitung zakat</a></div><img class="rec" width="300" height="608" loading="lazy" src="demo/zakat.webp" alt="Cuplikan Zakat langsung terhitung"></section>
 <section class="w dm"><div class="dm-txt"><h2>Haid tracker untuk muslimah</h2><p class="lead">Catat siklus dan ikuti panduan ibadahnya.</p><ul><li>Catat warna darah dan gejala</li><li>Pahami fase siklus</li><li>Pelacak qada puasa</li></ul><a class="btn p" href="haid/">Buka Haid Tracker</a></div><img class="rec" width="300" height="608" loading="lazy" src="demo/haid.webp" alt="Cuplikan Haid tracker untuk muslimah"></section>
+<h3 class="w dm-grp">Untuk pernikahan dan keluarga</h3>
 <section class="w dm"><div class="dm-txt"><h2>Undangan digital</h2><p class="lead">Isi data acara dan lihat pratinjaunya langsung.</p><ul><li>Pratinjau tampilan HP</li><li>Konfirmasi kehadiran</li><li>Kolom ucapan dan doa</li></ul><a class="btn p" href="undangan/">Buat undangan</a></div><img class="rec" width="300" height="608" loading="lazy" src="demo/undangan.webp" alt="Cuplikan Undangan digital"></section>
 <section class="w dm"><div class="dm-txt"><h2>Wedding planner dan dashboard</h2><p class="lead">Pantau dana dan rencana pernikahan di satu tempat.</p><ul><li>Ringkasan posisi dana</li><li>Anggaran per kategori</li><li>Daftar tamu</li></ul><a class="btn p" href="wedding/">Buka planner</a></div><img class="rec" width="300" height="608" loading="lazy" src="demo/wedding.webp" alt="Cuplikan Wedding planner dan dashboard"></section>
 <section class="w dm"><div class="dm-txt"><h2>Before wedding talk</h2><p class="lead">Obrolan jujur sebelum ijab qabul.</p><ul><li>Kartu pertanyaan yang bisa digeser</li><li>Tandai yang perlu dibahas lagi</li><li>Lanjutkan kapan saja</li></ul><a class="btn p" href="wedding-talk/">Mulai ngobrol</a></div><img class="rec" width="300" height="608" loading="lazy" src="demo/talk.webp" alt="Cuplikan Before wedding talk"></section>
+<h3 class="w dm-grp">Untuk anak</h3>
 <section class="w dm"><div class="dm-txt"><h2>Buku cerita bergambar</h2><p class="lead">Untuk dibaca bersama anak.</p><ul><li>Halaman bergambar</li><li>Tombol lanjut yang mudah</li><li>Nyaman dibaca di HP</li></ul><a class="btn p" href="cerita/">Baca cerita</a></div><img class="rec" width="300" height="608" loading="lazy" src="demo/cerita.webp" alt="Cuplikan Buku cerita bergambar"></section>
+</div>
 <style>
 .dm.rv>*{opacity:0;transform:translateY(40px) scale(.96);transition:opacity .7s,transform .8s cubic-bezier(.2,1.3,.4,1)}
 .dm.rv>*+*{transition-delay:.15s}
@@ -156,11 +166,7 @@ details.f{background:var(--soft);border-radius:16px;padding:18px 22px;margin-bot
 const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.15});
 document.querySelectorAll('.dm').forEach(s=>{s.classList.add('rv');io.observe(s)})})();
 </script>
-<section class="s w" id="layanan">
-  <h2>Satu tempat, untuk banyak solusi.</h2>
-  <p class="lead">Dari ibadah harian, rencana keluarga, sampai menemani anak membaca. Tiap fitur dibuat untuk satu kebutuhan nyata.</p>
-  <div id="fitur"></div>
-</section>
+
 
 <section class="s w">
   <h2>Cara pakainya sama mudahnya.</h2>
@@ -246,40 +252,6 @@ document.querySelectorAll('.dm').forEach(s=>{s.classList.add('rv');io.observe(s)
     if(on){t+=.016;burst*=.93;frame.rotation.z=t*.12;pts.rotation.y+=(mx*.9+Math.sin(t*.6)*.25-pts.rotation.y)*.05;pts.rotation.x+=(my*.5-pts.rotation.x)*.05}
     for(var n=0;n<N*3;n++){pos[n]+=(target[n]-pos[n])*(on?.065:1);if(burst>.02)pos[n]+=Math.sin(n*12.9+t*9)*burst*.09}
     g.attributes.position.needsUpdate=true;r.render(scene,cam)})();
-})();
-</script>
-<script>
-(function(){
-  var B='pathLength="1" class="d"';
-  function rep(n,f){var o='';for(var i=0;i<n;i++)o+=f(i);return o}
-  var F=[
-  ['quran','Al-Qur’an Al-Majid','Pahami yang dibaca, kata demi kata.','Belajar arti tiap kata sambil mendengarkan bacaan.','Membantu latihan mengikuti pelafalan.','Baca Al-Qur’an',
-   '<path '+B+' d="M200 70C160 45 110 45 70 60V190C110 175 160 175 200 200C240 175 290 175 330 190V60C290 45 240 45 200 70V200"/><path class="g fl" d="M220 100H305M220 128H290M220 156H305"/>'+rep(5,function(i){return '<circle class="fg pu" cx="'+(100+i*20)+'" cy="120" r="5" style="animation-delay:'+i*.25+'s"/>'})],
-  ['ruang-bintang','Ruang Bintang Islam','Waktu dan arah ibadah dalam satu layar.','Cek jadwal salat dan arah kiblat sesuai lokasi.','Lihat simulasi hilal dan kalender Hijriah.','Buka Ruang Bintang',
-   '<circle '+B+' cx="200" cy="120" r="65"/><ellipse cx="200" cy="120" rx="30" ry="65"/><path d="M135 120H265"/><g class="sp"><circle cx="200" cy="120" r="102" stroke-dasharray="3 12"/><circle class="fg" cx="302" cy="120" r="10"/></g>'],
-  ['waris','Kalkulator Waris','Bagian tiap ahli waris jadi jelas.','Bahan musyawarah keluarga sebelum membagi harta.','Hasil bisa dicetak, disimpan PDF, atau dibagikan lewat tautan.','Hitung waris',
-   '<path d="M200 50V200M150 200H250"/><g class="tl"><path d="M90 70H310M90 70L60 135H120ZM310 70L280 135H340Z"/><circle class="fg" cx="90" cy="118" r="12"/><circle class="fg" cx="310" cy="118" r="12"/></g>'],
-  ['zakat','Kalkulator Zakat','Tahu kewajibanmu tanpa menebak.','Hitung zakat penghasilan, emas, dan perdagangan.','Tersedia juga pertanian, ternak, dan fitrah.','Hitung zakat',
-   rep(4,function(i){return '<rect class="gr" x="'+(90+i*62)+'" y="'+(160-i*35)+'" width="36" height="'+(50+i*35)+'" rx="8" style="animation-delay:'+i*.3+'s"/>'})+'<circle class="g bb" cx="108" cy="70" r="24"/><text x="108" y="76">2,5%</text>'],
-  ['haid','Haid Tracker','Catatan siklus rapi, ibadah lebih tenang.','Catat haid dan lihat perkiraan siklus berikutnya.','Bantu memahami hukum ibadah yang berkaitan.','Buka Haid Tracker',
-   '<g class="sp"><circle cx="200" cy="120" r="90" stroke-dasharray="4 14"/><circle class="fg" cx="200" cy="30" r="11"/></g><path '+B+' class="d g" d="M200 70s38 40 38 68a38 38 0 0 1-76 0c0-28 38-68 38-68z"/>'],
-  ['undangan','Undangan Digital','Kabar bahagia sampai tanpa ongkos cetak.','Untuk pernikahan, lamaran, hari raya, dan aqiqah.','Susun halaman sendiri lalu unduh undangannya.','Buat undangan',
-   '<g class="bb"><rect class="g" x="135" y="40" width="130" height="110" rx="8"/><path class="g pu" d="M200 108c-40-24-20-50 0-30 20-20 40 6 0 30z"/></g><path '+B+' d="M100 105V205H300V105L200 170Z"/>'],
-  ['wedding','Wedding Planner','Anggaran dan tugas tidak tercecer.','Pantau anggaran, tabungan, dan pembayaran vendor.','Susun daftar tugas menuju hari H.','Rencanakan pernikahan',
-   rep(3,function(i){var y=60+i*55;return '<rect x="80" y="'+y+'" width="34" height="34" rx="9"/><path pathLength="1" class="d g" style="animation-delay:'+(.5+i*.7)+'s" d="M88 '+(y+17)+'l8 8 12-15"/><path class="fl" style="animation-delay:'+i*.4+'s" d="M136 '+(y+17)+'H320"/>'})],
-  ['talk','Before Wedding Talk','Bicarakan hal penting sebelum ijab qabul.','Daftar obrolan supaya topik sensitif tidak terlewat.','Tandai yang belum ditanya atau perlu dibahas lagi.','Mulai obrolan',
-   '<g class="bb"><path d="M60 55H220V140H120L80 172V140H60Z"/><text x="140" y="103">Sudah siap?</text></g><g class="bb" style="animation-delay:1.2s"><path class="g" d="M180 160H340V218H320V232L295 218H180Z"/><circle class="fg pu" cx="230" cy="190" r="6"/><circle class="fg pu" cx="260" cy="190" r="6" style="animation-delay:.3s"/><circle class="fg pu" cx="290" cy="190" r="6" style="animation-delay:.6s"/></g>'],
-  ['cerita','Buku Cerita Bergambar','Waktu membaca bersama anak jadi hangat.','Cerita islami bergambar, bisa dibacakan otomatis.','Ada mode layar penuh agar anak lebih fokus.','Buka rak cerita',
-   '<path '+B+' d="M200 90C165 68 120 70 90 82V205C120 193 165 193 200 215C235 193 280 193 310 205V82C280 70 235 68 200 90V215"/><path class="g bb" d="M145 100l8 17 18 3-13 13 3 18-16-9-16 9 3-18-13-13 18-3z"/><circle class="fg bb" style="animation-delay:1s" cx="260" cy="130" r="22"/><circle class="fg pu" cx="200" cy="40" r="7"/>']
-  ];
-  var MAP={talk:'wedding-talk/'};
-  var box=document.getElementById('fitur');
-  var H={quran:'Untuk ibadah dan ilmu',undangan:'Untuk pernikahan dan keluarga',cerita:'Untuk anak'};
-  box.innerHTML=F.map(function(f){var ex=f[0]=='waris'?'<p><b>Contoh:</b> harta bersih Rp240 juta dengan ahli waris istri, 1 anak laki-laki, dan 1 anak perempuan. Istri Rp30 juta, anak laki-laki Rp140 juta, anak perempuan Rp70 juta.</p>':'';return (H[f[0]]?'<h3 class="gh">'+H[f[0]]+'</h3>':'')+'<article class="ft"><div><h3>'+f[1]+'</h3><p>'+f[2]+'</p><ul><li>'+f[3]+'</li><li>'+f[4]+'</li></ul>'+ex+'<a class="btn p" href="'+(MAP[f[0]]||f[0]+'/')+'">'+f[5]+'</a></div><div class="art" aria-hidden="true"><svg viewBox="0 0 400 240">'+f[6]+'</svg></div></article>'}).join('');
-  var all=box.querySelectorAll('.ft');
-  if(!window.IntersectionObserver){[].forEach.call(all,function(a){a.classList.add('on')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{threshold:.15});
-  [].forEach.call(all,function(a){io.observe(a)});
 })();
 </script>
 <script>
